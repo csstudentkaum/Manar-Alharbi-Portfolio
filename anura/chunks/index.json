@@ -1,0 +1,4 @@
+{
+  "files": [],
+  "notes": "Add supplemental chunk JSON filenames here to load future documents at runtime without rebuilding the UI."
+}

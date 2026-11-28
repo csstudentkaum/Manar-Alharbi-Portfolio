@@ -1,0 +1,37 @@
+AraInsights — Intelligent Arabic Review Analytics for Business Insights
+Program: Samsung Innovation Campus (SIC), Samsung × Misk
+Type: AI Capstone Project
+Status: Under development (dataset prep, cleaning, SLM fine-tuning/evaluation completed; full platform and LLM recommendation pipeline still in progress)
+
+Platform concept:
+AI-powered platform for analyzing Arabic customer reviews and generating actionable business insights. Focus on Arabic NLP challenges (dialects, informal expressions, spelling variations). Explores Small Language Models (SLMs) fine-tuned for Arabic customer review sentiment classification, with a broader vision to connect classification outputs to an LLM for summarization and business recommendations.
+
+Dataset (documented binary experiments):
+- 5,000 Arabic customer reviews covering 12 companies
+- Binary sentiment: Positive / Negative (balanced 2,500 each)
+- Train 4,000 (80%) / Validation 500 (10%) / Test 500 (10%)
+- Team preparation: remove neutrals from binary experiments, correct mislabels, remove incomplete/irrelevant/English-only/duplicates, clean noisy text, validate labels, create balanced splits
+- Manar's additional contribution: further data cleaning and review during model experimentation to address data-quality issues; contributed to stronger evaluation results (not claimed as sole cause)
+
+Models:
+- Qwen 2.5 3B — SFT; base Acc 87.80% Macro-F1 87.70%; fine-tuned Acc 89.80% Macro-F1 89.73%
+- Gemma-4-E2B-it (google/gemma-4-E2B-it) — SFT + LoRA; base Acc 91.60% Macro-F1 91.58%; fine-tuned Acc 93.40% Macro-F1 93.40%
+- Final Gemma test: Accuracy 93.40%; Macro Precision 93.4563%; Macro Recall 93.40%; Macro-F1 93.3979%
+- Gemma achieved strongest documented results among compared models
+- Results are test-set evaluation, not production platform performance
+
+Workflow: dataset prep → additional cleaning during experimentation → SLM experimentation → Arabic sentiment prompts → SFT → LoRA → hyperparameter config → checkpoint selection → evaluation → base vs fine-tuned comparison
+
+LLM recommendation stage (platform vision; not fully implemented):
+After SLM classifies reviews as Positive/Negative, outputs are intended for an LLM component to analyze patterns, summarize complaints and strengths, and generate actionable business recommendations. Do not invent the recommendation LLM identity. Do not claim this pipeline is complete or deployed.
+
+Hugging Face:
+- Manar published fine-tuned Gemma on Hugging Face Hub
+- https://huggingface.co/Manarbhhh/arainsights-gemma4-sentiment-lora
+- Base: google/gemma-4-E2B-it; SFT+LoRA; Positive/Negative; License Apache-2.0
+- Publicly accessible for exploration and experimentation; not the same as deploying the full platform
+
+Manar's role:
+Assigned: model training and backend development within the team.
+Key contributions: additional data cleaning during experimentation; Qwen 2.5 3B and Gemma 4 E2B experiments with SFT and LoRA; model comparison/evaluation; publishing fine-tuned Gemma on Hugging Face Hub.
+Do not attribute all dataset prep, all training, or the full platform to her alone. She did not develop original Qwen/Gemma architectures.

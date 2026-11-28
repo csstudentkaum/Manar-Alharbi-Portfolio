@@ -1,0 +1,59 @@
+
+--- PAGE 1 ---
+MANAR    ALHARBI   
+Phone: +966 50 731 6914     Email: alharbiii.manar@gmail.com     LinkedIn: Manar Alharbi     Portfolio 
+ 
+SUMMARY 
+ 
+Computer Science graduate from King Abdulaziz University with a background in artificial intelligence, data analysis, and sof tware 
+development. Gained practical experience in AI model development through academic projects and application development during cooperative 
+training at SAUDIA Airlines. Interested in applying AI and data-driven solutions to real-world business challenges.  
+EDUCATION 
+Bachelor of Science: Computer Science                                                                                                                                               Jan 2021 – Jun 2026 
+King Abdulaziz University, Jeddah 
+GPA 4.88  
+PROJECTS  
+KHOTAA | Graduation Project      Sep 2025 – May 2026  
+• Developed a smart diabetic foot monitoring system for early detection and prevention of complications, with telemedicine  
+consultation and appointment booking. 
+• Implemented continuous monitoring of simulated plantar pressure and skin temperature, using rule-based thresholds to detect early  
+signs of ulcer development and trigger alerts and preventive recommendations. 
+• Fine-tuned and integrated a pre-trained computer vision model for diabetic foot ulcer classification and risk assessment, achieving 
+84.04% test accuracy.  
+ShipSmart | Shipment Tracking Web Application                                                                                               Apr 2026 – Jun 2026  
+• Developed a full-stack shipment tracking web application using PHP, MySQL, JavaScript, and a public API. 
+• Implemented authentication, shipment management, search and filtering, document upload, and an administrative dashboard. 
+• Designed application functionality around structured data and database-driven workflows.  
+YOLO-Based Emergency Detection in Hajj Crowds                                                                                           Apr 2026 – Jun 2026  
+• Developed a computer vision model to detect potentially collapsed individuals in Hajj crowds, achieving 93.35% mAP@0.5.  
+Skin Lesion Classification for Early Cancer Detection                                                                                             Oct 2025 – Dec 2025  
+• Developed and evaluated deep learning models for skin lesion classification, detection, and segmentation, achieving 86.97% 
+classification accuracy and an 88.04% Dice score for segmentation.  
+EXPERIENCE  
+ 
+Cooperative Trainee – Digital Products & Services | SAUDI AIRLINES                                                              Jun 2025 – Jul 2025  
+• Developed a mobile application using Angular, Ionic, TypeScript, Firebase, and REST APIs. 
+• Gained practical experience across software development, UI/UX, governance, and Agile project delivery. 
+• Collaborated with cross-functional teams and used Git/GitHub throughout the development process.  
+CERTIFICATIONS  
+ 
+• NVIDIA Certified Associate – Generative AI and LLMs (NCA-GENL) — NVIDIA                                      Jul 2026 – Jul 2028  
+COURSES  
+ 
+ 
+• Samsung Innovation Campus (SIC) — Misk Skills 2026 (Ongoing) 
+• Professional Training Program in Large Language Models (LLMs) — SDAIA Academy, in partnership with NVIDIA 
+• Computer Vision for Developers — SDAIA Academy 
+• Neural Networks and Deep Learning — DeepLearning.AI  
+• Exploratory Data Analysis for Machine Learning — IBM  
+• Introduction to Power BI — DataCamp  
+TECHNICAL SKILLS  
+• Programming: Python, SQL, Java, JavaScript, TypeScript, PHP 
+• AI & Machine Learning: Machine Learning, Deep Learning, Computer Vision, Generative AI 
+• Data & Analytics: Data Analysis, Exploratory Data Analysis, Power BI, MySQL 
+• Application Development: Angular, Ionic, REST APIs, Firebase, HTML, CSS 
+• Tools: Git, GitHub, Figma  
+ 
+SOFT SKILLS  
+ 
+Problem Solving | Leadership | Team Collaboration | Communication | Adaptability  

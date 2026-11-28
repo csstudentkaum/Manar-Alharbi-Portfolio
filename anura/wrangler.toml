@@ -1,0 +1,33 @@
+name = "anura-portfolio"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+# Premium chat: GPT-4o (requires OPENAI_API_KEY + billing credits)
+# Fallback: Cloudflare Workers AI Qwen (free) if OpenAI is unavailable
+# Embeddings stay on free Workers AI bge-m3 unless you rebuild with OpenAI
+#
+#   npx wrangler secret put OPENAI_API_KEY
+#   npx wrangler secret put EMBED_BUILD_SECRET
+
+[ai]
+binding = "AI"
+
+# Shared D1 for feedback + unique visitor counts. Create the DB, then paste the real database_id:
+#   npx wrangler d1 create anura-feedback
+#   npx wrangler d1 execute anura-feedback --remote --file=./migrations/0001_create_feedback.sql
+#   npx wrangler d1 execute anura-feedback --remote --file=./migrations/0002_create_visitors.sql
+#   npx wrangler d1 execute anura-feedback --local  --file=./migrations/0001_create_feedback.sql
+#   npx wrangler d1 execute anura-feedback --local  --file=./migrations/0002_create_visitors.sql
+[[d1_databases]]
+binding = "DB"
+database_name = "anura-feedback"
+database_id = "617f6843-ed76-4e1b-81d6-886d01412e7f"
+
+[vars]
+LLM_PROVIDER = "openai"
+WORKERS_AI_MODEL = "@cf/qwen/qwen3.8-27b"
+OPENAI_MODEL = "gpt-4o"
+EMBEDDING_PROVIDER = "workers-ai"
+WORKERS_EMBED_MODEL = "@cf/baai/bge-m3"
+OPENAI_EMBED_MODEL = "text-embedding-3-small"
+LLM_FALLBACK = "workers-ai"

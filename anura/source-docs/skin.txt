@@ -1,0 +1,1167 @@
+King Abdulaziz University 
+Faculty of Computing and Information Technology 
+CPCS – 432: Artificial Intelligence (II) Project
+1st Semester, 2026
+Skin Lesion Classification for Early Cancer Detection
+Instructor: Dr. Arwa Basbrain
+List of figures
+Figure 1. Visualization of datasets used	16
+Figure 2. Visualization of merged dataset	17
+Figure 3. Visual summary of the ISIC 2016 segmentation dataset, showing the distribution of images, masks, and train--test splits.	18
+Figure 4. Visual summary of the HAM1000_bbox segmentation dataset, showing the distribution of images, masks, and train--test splits.	19
+Figure 5. Sample images from the Derm7pt dataset -used on phase 1 and 2- showing its variety of lesion types, include clinical features like the 7-Point Checklist scores.	19
+Figure 6. Example dermoscopic image from the Skin Cancer 9-Classes (ISIC) dataset used on phase 1 and 2.	20
+Figure 7. Example image and corresponding segmentation mask from the PH2 dataset used on phase 2.	20
+Figure 8. Sample images from the merged dataset used on phase 3.	21
+Figure 9.  Sample ISIC 2016 images with their corresponding ground-truth segmentation masks used on phase 2 and 3.	21
+Figure 10. Sample images from the HAM10000_bbox dataset showing lesion bounding boxes for different diagnostic classes used on phase 2 and 3.	22
+Figure 11. ANN Pipeline Architecture	43
+Figure 12. ANN Pipeline Architecture 2	44
+Figure 13. KNN pipeline Architecture	44
+Figure 14. SVM pipeline Architecture 1	45
+Figure 15. SVM pipeline Architecture 2	45
+Figure 16. SVM pipeline Architecture 3	46
+Figure 17. ConvNeXt-Tiny pipeline Architecture 1	47
+Figure 18. ConvNeXt-Tiny pipeline Architecture 2	48
+Figure 19. IncepetionV3 pipeline Architecture 1	49
+Figure 20.  IncepetionV3 pipeline Architecture 2	50
+Figure 21. IncepetionV3 pipeline Architecture 3	51
+Figure 22. ResNet50 pipeline Architecture 1	52
+Figure 23. ResNet50 pipeline Architecture 2	52
+Figure 24. ResNet50 pipeline Architecture 3	53
+Figure 25. VGG19 pipeline Architecture 1	53
+Figure 26. VGG19 pipeline Architecture 2	54
+Figure 27. VGG19 pipeline Architecture 3	54
+Figure 28. Sample ANN predictions on the test set.	68
+Figure 29. Sample ResNet50 predictions on the test set.	68
+Figure 30 LightWeightUNet Performance graphs	71
+Figure 31 MiniViT-Unet Performance graphs	72
+Figure 32 Segformer Performance graphs	72
+Figure 33 DeepLabV3+Performance graphs	72
+Figure 34 Attention UNet Performance graphs	73
+Figure 35 LightWeightUNet result Visualization	73
+Figure 36 HybridMiniViT-Unet result Visualization	74
+Figure 37 SegFormer result Visualization	74
+Figure 38 DeepLabV3+ result Visualization	75
+Figure 39 U-Net result Visualization	75
+Figure 40 YOLOv8 Performance Graphs	79
+Figure 41YOLOv8 precision per fold            Figure 42 YOLOv8 mAP@0.5 per fold	80
+Figure 43 Recall per fold	80
+Figure 44 Faster R-CNN Performance Graphs	80
+Figure 45 Faster R-CNN mAP@0.5 per fold                          Figure 46 Faster R-CNN mAP@0.5:0.95 per fold	80
+Figure 47 RentinaNet Performance Graphs	81
+Figure 48 RentinaNet mAP@0.5 per fold                               Figure 49 RentinaNet mAP@0.5:0.95 per fold	81
+Figure 50 EfficientDet Performance Graphs	82
+Figure 51 DETR Performance Graphs	82
+Figure 52 DETR mAP@0.5:0.95                                       Figure 53 DETR mAP@0.5 per fold	83
+Figure 54. Confusion matrix for the classification models.	95
+Figure 55 Visualization of segmentation models fusion (Top 3) result	97
+Figure 56 GUI Interface	102
+Figure 57 Website Interface	104
+List of Tables
+Table 1. Distribution table of used datasets	15
+Table 2. Overview of the datasets used in this project and their key characteristics.	16
+Table 3. Distribution of images across classes and train–test splits in the merged dataset.	17
+Table 4. ISIC 2016 Segmentation Dataset Distribution	18
+Table 5. HAM10000_bbox Dataset Distribution	18
+Table 6 Phase III preprocessing	24
+Table 7 Phase I & II Hyperparameters	30
+Table 8 Phase III Hyperparameters	32
+Table 9 result tables for experiments from Phase I and Phase II	38
+Table 10 custom table specification	39
+Table 11 segmentation model's results table	40
+Table 12 Detection model's results table	40
+Table 13. Summary Table of Ranked classification models	56
+Table 14. Results tables of classification models	57
+Table 15. Strengths and weakenses of calssification models	65
+Table 16 Cross-Validation Results Classification	67
+Table 17. Segmentation experiments	70
+Table 18. Segmentation Expermint's results.	70
+Table 19 Segmentation Phase III result tables	71
+Table 20. strengths and weaknesses of segmentation models.	76
+Table 21. Training From Scratch And Transfer Learning Compraision.	77
+Table 22 LightWeightUNet CV result summary	77
+Table 23 Hybrid MiniVit CV result summary	77
+Table 24 SegFormer CV result summary	78
+Table 25  DeepLab V3 CV result summary	78
+Table 26 Attention UNet CV result summary	78
+Table 27. Detection models results.	79
+Table 28. Detection models strengths and weakness.	85
+Table 29. YOLOv8 CV result summary	86
+Table 30. Faster R-CNN CV result summary	86
+Table 31. RetinaNet CV result summary	87
+Table 32. EfficientDet CV result summary	87
+Table 33. DETR CV result summary	88
+Table 34. Agumnetions Impacts on segemntion	91
+Table 35. Classification fusion results	95
+Table  segmentation fusion results	96
+Table 37. most successful techniques and models.	99
+Work Distribution
+Introduction
+Computer vision is essential in artificial intelligence, particularly in medical imaging, where accurate visual analysis supports early disease detection. Skin-lesion diagnosis is challenging because lesions differ widely in color, shape, and texture, making manual evaluation difficult and sometimes inconsistent. To address this, we developed a unified skin-lesion analysis system that combines traditional methods (HOG, LBP, ORB, SVM, KNN, ANN) with advanced deep learning models (CNNs, YOLO, DeepLabV3, etc.). This integration aimed to improve the accuracy, generalization, and reliability of automated skin cancer classification, segmentation and detection.
+Problem Statement  
+Lesions caused by skin cancer vary widely in color, shape, and texture, making it one of the most visually diverse cancers. Early and accurate diagnosis is essential, yet it is often difficult to distinguish harmful lesions from harmless ones because they can look very similar. Despite this complexity, most AI systems focus on only one task—classification, detection, or segmentation—which leads to analyses that are partial and sometimes unreliable. The core problem is the absence of a system that can interpret dermoscopic images in a complete, consistent, and clinically meaningful way.
+Objectives
+This project aims to design and implement an AI-based system capable of analyzing skin lesions by determining whether they are benign or malignant, identifying the specific type of skin cancer, locating the lesion within the image, and outlining its shape. A single system is used to perform image classification, object detection, and segmentation.
+The project integrates classical computer vision techniques with modern deep learning models to support these tasks. In addition, we will use decision fusion between multiple different models to ensure that the results are more accurate. This combination enhances diagnostic accuracy and enables earlier assessment of skin lesions. Overall, the project highlights the expanding role of computer vision in medical imaging and contributes to the development of more intelligent and reliable diagnostic tools.
+Project Goal 
+     In this project, we aim to build a unified computer vision system that can detect the location of skin lesions, segment their shape, and classify them all within a single pipeline. Integrating these tasks into one framework allows the system to produce more consistent results and improves the overall reliability of automated skin lesion analysis.
+Dataset Analysis
+Multiple dermatology datasets were used throughout the project to support the three main computer vision tasks: classification, segmentation, and object detection. Two datasets were used in Phase One (Assignment 1) for classification, and three datasets were introduced in Phase Two (Assignment2) for segmentation and detection, while the Phase One datasets continued to support transfer-learning experiments. 
+Phase I Datasets
+During Phase one, two classification datasets were used:
+Derm7pt Dataset
+Task: Skin-lesion classification (multi-class) and concept prediction
+Source & Access: Kaggle – “Derm7pt” dataset 
+Link
+Size and Modality:
+1,011 annotated lesions, each paired with two image types: a dermoscopic view and a clinical (macroscopic) view. 
+Each case is also accompanied by patient metadata (age, sex, lesion location). 
+Labels and Annotation:
+A lesion-level diagnosis label, typically including classes such as melanocytic nevus, melanoma, basal cell carcinoma, seborrheic keratosis, and other benign or miscellaneous lesions. 
+Twelve clinical concepts derived from the 7-Point Checklist (e.g., presence/absence and degree of key dermoscopic criteria). These concept labels encode the expert assessment used by dermatologists and are widely used for explainable-AI studies. 
+Role in This Work:
+Used as a primary benchmark for classification, allowing models to learn from both rich diagnostic labels and clinically meaningful visual attributes.
+Skin Cancer 9-Classes (ISIC)
+Task: Multi-class skin-cancer classification
+Source & Access: Kaggle – “Skin Cancer 9-Classes (ISIC)” dataset derived from the ISIC archive.
+ Link
+Size and Composition:
+2,357 dermoscopic images of malignant and benign skin lesions. 
+Classes:
+The dataset includes nine diagnostic categories:
+Actinic Keratosis (AK)
+Basal Cell Carcinoma (BCC)
+Dermatofibroma (DF)
+Melanoma (MEL)
+Nevus (NV)
+Pigmented Benign Keratosis (PBK)
+Seborrheic Keratosis (SK)
+Squamous Cell Carcinoma (SCC)
+Vascular Lesion (VASC) 
+Image Properties:
+Dermoscopic colour images, provided in JPEG format with varying resolutions (standard ISIC archive format). 
+Role in This Work:
+Serves as a diverse multi-class benchmark with substantial inter-class similarity and class imbalance, ideal for evaluating transfer-learning strategies and multi-class classification performance.
+Phase II Datasets
+During Phase Two, phase one classification datasets were reused for further transfer learning experiments, and three additional datasets were introduced to support segmentation and object detection tasks.
+PH2 Dataset
+Task: Lesion segmentation and binary / multi-class classification
+Source & Access: Official PH² database (Universidad do Porto) and mirrored on Kaggle (“PH2 Dataset”) 
+  Link
+Size and Class Distribution:
+200 dermoscopic images in total (the 450 files include the original images plus lesion masks and ROI annotations) - No Split -:
+80 Common Nevi
+80 Atypical Nevi
+40 Melanomas 
+Often grouped as 160 non-melanoma vs 40 melanoma for binary-classification experiments. 
+Annotations and Metadata:
+Manual lesion segmentation masks drawn by expert dermatologists. 
+Clinical diagnosis for each case and identification of several dermoscopic structures. 
+Images were acquired under standardized conditions at a single hospital using the same dermoscope system (Tuebinger Mole Analyzer, 20× magnification). 
+Role in This Work:
+Used as a clean, small, and well-controlled dataset for training and evaluating segmentation models, with high-quality ground truth suitable for pixel-level evaluation.
+ISIC 2016 Skin Cancer Segmentation Dataset
+Task: Lesion segmentation and melanoma vs. benign classification
+Source & Access: ISIC 2016 Challenge (official site) and Kaggle mirror (“ISIC 2016 Skin Cancer Segmentation”)
+ Link
+Size and Splits:
+900 training images with corresponding binary lesion masks and ground-truth malignant status. 
+379 test images, also with expert ground truth, giving a total of 1,279 images. 
+Image and Annotation Characteristics:
+Dermoscopic RGB images in JPEG format (“ISIC_xxxxxxx.jpg”).
+Expert-drawn binary masks in PNG format that delineate the lesion region. 
+Gold-standard diagnosis labels (benign vs malignant) provided for all training and test examples. 
+Role in This Work:
+Acts as a large, heterogeneous segmentation benchmark, complementing PH² by adding more variability in lesion appearance, imaging devices, and acquisition conditions.
+HAM10000_bbox (Bounding-Box Version of HAM10000)
+Task: Object detection (lesion localization) with diagnostic labels
+Base Dataset: HAM10000 – “Human Against Machine with 10,000 training images” 
+Source & Access: Hugging Face – “abaryan/ham10000_bbox”, which augments the original HAM10000 dataset with bounding-box annotations 
+ Link
+Base Dataset Size and Content (HAM10000):
+10,015 dermatoscopic images of pigmented skin lesions collected from two sites (Medical University of Vienna, Austria, and a skin-cancer practice in Queensland, Australia). 
+Images span seven diagnostic categories commonly used in ISIC challenges, such as:
+Melanoma (MEL)
+Melanocytic Nevus (NV)
+Basal Cell Carcinoma (BCC)
+Actinic Keratosis / Bowen’s disease (AKIEC)
+Benign Keratosis (BKL)
+Dermatofibroma (DF)
+Vascular Lesions (VASC) 
+Additional Annotations in HAM10000_bbox:
+For each image, the Hugging Face version provides one or more bounding boxes that localize the lesion region, derived from lesion masks and aligned with the original image coordinates. 
+The dataset keeps the original diagnosis labels and meta-information while adding spatial supervision suitable for object-detection models. 
+Released under an MIT-style open license on Hugging Face, enabling research and experimentation. 
+Role in This Work:
+Serves as the main dataset for lesion-detection experiments, enabling the training and evaluation of detectors (e.g., RetinaNet, DETR, custom lightweight models) under realistic class imbalance and visual diversity.
+To sum up, Phase One uses the Derm7pt and Skin Cancer 9-Classes datasets for classification, while Phase Two adds PH2 and ISIC 2016 for segmentation and HAM10000_bbox for detection, with the Phase One datasets reused for transfer learning. Together, these datasets offer a balanced mix of controlled, diverse, and richly annotated images, enabling a unified and comprehensive evaluation of classification, segmentation, and detection models. Table 1 below presents the distribution table of the datasets used, while Table 2 summarizes their key characteristics. Figure 1 provides visualizations of the dataset distributions, including total images, train/test splits, class counts, and task-type proportions.
+Table 1. Distribution table of used datasets
+Table . Overview of the datasets used in this project and their key characteristics.
+Figure . Visualization of datasets used
+Phase III Datasets
+In phase three we choose best datasets for some tasks based on some criteria such as numbers of samples and diversity and make custom datasets for other tasks.
+Classification Dataset Preparation
+To improve the classification task, we merged the Skin Cancer 9-Classes (ISIC) dataset with the Derm7pt dataset. ISIC originally included nine diagnostic categories, which we consolidated into Derm7pt’s seven standard classes (akiec, bcc, bkl, df, ml, nv, vasc). After this mapping and the removal of ambiguous cases, the merged dataset contained 3,121 images. The training set includes 2,645 images (587 from ISIC and 2,058 from Derm7pt), while the test set contains 476 images, with 374 from ISIC and 102 from Derm7pt. Images were labeled with ds1_ and ds2_ prefixes for traceability. summarizes the class-wise distribution across the merged dataset. The dataset remains imbalanced, but this was handled during the training phase. NV is the largest class (713 images), while DF is the smallest (108 images). Overall, the dataset provides a solid foundation for training deep-learning classification models. The distribution table below outlines the class-wise dataset splits, and Figure 2 visualizes these distributions for clearer interpretation. 
+Segmentation and Detection Datasets
+For the segmentation task, we used the ISIC 2016 Skin Cancer Segmentation dataset because it provides diverse images with accurate pixel-level masks. For the detection task, we used the HAM10000_bbox dataset, which includes expert-annotated bounding boxes for lesion localization. These datasets complement the unified classification dataset and support all three tasks: classification, detection, and segmentation. The tables and visuals below summarize the dataset distributions.
+Visualizations
+The following figures show sample images from all datasets used in this project, highlighting their visual differences and the types of annotations used across classification, segmentation, and detection tasks.
+Figure . Sample images from the Derm7pt dataset -used on phase 1 and 2- showing its variety of lesion types, include clinical features like the 7-Point Checklist scores.
+
+Figure 6. Example dermoscopic image from the Skin Cancer 9-Classes (ISIC) dataset used on phase 1 and 2.
+Figure . Example image and corresponding segmentation mask from the PH2 dataset used on phase 2. 
+Figure . Sample images from the merged dataset used on phase 3.
+Figure .  Sample ISIC 2016 images with their corresponding ground-truth segmentation masks used on phase 2 and 3.
+Figure . Sample images from the HAM10000_bbox dataset showing lesion bounding boxes for different diagnostic classes used on phase 2 and 3.
+Image preprocessing and augmentation work together to enhance image quality and expand dataset diversity. Preprocessing cleans and standardizes images, while augmentation introduces variations to improve model generalization and robustness. The following is an overview of the key techniques applied during the three phases of this project:
+Preprocessing Techniques
+Preprocessing in skin-lesion imaging focuses on improving image quality and ensuring consistent inputs for the model. Typical steps include resizing images to a fixed resolution, normalizing pixel values.
+Phase I & II 
+ We applied some of them depending on the task and the model used during phase 1and 2. These include:
+Image Resizing: All images were resized to fixed dimensions such as 128x128, 224x224, 256x256 or 512 x 512 depending on model requirement or devices capacity. 
+Grayscale Conversion: Grayscale conversion transforms color images into shades of gray, reducing computational complexity and focusing on intensity patterns. It is particularly useful for classical feature extraction methods, such as texture or edge detection. We used it with ORB, LBP, HOG, and Gabor. 
+Normalization: Normalization scales image pixel values to a standard range, typically between 0 and 1, ensuring consistency across inputs. This helps models converge faster during training. In skin-lesion classification, normalization improves stability and overall model performance.
+Feature Extraction (in classical models): Feature extraction involves transforming raw images into representative numerical features that capture important patterns, such as texture, shape, or edges. In this project many classical models, techniques like CH, SIFT, HOG, ORB, LBP or Gabor used to quantify these characteristics.
+Phase III 
+In phase three we nearly applied same preprocessing on all models for same task:
+Table  Phase III preprocessing
+Augmentation Techniques
+Augmentation techniques artificially expand the skin-lesion dataset and help the model generalize better. Common methods include random rotations, horizontal/vertical flips, zooming, and cropping to expose the model to different lesion orientations and scales. Adjusting brightness, contrast, and color improves robustness to varied lighting conditions. These augmentations reduce overfitting and improve the classifier’s ability to detect lesions across diverse skin types and imaging environments.
+Phase I & II 
+ We used many techniques in phases 1 And 2 include: 
+Random rotation: Random rotation rotates images by a small, random angle to create new variations of the original data. By exposing the model to different angles, random rotation improves generalization and reduces overfitting. (Up to ±15-20 degree)
+Horizontal and vertical Flipping: 
+Random Brightness and contrast Adjustment
+Majority of this augmentation was implemented using custom functions. 
+Phase III 
+In Phase III, augmentation was applied differently across tasks depending on dataset size and model requirements.
+Classification
+For the classification task, augmentation was applied only to the deep-learning models (ResNet50, ConvNeXt-Tiny, InceptionV3, VGG19). The goal was to improve generalization and reduce overfitting. The augmentation techniques included:
+Horizontal and vertical flips
+Random rotations up to 15°
+Classical ML models (ANN, KNN, SVM) did not use augmentation, because they depend on handcrafted features such as LBP, Gabor filters, and HSV histograms, which become distorted when geometric transformations are applied.
+Detection
+For the detection task, no augmentation was used in Phase III. The dataset already contained a sufficiently large number of annotated samples, and the focus of this phase was on stable fine-tuning rather than extensive augmentation.
+Segmentation
+In segmentation we used augmentation as following:
+- Transformations Random Rotation (45 degree), Shifting, and Scaling (10%)
+- Flipping Random Horizontal and Vertical flips (probability = 0.5)
+- Consistency - Applied identically to both image and mask using Augmentations
+Purpose and Impact
+Preprocessing and augmentation significantly improve the performance and reliability of skin-lesion classification models. Preprocessing enhances image quality removing noise, improving contrast, and standardizing input sizes which allows the model to focus on the true lesion patterns rather than irrelevant artifacts. This leads to cleaner feature extraction and more accurate predictions. Augmentation increases dataset diversity by generating realistic variations of lesion images through rotations, flips, brightness changes, and zooming. This reduces overfitting, improves generalization, and helps the model perform well on new images with different lighting, orientations, and skin types. Together, preprocessing and augmentation create a more robust, stable, and high-accuracy classification system.
+Experimental Setup
+Many experimental setups take on consideration in the three phases of our project including: 
+Environment Setup
+A proper environment setup ensures that all libraries, dependencies, and configurations are consistent, preventing errors and compatibility issues during model development. It guarantees reproducible experiments, stable training, and smooth execution of preprocessing, augmentation, and classification pipelines. A well-configured environment saves time, reduces debugging, and ensures reliable and comparable results across runs.
+Hardware
+In this subsection, we describe the hardware setup used across all phases of the project, detailing the GPUs and computing environments that supported model training, testing, and evaluation for optimal performance and efficiency.
+Phase I & II 
+The Assignment 1 and 2 models were developed using a mix of cloud-based and local GPU resources. Three team members trained and tested models using Google Colab's GPU environment, which provided stable performance and easy access to high-speed computation. Another member used a dedicated local GPU (NVIDIA GeForce RTX 5060) and GPU (NVIDIA GeForce RTX 4060) to run experiments with faster processing and greater control over resource allocation. 
+Phase III 
+For phase three we decided to unify the hardware for all the models that handle same task:
+Classification: local GPU (NVIDIA GeForce RTX 4060)
+Segmentation: Google Colab
+Detection: local GPU (NVIDIA GeForce RTX 4060)
+Software
+The team utilized both local and cloud-based environments to implement the full pipeline. Part of the team developed and ran experiments on Google Colab, taking advantage of its pre-configured GPU environment for fast model training and collaboration. The other part of the team used Visual Studio Code (VS Code) locally to implement the entire pipeline, including preprocessing, augmentation, model training, and evaluation, allowing more control over configurations and code management. The development environment was based on Python 3.9, with multiple deep learning frameworks including TensorFlow, PyTorch, and Ultralytics YOLOv8.
+Libraries Used
+The project leveraged several Python libraries to handle preprocessing, augmentation, model development, and evaluation:
+TensorFlow & Keras: For building, training, and evaluating deep learning models.
+PyTorch: Alternative deep learning framework for flexible model implementation.
+OpenCV: For image preprocessing tasks such as resizing, noise reduction, and hair removal.
+NumPy & Pandas: For numerical operations, data manipulation, and dataset handling.
+scikit-learn: For data preprocessing, metrics calculation, and machine learning utilities.
+Matplotlib & Seaborn: For visualizing images, training metrics, and confusion matrices.
+Hyperparameters
+In skin-lesion classification, hyperparameters control how deep learning models learn from images. Key hyperparameters include learning rate, batch size, number of epochs, optimizer choice. Proper tuning of these settings is essential to achieve high accuracy, prevent overfitting, and ensure the model generalizes well to new lesion images. 
+Phase I & II Hyperparameters  
+Table below show some of our main hyperparameters in assignment 1 and 2; The results of our experiments are summarized in the tables presented in Section 11.1.2.1.
+Table  Phase I & II Hyperparameters
+Phase III Hyperparameters  
+In Phase III, we aimed to unify certain hyperparameters based on the task, ensuring consistency across experiments without negatively impacting model performance. To ensure fairness and reduce variability across experiments, Phase III used a partially unified set of hyperparameters for each task, standardizing key settings (such as epochs, folds, image size, and optimizers) while still allowing model-specific adjustments when necessary. The table below outlines the hyperparameters used in Phase III.
+Table  Phase III Hyperparameters
+Computational Constraints in Detection Model Experimentation 
+Unlike the classification and segmentation tasks, the detection models in Phase III were implemented as single experiments without multiple variations (Experiment 1, 2, 3, etc.). This decision was made due to several practical constraints:
+Computational Resources: Detection models, particularly transformer-based architectures like DETR and anchor-based models like Faster R-CNN, require significantly more GPU memory and computational power compared to classification models. The training of a single detection model on the HAM10000_bbox dataset consumed substantially more resources than equivalent classification experiments.
+Extended Training Time: Each detection model required considerably longer training times to converge. For instance, DETR needed extended epochs to stabilize due to its transformer architecture, while models like RetinaNet required careful tuning of focal loss parameters and anchor configurations. Training multiple variations of each model would have required several weeks of continuous GPU usage.
+Dataset Limitations: The HAM10000_bbox dataset, while comprehensive with 10,015 bounding-box annotations, presented unique challenges with severe class imbalance. The detection task proved more sensitive to these imbalances than classification, requiring careful hyperparameter selection from the start rather than extensive experimentation.
+Cross-Validation Complexity: Implementing 5-fold cross-validation for detection models is substantially more complex than for classification, as it requires rebuilding anchor configurations, adjusting region proposal networks, and recomputing feature pyramid scales for each fold. This added significant overhead to an already resource-intensive process.
+Focused Comparison Approach: Given these constraints, we prioritized implementing a diverse set of detection architectures (single-stage: YOLOv8, RetinaNet; two-stage: Faster R-CNN; transformer-based: DETR; and hybrid: EfficientDet) rather than multiple variations of fewer models. This approach provided a broader understanding of how different detection paradigms perform on dermoscopic lesion localization.
+Despite these limitations, each detection model was carefully configured based on best practices from the literature and insights gained from Phases I and II, ensuring that the single implementation of each model represents its optimal configuration within our resource constraints. The 5-fold cross-validation was still applied to ensure robust performance evaluation and fair comparison across all detection models.
+Training Process
+The training process involves feeding batches of images through the model, computing the loss, and updating the weights using backpropagation. Performance is monitored across epochs to ensure the model learns effectively and reduces error over time.
+Training-Validation Split
+To evaluate model performance effectively, the folder "train" in skin-lesion dataset is divided into training and validation sets. The training set is used to teach the model to recognize patterns in the images, while the validation set assesses its ability to generalize to unseen data. A typical split is 80% for training and 20% for validation and testing folder stay as it is, this is the case for classification and testing although in segmentation different division approach was made, the whole dataset divided into 70% train, 15% validation and 15% testing. This separation helps prevent overfitting and provides an unbiased estimate of the model’s accuracy and robustness during development. Some experiments were test again using totally dependent testing set.
+Evaluation Metrics
+The evaluation metrics used in all three phases were:
+Classification Metrics
+Accuracy: Proportion of correctly classified images out of the total.
+Precision: Measures the fraction of true positive predictions among all positive predictions.
+Recall (Sensitivity): Measures the fraction of true positives detected out of all actual positives.
+F1-Score: Harmonic mean of precision and recall, balancing both metrics.
+Confusion Matrix: Shows detailed counts of true positives, true negatives, false positives, and false negatives for each class.
+Detection Metrics
+Intersection over Union (IoU): Measures the overlap between predicted bounding boxes and ground-truth boxes.
+Mean Average Precision (mAP): Evaluates detection performance across classes and IoU thresholds.
+Segmentation Metrics
+Dice Coefficient (F1 Score for pixels): Measures overlap between predicted and ground-truth segmentation masks.
+Pixel Accuracy: Percentage of correctly predicted pixels across the entire image.
+These metrics together provide a comprehensive evaluation of model performance for image classification, lesion detection, and lesion segmentation tasks, ensuring robust and reliable results.
+Cross-Validation
+To ensure that model performance was evaluated fairly and consistently across all phases, cross-validation was used as the primary method for assessing generalization. By training and validating on multiple data subsets, we reduced the risk of biased results and obtained more reliable estimates of model stability. 
+Phase I & II 
+During assignment 1 and 2 we used k-fold in some experiments and stratified k-fold cross-validation in others to ensure balanced class distribution across folds, providing more reliable performance estimates for skin-lesion classification.
+Phase III
+In the project model (Phase III), we standardized the evaluation process by using 5-fold stratified cross-validation for all experiments. This ensured consistency across models and allowed for more meaningful comparisons and to deal with unbalancing classes.
+Optimization Methods and Regularization
+Optimization algorithms such as Adam and SGD update model weights to minimize loss, while regularization techniques including L2 penalty, dropout, and Early Stopping help prevent overfitting and improve generalization.
+Phase I & II 
+During assignment 1 and 2 we experimented with a wide range of optimizers and regularization strategies across all tasks, adjusting them as needed for different model types.
+  Phase III
+      In Phase III, we unified the optimization and regularization choices across tasks to keep comparisons fair and controlled. The final configurations were:
+Classification: Adam
+Segmentation: Adam
+Detection: SGD and Adam
+Model Comparison and Performance Analysis
+To evaluate the effectiveness of each architecture, we conducted a structured and fair comparison across all trained models in phase III comparing to individual phases (I & II). This section presents their performance differences, highlighting strengths, limitations, and overall accuracy trends.
+Phase I & II Model Comparison   
+These are some of our model's results from assignments 1 and 2 (Phase I, Phase II) for the three tasks Classification, segmentation and detection. This section summarizes the key model results from Assignments 1 and 2 across the three tasks: classification, segmentation, and detection. These early experiments helped us understand how different architectures behave and guided our choices for the more advanced models used in Phase III.
+Classification 
+The classification task focuses on assigning each input image to its correct category using learned feature representations. We trained multiple models to evaluate how well they capture class-specific patterns and generalize to unseen data. Then based on that we start to choose best feature                  extraction methods and best CNN-based models to use them in our system. The following section presents their classification performance, including accuracy metrics and error analysis.
+Results Tables
+The table below show the results of different experiments we made in Phase I and Phase II
+Table  result tables for experiments from Phase I and Phase II
+The following table outlines the structure of the custom models we built and discussed earlier.
+Table  custom table specification
+Segmentation 
+The segmentation task aims to assign a class label to each pixel, enabling precise localization of regions within an image. Our models were trained to learn detailed spatial features and boundary information necessary for accurate mask prediction. The following section presents their segmentation performance, highlighting metrics, visual results, and model behavior.
+Results Tables
+This table presents the results of our experiments, highlighting the performance of the segmentation models. The key metrics and outcomes are summarized in the tables below for clarity and easy comparison.
+Table  segmentation model's results table
+Detection 
+The detection stage focuses on localizing skin lesions within dermoscopic images by predicting bounding boxes around suspicious regions. This step allows the model not only to classify the lesion but also to precisely identify its spatial extent, making it essential for downstream analysis and clinical decision support.
+Results Tables
+This table shows the result of Detection experiments from some of members' assignments:
+Table  Detection model's results table
+Phase III Classification Models comparison
+In Phase III, we conducted unified experiments across all classification models, incorporating insights and lessons learned from Assignments 1 and 2 to refine training strategies and improve consistency in evaluation.
+Preprocessing and Augmentation
+All classification experiments followed a unified preprocessing strategy to ensure consistent evaluation across classical and deep-learning models. Although both categories used tensor conversion and ImageNet normalization, their workflows differed according to how each model processes visual information.
+Classical Machine Learning Models 
+Classical ML models (ANN, KNN, SVM) required a feature-engineering–based preprocessing pipeline, as they do not learn image representations directly.
+Image Preparation
+Images resized to 224 × 224
+Converted to tensors
+Normalized using ImageNet mean and standard deviation
+Feature Extraction
+Each image was transformed into a multi-feature representation comprising:
+Deep CNN embeddings from ResNet50 (2048-D) or ResNet18 (512-D)
+LBP descriptors (radius = 2) for fine-texture information
+Gabor filters (frequencies: 0.1, 0.3, 0.5; orientations: 0°, 45°, 90°, 135°)
+HSV color histograms (4096-D or 512-D), depending on the experiment
+These combined features capture global structure, texture patterns, and color distribution.
+Feature Fusion and Scaling
+All extracted features were concatenated
+Standardized using StandardScaler
+Dimensionality Reduction (PCA)
+PCA was tested in some trials
+It typically reduced performance by removing informative components
+Deep Learning Models 
+Deep learning models (ResNet50, ConvNeXt-Tiny, InceptionV3, VGG19) used a direct image-based preprocessing approach, as they learn feature representations end-to-end.
+Image Preparation
+Images resized to 256 × 256
+Converted to tensors
+Normalized using ImageNet statistics
+Augmentation
+To improve generalization, the following augmentations were applied:
+Horizontal and vertical flips
+Random rotations (±15°)
+Model-Specific Adjustments
+Some experiments incorporated:
+Dropout-based classifier heads
+Partial backbone unfreezing for fine-tuning (e.g., ResNet50 Experiment 3)
+These modifications enhanced feature learning and improved model performance.
+Classification Experiments
+In Phase III, we conducted a comprehensive series of classification experiments to evaluate both classical machine-learning models and modern deep-learning architectures using the merged dermoscopic dataset. This phase builds on the standardized preprocessing and feature extraction pipeline, ensuring consistency across all models and enabling a fair comparison of their generalization capability.
+Classical ML models
+To assess the effectiveness of traditional learning techniques on dermoscopic features, several classical ML algorithms were evaluated. These models utilize the unified feature-fusion representation (ResNet features + handcrafted descriptors), offering insight into how well non-deep models perform compared to neural-network-based approaches. The following subsections present each experiment in the order they were conducted, highlighting preprocessing, feature extraction, training methodology, and performance outcomes.
+ANN (experiment 1)
+This experiment evaluated a fully connected Artificial Neural Network trained on a fused representation combining deep and handcrafted features. All preprocessing followed the standardized procedure illustrated in Figure 12 (ANN Pipeline Architecture), including resizing, tensor conversion, and ImageNet normalization.
+Feature extraction incorporated four components:
+1.  ResNet50 deep features (2048-dimensional) capturing global semantic patterns;
+2.  LBP (radius = 2) encoding micro-texture;
+3. Gabor filters at multiple frequencies and orientations to capture directional texture; and
+4.  HSV color histograms (4096 bins) modeling lesion coloration.
+These vectors were concatenated and standardized using StandardScaler.
+The ANN consisted of multiple fully connected layers with ReLU activations and a final Softmax classifier. Training used the Adam optimizer (learning rate 1e-3), L2 regularization (1e-4), batch size of 64, and early stopping based on validation loss. A 5-fold stratified cross-validation was performed; Fold 3 achieved the strongest validation accuracy. The corresponding test evaluation yielded 0.8361 accuracy, making this the best-performing classical ML model and establishing a robust baseline for subsequent experiments.
+Figure . ANN Pipeline Architecture 
+ANN (experiment 2)
+This experiment repeated the ANN procedure described above but applied PCA to reduce the dimensionality of the fused feature space. The goal was to investigate whether compressing the high-dimensional representation could reduce noise or redundancy. Preprocessing and feature extraction matched the steps in Figure 13, including ResNet50, LBP, Gabor filters, and HSV histograms. After concatenation, PCA was applied prior to scaling to produce a more compact input vector for the ANN.
+The model architecture remained identical to Experiment 1, although L2 regularization was increased (1e-3) to stabilize training on the compressed features. Across 5-fold cross-validation, Fold 3 again provided the best validation performance. Test accuracy reached 0.8130, lower than Experiment 1, indicating that PCA removed meaningful discriminative information and reduced generalization ability.
+Figure . ANN Pipeline Architecture 2
+KNN
+This experiment assessed the performance of a distance-based classifier using the same fused feature representation. Preprocessing strictly followed Figure 14, ensuring consistent inputs across all classical models. Feature extraction included ResNet50 deep features, LBP, Gabor, and HSV histograms, followed by standardization. KNN was configured with k = 5, distance weighting, and the Minkowski metric (p = 2). Five-fold stratified cross-validation was conducted, with Fold 2 achieving the highest validation accuracy. Despite relatively modest validation accuracy due to the high dimensionality of the feature space, test accuracy reached 0.8151, demonstrating competitive performance and confirming that instance-based learning can still generalize effectively on fused dermoscopic features.
+Figure . KNN pipeline Architecture
+SVM (experiment 1)
+This experiment explored Support Vector Machines using the full high-dimensional feature fusion described previously. Preprocessing adhered to Figure 15, and feature extraction included ResNet50, LBP, Gabor filters, and HSV histograms. The fused feature vector was standardized and passed into an SVM with an RBF kernel, configured with C = 1.0 and gamma = scale. This configuration aimed to balance margin flexibility with controlled model complexity. In the 5-fold cross-validation setup, Fold 3 achieved the strongest validation accuracy. The corresponding test accuracy was 0.7815, confirming that SVMs can effectively leverage rich fused features but struggle with the very high dimensionality generated in this configuration.
+Figure . SVM pipeline Architecture 1
+SVM (experiment 2)
+In this experiment, we examined whether reducing model and feature complexity would improve SVM performance. The CNN backbone was replaced with ResNet18 (512-dimensional features), and the HSV histogram was reduced accordingly. PCA was then applied to the fused vector to further decrease dimensionality. Preprocessing followed Figure 16, ensuring consistency. After extraction and PCA, all features were scaled prior to training the SVM. The model again used an RBF kernel with C = 1.0 and gamma = scale. During cross-validation, Fold 5 achieved the highest validation accuracy. Test accuracy reached 0.7542, lower than Experiment 1. This suggests that, although feature size was reduced, essential discriminative information—particularly from the higher-dimensional CNN and HSV components—was lost.
+Figure . SVM pipeline Architecture 2
+SVM (experiment 3)
+This experiment further probed the contribution of texture-based descriptors by removing LBP from the fused feature representation. The feature set therefore consisted of ResNet18, Gabor filters, and HSV histograms, with PCA applied to reduce dimensionality after fusion. All preprocessing steps followed Figure 17. Features were then standardized and used to train the same RBF-kernel SVM configuration as prior experiments. In 5-fold cross-validation, Fold 4 produced the strongest validation accuracy. The model achieved 0.7521 test accuracy—slightly lower than Experiment 2—indicating that LBP contributes meaningful micro-texture information, and its removal negatively impacts classification performance.
+Figure . SVM pipeline Architecture 3
+Deep learning models
+Following the classical machine learning experiments, this section presents the deep-learning models evaluated using several modern CNN architectures. Unlike classical models that rely on handcrafted and fused feature representations, deep-learning models learn hierarchical image features directly from raw pixels, enabling a fully end-to-end training pipeline and offering a stronger performance benchmark. In this phase, multiple architectures were evaluated across three experiments each, including ConvNeXt-Tiny, InceptionV3, ResNet50, and VGG19. These experiments investigate the impact of architectural depth, inductive biases, and regularization strategies on classification performance. All models followed the same augmented preprocessing pipeline to ensure a fair and consistent comparison.
+ConvNeXt-Tiny (experiment 1)
+This experiment evaluated the baseline ConvNeXt-Tiny model trained end-to-end on dermoscopic images. Preprocessing followed the standardized deep-learning pipeline illustrated in Figure 18 which included resizing all images to 256 × 256, converting them to PyTorch tensors, and applying ImageNet normalization. To enhance robustness and reduce overfitting, random horizontal flips, vertical flips, and a 15° rotation were used as augmentation steps. The model utilized the unmodified ConvNeXt-Tiny architecture. Training was performed using the Adam optimizer (learning rate = 1e-4, weight decay = 1e-4), batch size 32, and CrossEntropyLoss. A StepLR scheduler (step size = 7, gamma = 0.1) controlled learning-rate decay. A 5-fold stratified cross-validation was conducted, with Fold 5 achieving the highest validation accuracy. Testing the Fold-5 model resulted in an accuracy of 0.5987, precision 0.5691, recall 0.5987, and an F1-score of 0.5327. These results indicate that the baseline ConvNeXt-Tiny model underfitted the dataset, likely due to insufficient data relative to model depth.
+Figure . ConvNeXt-Tiny pipeline Architecture 1
+ConvNeXt-Tiny (experiment 2)
+This experiment extended the baseline ConvNeXt-Tiny model by incorporating a deeper, more expressive classification head. The preprocessing and augmentation pipeline remained identical to Experiment 1 and is likewise illustrated in Figure 19. The architecture of the custom classification head is shown in Figure 19. The modified head consisted of sequential dropout and fully connected layers to enhance regularization and nonlinear feature learning:
+Dropout(0.5) → Linear(in_features → 768) → GELU
+Dropout(0.4) → Linear(768 → 512) → GELU
+Dropout(0.3) → Linear(512 → num_classes)
+Training hyperparameters were identical to the baseline model (Adam optimizer with learning rate 1e-4, weight decay 1e-4, batch size 32, and StepLR scheduler). Five-fold stratified cross-validation demonstrated consistent improvements over the baseline, with Fold 3 achieving the best validation accuracy and lowest validation loss. Testing the Fold-3 model yielded an accuracy of 0.6492, precision 0.6010, recall 0.6492, and an F1-score of 0.6078. These results confirm that the enhanced classification head significantly improved the model’s generalization capabilities compared to the baseline ConvNeXt-Tiny architecture.
+Figure . ConvNeXt-Tiny pipeline Architecture 2
+InceptionV3 (experiment 1)
+This experiment evaluated the baseline InceptionV3 architecture trained end-to-end on dermoscopic images. Preprocessing and augmentation followed the standardized pipeline illustrated in Figure 20, including resizing to 256 × 256, tensor conversion, ImageNet normalization, and the standard set of augmentations (horizontal flip, vertical flip, and 15° rotation). The classification head remained unmodified from the original architecture.
+A 5-fold stratified cross-validation was applied, and the model demonstrated modest validation performance due to architectural depth relative to dataset size. Testing the best-performing fold yielded an accuracy of 0.5504, precision 0.4970, recall 0.5504, and F1-score 0.4836. These results indicate that the baseline InceptionV3 model underfitted the dataset and was unable to extract sufficiently discriminative lesion representations in its default configuration.
+Figure . IncepetionV3 pipeline Architecture 1
+InceptionV3 (experiment 2)
+This experiment extended the baseline InceptionV3 by introducing a more expressive classification head designed to enhance feature discrimination. As illustrated in Figure 21, the modified head incorporated dropout and fully connected layers to improve regularization and nonlinear learning capacity. The preprocessing and augmentation pipeline remained identical to Experiment 1. Across 5-fold cross-validation, this configuration demonstrated improved validation stability. Testing the best fold produced an accuracy of 0.5840, precision 0.5078, recall 0.5840, and F1-score 0.5323. These results confirm that enhancing the classification head improves generalization relative to the baseline architecture but remains limited by the model’s depth and input-resolution constraints.
+Figure .  IncepetionV3 pipeline Architecture 2
+InceptionV3 (experiment 3)
+The third experiment further refined the InceptionV3 model by combining the enhanced classification head with selective unfreezing of deeper convolutional blocks, allowing partial fine-tuning of pretrained ImageNet features. The full pipeline is shown in Figure 22. This approach aimed to better adapt high-level semantic filters to dermoscopic textures and pigmentation patterns. This configuration achieved the strongest performance among the InceptionV3 variants. Testing the best fold resulted in an accuracy of 0.6092, precision 0.5746, recall 0.6092, and F1-score 0.5849. The improvements demonstrate that controlled fine-tuning allows the model to capture dataset-specific discriminative cues more effectively than head-only training.
+Figure . IncepetionV3 pipeline Architecture 3
+ResNet50 (experiment 1) 
+This experiment evaluated the baseline ResNet50 architecture without modification to the classification head. Preprocessing, augmentation, and training configurations followed the standard deep-learning pipeline (Figure 23). The model’s residual design offers strong representational capacity but, in its baseline form, may still underfit small medical datasets. Cross-validation confirmed moderate performance, and testing the best fold yielded an accuracy of 0.5735, precision 0.5287, recall 0.5735, and F1-score 0.5303. These outcomes indicate limited adaptation to dermoscopic features when only the final layers are optimized.
+Figure . ResNet50 pipeline Architecture 1
+ResNet50 (experiment 2)
+In this experiment, the classification head of ResNet50 was expanded with additional dropout and fully connected layers to improve robustness against overfitting. Preprocessing and augmentation remained consistent with earlier experiments. This modification resulted in noticeable improvements. Testing the best fold produced an accuracy of 0.6092, precision 0.6010, recall 0.6092, and F1-score 0.5868. The gains suggest that enriched classifier capacity enables more effective separation of lesion classes even without deeper fine-tuning of the backbone.
+Figure . ResNet50 pipeline Architecture 2
+ResNet50 (experiment 3)
+The third ResNet50 experiment combined the enhanced classification head from Experiment 2 with partial unfreezing of deeper residual blocks, enabling fine-tuning of higher-level representations. The full configuration is presented in Figure 25. This model delivered the strongest performance across all deep-learning architectures and all Phase III models. Testing achieved an accuracy of 0.8697, precision 0.8745, recall 0.8697, and F1-score 0.8669. These results demonstrate that ResNet50 benefits substantially from targeted fine-tuning and can effectively capture complex dermoscopic patterns when both the classification head and backbone are optimized.
+Figure . ResNet50 pipeline Architecture 3
+VGG19 (experiment 1)
+This experiment assessed the baseline VGG19 architecture using the standard preprocessing and augmentation pipeline (Figure 26). Due to its large parameter count and lack of residual connections, VGG19 often requires substantial data to avoid overfitting. Testing the best fold yielded an accuracy of 0.5378, precision 0.5040, recall 0.5378, and F1-score 0.5179. These results indicate that the baseline configuration struggled to generalize effectively on the dermoscopic dataset.
+Figure . VGG19 pipeline Architecture 1
+ VGG19 (experiment 2)
+This experiment introduced an enhanced classification head with dropout for regularization. The architecture followed Figure 27, while preprocessing and training remained identical to Experiment 1. Performance improved moderately, with testing accuracy reaching 0.5588, precision 0.5473, recall 0.5588, and F1-score 0.5384. Although the enhanced head reduced overfitting, overall performance remained limited by the architecture’s depth and parameter complexity.
+Figure . VGG19 pipeline Architecture 2
+ VGG19 (experiment 3)
+The final experiment for VGG19 combined the modified classification head with selective fine-tuning of deeper convolutional layers. This approach aimed to better adapt the pretrained filters to dermoscopic patterns. Testing the best performing fold produced a substantially improved accuracy of 0.7626, precision 0.7684, recall 0.7626, and F1-score 0.7490. These results demonstrate that fine-tuning is essential for VGG19 to effectively learn discriminative lesion attributes, enabling large improvements over the baseline model.
+Figure . VGG19 pipeline Architecture 3
+Summary Table of Ranked Classification Models
+To provide a clear overview of all classification models evaluated in Phase III, the following ranked table summarizes the performance of every classification experiment based on test accuracy. This ranking helps highlight which models generalized best to unseen dermoscopic images and how different feature configurations or architectural changes impacted overall performance.
+Table . Summary Table of Ranked classification models
+Classification Models Comparison 
+This subsection compares the performance of the classification models used in Phase III, examining accuracy, efficiency, and overall effectiveness across experiments.
+Results Tables
+Table . Results tables of classification models
+Performance Graphs
+This subsection presents performance graphs for the classification models:
+Classical ML Models
+Deep Learning Models
+Confusion Matrices
+This subsection displays the confusion matrices for the classification models, providing insight into class-wise prediction accuracy and error distribution.
+Classical ML Models
+Deep Learning Models
+Model Strengths and Weaknesses 
+This subsection outlines the strengths and weaknesses of each classification model:
+Table . Strengths and weakenses of calssification models
+Impact of Dropout and Transfer Learning 
+Transfer learning was essential for all deep learning models in this project. Using ImageNet-pretrained weights helped the networks converge reliably and reach much higher accuracy than random initialization. However, the benefit was not the same for every architecture. ResNet50 gained the most from transfer learning and fine tuning, achieving 86.97% test accuracy. In contrast, InceptionV3 showed strong results during cross validation but did not generalize well, with its best test accuracy reaching only 60.92%. Dropout also had different effects depending on the model. Architectures with weaker built-in regularization, such as VGG19, improved the most rising from 53.78% to 76.26% after adding dropout and unfreezing deeper layers. ResNet50 also benefited from moderate dropout settings. Meanwhile, InceptionV3 became less stable when too much dropout was used, which contributed to its lower test performance. Overall, the results show that good performance in medical imaging does not come from transfer learning alone. Each model needs dropout and fine-tuning strategies that match its design. The best generalization comes from combining pretrained weights, carefully chosen regularization, and evaluation on a separate test set rather than relying only on cross validation.
+ Cross-Validation Results Summary 
+This subsection provides a summary of the cross-validation results, highlighting overall model performance consistency across folds and comparing stability and reliability metrics.
+Table  Cross-Validation Results Classification
+ Visualization of result
+Figure . Sample ANN predictions on the test set.
+Figure . Sample ResNet50 predictions on the test set.
+Phase III segmentation Models Comparison 
+In Phase III, we conducted unified experiments across all segmentation models, incorporating insights and lessons learned from Assignments 1 and 2 to refine training strategies and improve consistency in evaluation.
+Segmentation Experiments
+We choose numbers of models some custom and tried to see which version can gives as better results.
+Table . Segmentation experiments
+From comparative table below for segmentation results across models and versions we can see that nearly all versions give good results and very near of each other's.
+Table . Segmentation Expermint's results.
+Results Tables
+This subsection compares the performance of the Segmentation models (best version of each one) used in Phase III, examining Dice Coefficient, Pixel Accuracy, and overall effectiveness across experiments.
+Table  Segmentation Phase III result tables
+Performance Graphs
+This subsection presents performance graphs for best versions of the segmentation models:
+Figure  LightWeightUNet Performance graphs
+Figure  MiniViT-Unet Performance graphs
+Figure  Segformer Performance graphs
+Figure  DeepLabV3+Performance graphs
+Figure  Attention UNet Performance graphs
+Visualization of result 
+This subsection provides visual representations of the segmentation results.
+Figure  LightWeightUNet result Visualization
+Figure  HybridMiniViT-Unet result Visualization
+Figure  SegFormer result Visualization
+Figure  DeepLabV3+ result Visualization
+Figure  U-Net result Visualization
+Model Strengths and Weaknesses 
+This subsection outlines the strengths and weaknesses of each segmentation model:
+Table . strengths and weaknesses of segmentation models.
+Impact of Dropout and Transfer Learning 
+Transfer learning has great impact in our result:
+Significant improvement in accuracy and segmentation quality even with limited training data.
+Faster convergence the model learns quicker because it starts with pretrained knowledge.
+Better feature extraction for patterns in lesions such as texture, color variation, and borders.
+The following table summarizes the key differences between training from scratch and transfer learning.
+Table . Training From Scratch And Transfer Learning Compraision.
+We do not use dropout in segmentation since we didn't face overfitting problem
+Cross-Validation Results Summary  
+Here are details cross validation results for best version of each model:
+Table  LightWeightUNet CV result summary
+Table  Hybrid MiniVit CV result summary
+Table  SegFormer CV result summary
+Table   DeepLab V3 CV result summary
+Table  Attention UNet CV result summary
+Phase III Detection Models Comparison 
+This subsection compares the performance of the Detection models used in Phase III, examining Mean IoU, mAP, and overall effectiveness across experiments.
+Results Tables
+Table . Detection models results.
+Performance Graphs
+Figure  YOLOv8 Performance Graphs
+Figure YOLOv8 precision per fold            Figure  YOLOv8 mAP@0.5 per fold
+             Figure  Recall per fold
+Figure  Faster R-CNN Performance Graphs
+Figure  Faster R-CNN mAP@0.5 per fold                          Figure  Faster R-CNN mAP@0.5:0.95 per fold
+Figure  RentinaNet Performance Graphs
+Figure  RentinaNet mAP@0.5 per fold                               Figure  RentinaNet mAP@0.5:0.95 per fold
+Figure  EfficientDet Performance Graphs
+Figure  DETR Performance Graphs
+Figure  DETR mAP@0.5:0.95                                       Figure  DETR mAP@0.5 per fold
+Confusion Matrices
+YOLOv8 Confusion Matrices
+Faster R-CNN Confusion Matrices
+RentinaNet Confusion Matrices
+EfficientDet Confusion Matrices
+DETR Confusion Matrices
+Model Strengths and Weaknesses 
+Table . Detection models strengths and weakness.
+Impact of Dropout and Transfer Learning 
+Transfer learning from COCO pre-trained weights proved essential for achieving robust performance on the limited HAM10000 dataset (6,409 training samples), with optimal results obtained through freezing 40-60% of backbone parameters. YOLOv8 achieved the highest performance (mAP@0.5 = 0.53, std = 0.0048) using partial backbone freezing, while Faster R-CNN achieved comparable results (mAP@0.5 = 0.52, std = 0.0061) through complete backbone freezing combined with explicit dropout in detection heads. Excessive freezing led to EfficientDet's failure (mAP@0.5 = 0.13), while DETR exhibited catastrophic instability (std = 0.45) unsuitable for small datasets. Data augmentation (mosaic, color jittering, geometric transforms) proved more effective than explicit dropout, with batch normalization providing sufficient implicit regularization as evidenced by minimal training-validation gaps and cross-validation stability below 1.5% for top models. Transfer learning provided approximately 100-200% performance improvement over training from scratch, demonstrating that strategic backbone freezing with aggressive domain-appropriate augmentation enables clinical deployment without complex regularization schemes.
+Cross-Validation Results Summary  
+Table . YOLOv8 CV result summary
+Table . Faster R-CNN CV result summary
+Table . RetinaNet CV result summary
+Table . EfficientDet CV result summary
+Table . DETR CV result summary
+Discussion of Phase III
+Phase III provided a comprehensive comparison of all models across the classification, segmentation, and detection tasks. By evaluating models under the same conditions, we were able to identify which approaches worked best, why certain models outperformed others, and what factors most strongly shaped the results. This section summarizes the key insights from these experiments and explains the performance patterns observed across different architectures.
+ Key Insights
+Why Certain Models Performed Better
+Classification 
+The classification results showed that model performance was mainly influenced by:
+The quality of feature representation
+How well the architecture fits small medical datasets
+The effectiveness of regularization and fine-tuning
+Classical ML models performed well when using the fused feature set (ResNet + LBP + Gabor + HSV). ANN (Exp.1) achieved the best classical result (83.61%) because it used rich handcrafted features and a simple architecture that generalizes well with limited data. KNN and SVM also benefited from these features but were limited by the high dimensionality and sensitivity to hyperparameters. Deep-learning models depended more on architecture design and fine-tuning depth. ResNet50-3 achieved the highest accuracy overall (86.97%), as residual connections and selective fine-tuning allowed it to adapt ImageNet features effectively to dermoscopic textures. InceptionV3 showed strong cross-validation but weaker test performance, indicating overfitting, while VGG19 improved substantially with dropout and fine-tuning, reaching 76.26%. Overall, the strongest models were those that combined transfer learning with well-tuned regularization and architectures suited to the dataset’s size and complexity, highlighting the need for model-specific optimization in medical image classification.
+Segmentation 
+The results clearly show that SegFormer and Attention U-Net achieved the best overall segmentation performance, significantly outperforming the other models across Dice, IoU, and pixel accuracy. This superiority is largely due to their architectural strengths:
+SegFormer leverages a fully transformer-based encoder that captures rich global context and long-range dependencies, enabling it to accurately segment lesions with highly irregular shapes and varying sizes. Its lightweight MLP decoder further enhances efficiency while preserving boundary precision.
+Attention U-Net integrates attention gates that emphasize lesion-relevant regions and suppress background artifacts, which is particularly beneficial in dermoscopy images where noise, hair, or low contrast can mislead standard CNNs.
+Both models achieved top Dice scores (SegFormer: 0.9257, Attention U-Net: 0.9222) and strong pixel accuracy, demonstrating their ability to consistently capture precise lesion boundaries and internal structures.
+In contrast, traditional CNN-based architectures (HybridNet-LightWeightUNet-, DeepLabV3+) and the hybrid MiniViT model provided stable performance but struggled with complex lesion borders, low-contrast regions, and fine-grained segmentation details. They were also more sensitive to scale variations and lacked the global reasoning abilities of transformer-based models.
+Although LightWeightUNet and MiniViT showed consistent results across folds and offered faster inference, their peak accuracy remained noticeably lower compared to transformer-enhanced models.
+Overall, architectures that incorporate attention mechanisms or transformer-based global reasoning demonstrated superior generalization and robustness, particularly when dealing with challenging lesion shapes and diverse skin patterns.
+Detection
+The detection results revealed that model performance was primarily driven by:
+Architecture design philosophy (single-stage vs. two-stage vs. transformer-based)
+Ability to handle severe class imbalance
+Anchor mechanism effectiveness for varied lesion sizes
+Training stability on limited medical imaging data
+YOLOv8 achieved the best overall performance (mAP@0.5 = 0.6076, Mean IoU = 0.8837) due to its optimized anchor-free detection head, efficient feature pyramid network, and superior handling of multi-scale lesions. Its end-to-end training pipeline and built-in augmentation strategies made it particularly well-suited for the HAM10000 dataset's diverse lesion appearances. The model demonstrated consistent performance across all folds (std = 0.0048), indicating strong generalization.
+Faster R-CNN ranked second (mAP@0.5 = 0.5220, Mean IoU = 0.7695), benefiting from its two-stage architecture that provides precise bounding box refinement. Its region proposal network effectively localized lesions, and the high precision (0.7105) and recall (0.7349) demonstrate reliable detection. However, the computational overhead of the two-stage process made it slower than single-stage alternatives.
+RetinaNet underperformed relative to expectations (mAP@0.5 = 0.3069, Mean IoU = 0.5811) despite using Focal Loss to address class imbalance. The model's reliance on predefined anchor boxes proved suboptimal for the wide variety of lesion sizes and aspect ratios in dermoscopic images.
+EfficientDet demonstrated catastrophic failure (mAP@0.5 = 0.1299), primarily due to excessive backbone freezing combined with the compound scaling approach that proved inappropriate for this small medical dataset. The BiFPN architecture, while theoretically advantageous, could not compensate for the insufficient feature adaptation.
+DETR exhibited the most severe instability (mAP@0.5 = 0.0381, std = 0.45), with performance ranging from complete failure (0.0000) to unexpectedly high scores (0.9772) across different folds. This inconsistency stems from the transformer architecture's requirement for extensive training data and prolonged convergence time—neither of which were available in this constrained medical imaging setting. The model's bipartite matching process struggled to stabilize on the imbalanced HAM10000 dataset.
+Key factors determining success:
+Transfer learning effectiveness: Models with optimal backbone freezing (40-60% for YOLOv8, 100% for Faster R-CNN) substantially outperformed those with either insufficient or excessive freezing.
+Class imbalance handling: YOLOv8's built-in class weighting and augmentation pipeline proved more effective than explicit Focal Loss (RetinaNet) or bipartite matching (DETR).
+Anchor-free design advantage: YOLOv8's anchor-free approach generalized better to diverse lesion morphologies than anchor-based methods (RetinaNet, Faster R-CNN).
+Training stability: Models requiring fewer epochs for convergence (YOLOv8, Faster R-CNN) achieved more consistent cross-validation results compared to transformer-based architectures.
+Overall, the strongest detection performance came from modern single-stage architectures that combined transfer learning with appropriate regularization and architecture designs suited to limited medical imaging datasets, with YOLOv8 representing the optimal balance of accuracy, speed, and reliability for clinical skin lesion detection.
+ Impact of Preprocessing and Augmentation
+Classification 
+Preprocessing and augmentation had a major effect on improving model stability and generalization. Standardizing image size, applying color normalization, and converting images to tensors ensured consistent inputs, allowing both classical ML and deep-learning models to learn more reliably. Simple augmentations (such as horizontal/vertical flips and small rotations) helped reduce overfitting by introducing natural variations seen in dermoscopic images. Models with weaker baseline performance, like ConvNeXt-Tiny and VGG19-1, showed the greatest benefit from these techniques, with noticeably more stable validation results. However, overly aggressive augmentation or dropout, especially in complex models like InceptionV3, sometimes reduced test accuracy, showing that preprocessing must match the model’s capacity. Overall, the standardized preprocessing pipeline strengthened robustness, while moderate and well-chosen augmentations improved generalization without altering true lesion characteristics.
+Segmentation 
+Pre-processing and augmentation notably improved segmentation outcomes:
+Table . Agumnetions Impacts on segemntion
+Augmentation was crucial in reducing overfitting and improving generalization, especially in models trained on limited segmentation data.
+Detection
+Preprocessing and augmentation strategies for the detection task differed substantially from classification and segmentation, reflecting the unique requirements of bounding-box prediction. Each detection architecture required model-specific preprocessing pipelines: YOLOv8 used 512×512 resolution with YOLO-normalized bounding boxes [xc, yc, w, h], Faster R-CNN employed 256×256 resolution with absolute pixel coordinates [x1, y1, x2, y2] for its Region Proposal Network, while RetinaNet and EfficientDet used 512×512 resolution with careful box clamping to prevent anchor drift. Notably, no explicit augmentation was applied during Phase III detection experiments, contrasting with the augmentation-heavy approaches used in classification and segmentation. This decision was driven by three main factors: (1) the HAM10000_bbox dataset's sufficient size (10,015 samples) provided adequate diversity without synthetic augmentation, (2) YOLOv8's built-in augmentation pipeline (mosaic composition, color jittering, geometric transforms) proved more effective than manual strategies, and (3) bounding-box annotations are more fragile than class labels or segmentation masks—improper augmentation can introduce coordinate misalignment or invalid boxes.
+The preprocessing-focused strategy yielded exceptional results, with YOLOv8 achieving the best performance (mAP@0.5 = 0.608, Mean IoU = 0.8837) and remarkable cross-validation stability (standard deviation = 0.0048). This consistency demonstrates that standardized preprocessing combined with architecture-appropriate transfer learning provided sufficient regularization without explicit augmentation. Models with strong batch normalization achieved training-validation gaps below 3%, while the absence of aggressive augmentation highlighted the importance of architectural regularization over data augmentation in detection tasks. Overall, the detection results reveal that preprocessing consistency and framework-integrated augmentation are more effective than explicit geometric transforms when working with annotated bounding boxes, enabling reliable generalization while maintaining annotation integrity across diverse lesion sizes and positions in dermoscopic images.
+ Limitations
+Imbalanced classes in datasets caused some models to bias toward dominant lesion types.
+Training networks required long training times, especially transformer-based models.
+Lighting variations & artifacts (hair, glare) reduced performance in some samples.
+Lack of multi-task training (combined segmentation-classification-detection) means tasks were still evaluated independently.
+Some models were sensitive to hyperparameter changes, making tuning time-consuming.
+Anomalies in Results
+Classification 
+The classification experiments revealed two notable anomalies. InceptionV3 (Experiment 3) achieved strong results during training and cross-validation, yet its test accuracy remained relatively low (0.6092), indicating that the model did not generalize as well as its validation performance suggested. In contrast, VGG19 (Experiment 3) showed the opposite behavior: its test accuracy (0.7626) slightly exceeded its cross-validation average, suggesting more stable generalization despite a large parameter count. These inconsistencies highlight that cross-validation alone was not always a reliable indicator of final performance and reinforce the need for independent test-set evaluation—especially when working with limited medical imaging data.
+Segmentation 
+MiniViT showed unstable CV performance, especially in Fold 5 where Dice dropped from ~0.73 → 0.54.
+Likely due to sensitivity to small lesions or limited training samples in that fold.
+Loss values for LightWeightUNet, MiniViT, DeepLab were unusually high (~0.992) despite moderate Dice.
+This suggests the loss function might have plateaued early or needs adjustment (Dice loss/combined loss could fix this).
+Some models had high pixel accuracy but lower Dice, indicating segmentation was good in large regions but poor on edges/boundaries.
+Detection
+The detection experiments revealed several significant anomalies that warrant detailed analysis. The most severe anomaly was DETR's extreme instability across cross-validation folds, exhibiting catastrophic inconsistency with performance ranging from complete failure (mAP@0.5 = 0.0000 in Folds 2 and 4) to unexpectedly exceptional results (mAP@0.5 = 0.9772 in Fold 5, surpassing even YOLOv8), yielding a standard deviation of 0.45—orders of magnitude higher than other models (YOLOv8: 0.0048, Faster R-CNN: 0.0061). The validation loss in Fold 4 exploded to 3.6920 while remaining below 0.8 in other folds, indicating that DETR's bipartite matching process completely failed to converge on certain data distributions, making transformer-based detection unreliable for small medical imaging datasets. EfficientDet's catastrophic underperformance (mAP@0.5 = 0.1299) represented another major anomaly, as excessive backbone freezing combined with compound scaling proved incompatible with the HAM10000 dataset—the BiFPN architecture could not adapt features without sufficient fine-tuning. Additionally, RetinaNet's underperformance (mAP@0.5 = 0.3069) was unexpected given its Focal Loss mechanism designed for class imbalance; the issue likely stemmed from predefined anchor boxes proving suboptimal for dermoscopic lesions' diverse sizes and aspect ratios, a limitation that YOLOv8's anchor-free design successfully avoided. Finally, both RetinaNet and EfficientDet exhibited unusually high validation losses (0.4398 and 0.8668 respectively) that plateaued early despite moderate mAP scores, suggesting their loss functions struggled to provide meaningful gradients for the medical imaging domain, contrasting sharply with YOLOv8 and Faster R-CNN's smooth convergence patterns.
+Decision fusion 
+Decision fusion is particularly effective in situations where different models excel in different aspects of prediction. Instead of relying on a single classifier, combining the decisions of multiple models reduces misclassification risk and enhances generalization.
+Classification Fusion 
+To improve classification robustness, we applied a prediction-level fusion for 7-class skin-lesion classification. combining two deep CNN models (ResNet50 and VGG19) with three classical classifiers (ANN, SVM, and KNN). The fusion performance was systematically optimized through an extensive evaluation of multiple fusion strategies, including Weighted, Average, and Voting approaches, alongside thousands of weight combinations to identify the most effective ensemble configuration.
+For the classical branch, each image is represented using a hybrid fused feature vector that concatenates:
+a 2048-dimensional ResNet50 deep embedding, and
+handcrafted descriptors including Gabor features (3 frequencies × 4 orientations), LBP (radius = 2), and an HSV color histogram (16×16×16 bins).
+During inference, the CNN models output softmax probability scores. The classical models return probabilities using predict_proba when available; if not (e.g., SVM), decision scores are converted into pseudo-probabilities to ensure consistent probability fusion across all models.
+Results: The comprehensive analysis shown in Table 35 identified Weighted Fusion of all models as the optimal strategy. It achieved a test accuracy of 0.8867, outperforming every individual model. The final fused model attained strong overall performance, with a precision of 0.8719, recall of 0.8867, and an F1-score of 0.8753. The confusion matrix in Figure below (raw and normalized) provides class-wise insight into the remaining misclassifications.
+Table . Classification fusion results
+Figure . Confusion matrix for the classification models.
+Segmentation Fusion 
+To improve segmentation robustness, we evaluated multiple prediction-level fusion strategies using combinations of our top-performing models. The results in Table 36 show that Weighted Fusion with a strong SegFormer bias achieved the highest performance, reaching a Dice score of 0.9165, making it the best overall fusion method. This strategy benefits from SegFormer’s strong global attention features while still incorporating Att-U-Net’s localized attention and Lightweight U-Net’s boundary refinement.
+The second-best method was the Elite-2 Weighted Fusion (Dice = 0.9061), which uses only SegFormer and Attention U-Net. Despite its simplicity, it performed competitively, demonstrating that high-quality models can outperform larger ensembles when weights are properly optimized.
+Including all models in the fusion reduced accuracy (Dice = 0.9013), primarily due to weaker models introducing noise into the ensemble. Voting- and median-based strategies achieved moderate performance, showing greater stability but lower peak accuracy due to their tendency to oversmooth predictions or ignore confidence differences between models.
+Overall, the findings indicate that model quality matters more than model quantity in ensembling. Fusions that prioritize the strongest models (particularly transformer-based architectures) deliver the best segmentation performance.
+Table  segmentation fusion results
+Figure  Visualization of segmentation models fusion (Top 3) result
+Conclusion
+This section summarizes the key outcomes from the classification, segmentation, and detection tasks, highlighting the models that achieved the strongest performance and the factors that influenced their results.
+Summary of Findings
+This section provides an overview of the main findings derived from the experimental evaluations.
+Classification Task
+The classification results showed clear differences in how well the models performed. The best overall model was ResNet50 (Experiment 3), which achieved the highest accuracy (0.8697) along with strong precision, recall, and F1-score. This makes it the most reliable model for classifying dermoscopic images. Among the classical ML models, the ANN models performed the best. ANN-1 reached 0.8361 accuracy, and ANN-2 and KNN also performed well (around 0.81). These models consistently outperformed all SVM variants, which achieved between 0.75 and 0.78 accuracy. This shows that combining handcrafted features with a simple neural network was more effective than SVM-based approaches. Deep learning models showed more variation. VGG19-3 performed strongly (0.7626 accuracy), but several other architectures such as early versions of InceptionV3 and ConvNeXt-Tiny performed noticeably lower, with accuracies between 0.55 and 0.65. These models needed more tuning and were more sensitive to dropout and transfer learning settings. Overall, the findings show that carefully tuned deep-learning models, especially those that fine-tune deeper layers (like ResNet50-3), deliver the best performance. Classical ML models remain competitive, but they fall slightly behind the top deep-learning methods in final test accuracy.
+Segmentation Task
+From previous section we can see that:
+SegFormer achieved the highest overall segmentation performance, obtaining a Dice score of 0.9257 and Pixel Accuracy of 0.9597, with Attention U-Net following closely behind in all metrics.
+Transformer-based (SegFormer) and attention-enhanced (Attention U-Net) architectures demonstrated superior capability in capturing complex lesion boundaries and handling challenging dermoscopy patterns.
+LightWeightUNet and DeepLabV3+ offered faster inference and stable performance, but their accuracy remained noticeably lower, especially in detecting irregular, low-contrast, or fine-grained lesion regions.
+Detection Task
+YOLOv8 outperformed other detection models with IoU = 0.8837 and mAP = 0.6076.
+Faster R-CNN was second best, while EfficientDet and DETR struggled due to dataset nature and lesion size variability.
+Most Successful Techniques and Models
+The evaluation across all tasks revealed that certain models consistently outperformed others due to stronger feature extraction, better use of attention mechanisms, and more effective fine-tuning strategies. The following table summarizes the top-performing models for each task and the key reasons behind their success.
+Table . most successful techniques and models.
+Final Insight:
+A combined multi-task workflow using ResNet50 for classification, YOLOv8 for detection, and SegFormer for segmentation would provide a powerful end-to-end diagnostic pipeline for comprehensive skin lesion analysis.
+Future Work
+To further improve performance and move the system closer to clinical deployment, several directions can be explored.
+Model & Performance Enhancement
+Implement multi-task learning model that performs classification, detection, and segmentation within the same unified architecture instead of separate models.
+Experiment with advanced backbone networks such as Swin Transformer, SAM, and ViT-H models.
+Use Dice + BCE hybrid loss to improve boundary segmentation, especially for small lesions.
+Dataset Improvement
+Expand dataset size by integrating more dermoscopic sources and balancing minority lesion classes.
+Apply more advanced augmentation methods such as GAN-generated synthetic images, MixUp, CutMix, CLAHE enhancement.
+Include clinical metadata (age, sex, lesion location) to assist multimodal reasoning.
+ Clinical & Real-World Integration
+Collaborate with dermatologists for expert feedback, clinical validation, and model reliability checks.
+Integrate explainability tools Grad-CAM/attention maps to increase physician trust.
+GUI
+A web-based graphical user interface (GUI) was implemented to support end-to-end execution of the proposed image analysis pipeline. The interface enables users to upload an input image, which is then preprocessed and passed through the trained models for segmentation, lesion detection, and final classification. The GUI displays the intermediate outputs and the final prediction, allowing systematic evaluation of each processing stage. This implementation facilitates practical validation of the system and demonstrates its readiness for real-world deployment and further extension.
+Figure  GUI Interface
+WEBSITE
+A dedicated web-based platform was developed beside the GUI to provide an accessible interface for interacting with the proposed image analysis system. The website allows users to upload an input image, which is then processed through the complete pipeline, including preprocessing, segmentation, lesion detection, and classification. The backend integrates the trained models to perform inference, while the frontend presents the results in a clear and structured manner. The website displays both intermediate outputs and final predictions, enabling users to visually assess model performance. This implementation demonstrates the practical usability of the system and supports testing, validation, and future deployment. The source code for both the website and the GUI is available on GitHub.
+Figure  Website Interface
+DRIVE LINK
+Click here
+References
+
+--- TABLE 1 ---
+Section | ID | Name
+CAR | 2206712 | Manar Abdullah Alharbi
+CAR | 2205679 | Sama Salem Salloum
+CAR | 2212855 | Shahad Mohammed Ebrahim
+CAR | 2212857 | Mshael Waleed Alshwaf
+EAR | 2129509 | Rasha Alsabouni
+
+--- TABLE 2 ---
+Work | ID | Name
+Each team member collaborated and contributed to various project components. | 2206712 | Manar Abdullah Alharbi
+Each team member collaborated and contributed to various project components. | 2205679 | Sama Salem Salloum
+Each team member collaborated and contributed to various project components. | 2212855 | Shahad Mohammed Ebrahim
+Each team member collaborated and contributed to various project components. | 2212857 | Mshael Waleed Alshwaf
+Each team member collaborated and contributed to various project components. | 2129509 | Rasha Alsabouni
+
+--- TABLE 3 ---
+Dataset | Train | Test | Total | Classes | Task
+ISIC 2016 | 900 | 379 | 1,279 | 2 | Segmentation
+HAM10000 | 8,012 | 2,003 | 10,015 | 7 | Detection
+PH2 | 200 | - | 250 | 3 | Segmentation
+Derm7pt | 412 | 395 Test / 203 Valid | 1,011 | 7 | Classification
+ISIC 9-Class | 2,239 | 118 | 2,357 | 9 | Classification
+TOTAL | 12,412 | 2,500 | 14,912 |  | 
+
+--- TABLE 4 ---
+Notes | Number of images | Type | Dataset Name
+Includes 7-Point Checklist attributes and both dermoscopic & clinical views; suitable for explainable AI. | ~1,010 images (dermoscopic + clinical) | Classification | Derm7pt Dataset
+Covers nine diagnostic classes with high inter-class variability. | 2,357 labeled dermoscopic images | Classification | Skin Cancer 9-Classes (ISIC)
+Provides bounding boxes and diagnosis labels for seven lesion categories. | ~10,015 dermoscopic images with bounding boxes | Object Detection | ham10000_bbox
+Features high-quality expert masks under controlled imaging conditions. | 200 dermoscopic images | Segmentation | PH2 Dataset
+Benchmark segmentation dataset with expert-annotated lesion masks. | 900 training images and 379 test images | Segmentation | ISIC 2016 Skin Cancer Segmentation
+
+--- TABLE 5 ---
+Task | Models | Preprocessing
+Classification | Classical ML Models: ANN KNN SVM Deep Learning Models: ConvNeXt-Tiny InceptionV3 ResNet50 VGG19 | Classical ML Models: – Resize to 224×224  – Convert to tensors  – ImageNet normalization  – Extract 4 feature types: ResNet50/ResNet18 embeddings, LBP, Gabor, HSV histograms  – Concatenate & apply StandardScaler  – PCA tested (reduced performance) Deep Learning Models: – Resize to 256×256  – Convert to tensors  – ImageNet normalization  – Apply augmentation: horizontal/vertical flips + ±15° rotations  – Some experiments used dropout heads or partial backbone unfreezing
+Segmentation | HybridNet with ResNet34 HybirdMiniViT DeepLabv3+ Attention U-Net | - Resizing to 256 x 256 pixels. - Color Converted from BGR to RGB format - Normalization Pixel values scaled to the range [0, 1] - Binarization strictly enforce binary values (0 or 1)
+Segmentation | SegFormer | - Resizing to 256 x 256 pixels. - Color Converted from BGR to RGB format - Normalization standard statistical normalization (mean/std) using the Hugging Face SegformerImageProcessor - Binarization strictly enforce binary values (0 or 1)
+Detection | • YOLOv8 | - Resizing to 512×512 pixels - YOLO-normalized bounding boxes [xc, yc, w, h]
+Detection | • Faster R-CNN | - Resizing to 256×256 pixels - Convert to tensors, normalize to [0,1] - Boxes in pixel coordinates [x1, y1, x2, y2]
+Detection | • RetinaNet  • EfficientDet | - Resizing to 512×512 pixels - Convert to tensors, normalize to [0,1] - Boxes scaled to resized image coordinates - Boxes clamped to valid range [0, 512]
+Detection | • DETR | - DetrImageProcessor (automatic preprocessing) - Boxes normalized to [0,1] in COCO format
+
+--- TABLE 6 ---
+Classification | Classification | Classification | Classification | Classification | Classification | Classification
+Model | Optimizer | Loss function | Batch size | Learning rate | Input Size | epoch
+ANN | Adam | Sparse Categorical crossentropy | vary | 0.001 | vary | 20-100
+KNN | - | - | - | - | vary | 20-50
+SVM | - | - | - | - | vary | 20-50
+CNN | Adam | Sparse Categorical crossentropy | 32 or 64 | 0.001 | vary | 20-50
+Resnet50 | Adam | Cross Entropy Loss | 32 | 0.0001 | 224 | 10-20
+InceptionV3 | Adam | Sparse Categorical crossentropy | 32 | 0.00001 | 299 | 50
+MobileNetV2 | Adam | Categorical crossentropy | 32 or 64 | 0.00001 | 224 | 10
+Convnext-tiny | Adam | Cross Entropy Loss | 32 | 0.0001 | 224 | 10
+VGG19 | Adam | Categorical crossentropy | 32 | 0.0001 | 224×224 | 10
+Segmentation | Segmentation | Segmentation | Segmentation | Segmentation | Segmentation | Segmentation
+Model | Optimizer | Loss function | Batch size | Learning rate | Input Size | epoch
+DeepLabV3 | Adam | Cross Entropy Loss | 1-4 | 0.0001 | 224×224 | 10
+Mask R-CNN | Adam | sum of Mask R-CNN's built-in losses | 1-4 | 0.0001 | 224×224 | 10
+SegFormer | AdamW | Cross-Entropy (built-in) | 4 | 0.00001 | 128×128 | 50
+U-Net Small | Adam | BCELoss | 4 | 0.001 | 224×224 | 10
+MedSAM | Adam | Dice Loss | 1 (with 8-step gradient accumulation) | 0.0001 | 1024×1024 (internal) 128×128 (I/O) | 20
+Attention U-Net | Adam | Dice Loss | 8 | 0.0001 | 128×128 | 40
+Hybrid U-Net (DSC) | Adam | Dice Loss | 8 | 0.0001 | 128×128 | 40
+MobileNetV2-UNet | Adam | Binary Crossentropy + Dice Loss | 16 | 0.001 | 256×256 | 40
+Detection | Detection | Detection | Detection | Detection | Detection | Detection
+Model | Optimizer | Loss function | Batch size | Learning rate | Input Size | epoch
+YOLOv8 | AdamW (YOLOv8 default) | Default | 16 (Default) | 0.001 | 640×640 | 20
+EfficientDet | AdamW | Default | 1 | 0.0001 | 512×512 | 20
+RetinaNet | SGD | Focal Loss + Smooth L1 | 8 | 0.001 | 512×512 | 25
+FCOS | SGD | Focal Loss + GIoU | 8 | 0.001 | 512×512 | 50
+
+--- TABLE 7 ---
+ |  |  |  |  |  |  | 
+Segmentation | Segmentation | Segmentation | Segmentation | Segmentation | Segmentation | Segmentation | Segmentation
+Model | Experments # | Epoch | Folds | Image Size | Optimizer | Batch Size | Batch Size
+LightWeightUNet | 1 | 20 | 5 | 256 | AdamW: lr=1e-4 | 8 | 8
+LightWeightUNet | 2 | 20 | 5 | 256 | AdamW: lr=1e-4 | 8 | 8
+LightWeightUNet | 3 | 20 | 5 | 256 | AdamW: lr=1e-4 | 8 | 8
+HybirdMiniViT | 1 | 20 | 5 | 256 | AdamW: lr=1e-4 | 8 | 8
+HybirdMiniViT | 2 | 20 | 5 | 256 | AdamW: lr=1e-4 | 8 | 8
+HybirdMiniViT | 3 | 20 | 5 | 256 | AdamW: lr=1e-4 | 8 | 8
+SegFormer | 1 | 20 | 5 | 256 | AdamW: lr=1e-4 | 8 | 8
+SegFormer | 2 | 20 | 5 | 256 | AdamW: lr=1e-4 | 8 | 8
+DeepLabv3+ | 1 | 20 | 5 | 256 | AdamW: lr=1e-4 | 8 | 8
+DeepLabv3+ | 2 | 20 | 5 | 256 | AdamW: lr=1e-4 | 8 | 8
+DeepLabv3+ | 3 | 20 | 5 | 256 | AdamW: lr=1e-4 | 8 | 8
+Attention U-Net | 1 | 20 | 5 | 256 | AdamW: lr=1e-4 | 8 | 8
+Attention U-Net | 2 | 20 | 5 | 256 | AdamW: lr=1e-4 | 8 | 8
+Detection | Detection | Detection | Detection | Detection | Detection | Detection | Detection
+Model | Experments # | Epoch | Folds | Image Size | Optimizer | Batch Size | Score Threshold
+Yolo8 | - | 20 | 5 | 512 |  | 16 | default
+Faster R-CNN | - | 20 | 5 | 256 | SGD: lr=0.005 momentum=0.9 weight_decay=0.0005 | 4 | default
+RetinaNet | - | 20 | 5 | 512 | SGD: lr=0.005 momentum=0.9 weight_decay=0.0005 | 4 | 0.5
+EfficientDet | - |  |  | 512 | AdamW:  lr=0.0001 weight_decay=0.0001 | 8 | default
+Deter | - |  |  | 256 | AdamW:  lr=0.0001 weight_decay=0.0001 | 4 | default
+
+--- TABLE 8 ---
+Classification (Classical) | Classification (Classical) | Classification (Classical) | Classification (Classical) | Classification (Classical) | Classification (Classical) | Classification (Classical) | Classification (Classical) | Classification (Classical) | Classification (Classical) | Classification (Classical) | Classification (Classical) | Classification (Classical)
+Classifier | Regularization Technique | Augmentation | Augmentation | Feature Method Used | Feature Method Used | Feature Method Used | Accuracy | Accuracy | Precision (Avg) | Precision (Avg) | Recall (Avg) | Recall (Avg)
+ANN | - | - | - | LBP | LBP | LBP | 0.40 | 0.40 | 0.39 | 0.39 | 0.42 | 0.42
+ANN | - | - | - | ORB | ORB | ORB | 0.34 | 0.34 | 0.31 | 0.31 | 0.37 | 0.37
+SVM | - | - | - | LBP | LBP | LBP | 0.3644 | 0.3644 | 0.3113 | 0.3113 | 0.3588 | 0.3588
+SVM | - | - | - | ORB | ORB | ORB | 0.2627 | 0.2627 | 0.1287 | 0.1287 | 0.2153 | 0.2153
+KNN | - | - | - | LBP | LBP | LBP | 0.2797 | 0.2797 | 0.2598 | 0.2598 | 0.2894 | 0.2894
+KNN | - | - | - | ORB | ORB | ORB | 0.2627 | 0.2627 | 0.1957 | 0.1957 | 0.2153 | 0.2153
+ANN | - | - | - | LBP+ORB+CH | LBP+ORB+CH | LBP+ORB+CH | 0.39 | 0.39 | 0.39 | 0.39 | 0.41 | 0.41
+SVM | - | - | - | LBP+ORB+CH | LBP+ORB+CH | LBP+ORB+CH | 0.4492 | 0.4492 | 0.4751 | 0.4751 | 0.4884 | 0.4884
+KNN | - | - | - | LBP+ORB+CH | LBP+ORB+CH | LBP+ORB+CH | 0.4153 | 0.4153 | 0.3825 | 0.3825 | 0.4306 | 0.4306
+ANN | - | Balance the training set (oversampling) | Balance the training set (oversampling) | LBP+ORB+CH | LBP+ORB+CH | LBP+ORB+CH | 0.299 | 0.299 | 0.33 | 0.33 | 0.30 | 0.30
+SVM | - | Balance the training set (oversampling) | Balance the training set (oversampling) | LBP+ORB+CH | LBP+ORB+CH | LBP+ORB+CH | 0.405 | 0.405 | 0.27 | 0.27 | 0.41 | 0.41
+KNN | - | Balance the training set (oversampling) | Balance the training set (oversampling) | LBP+ORB+CH | LBP+ORB+CH | LBP+ORB+CH | 0.157 | 0.157 | 0.29 | 0.29 | 0.16 | 0.16
+ANN | - | Balance + Augmentation | Balance + Augmentation | LBP+ORB+CH | LBP+ORB+CH | LBP+ORB+CH | 0.319 | 0.319 | 0.35 | 0.35 | 0.32 | 0.32
+SVM | - | Balance + Augmentation | Balance + Augmentation | LBP+ORB+CH | LBP+ORB+CH | LBP+ORB+CH | 0.397 | 0.397 | 0.27 | 0.27 | 0.40 | 0.40
+KNN | - | Balance + Augmentation | Balance + Augmentation | LBP+ORB+CH | LBP+ORB+CH | LBP+ORB+CH | 0.146 | 0.146 | 0.34 | 0.34 | 0.15 | 0.15
+Classification (CNN-based) | Classification (CNN-based) | Classification (CNN-based) | Classification (CNN-based) | Classification (CNN-based) | Classification (CNN-based) | Classification (CNN-based) | Classification (CNN-based) | Classification (CNN-based) | Classification (CNN-based) | Classification (CNN-based) | Classification (CNN-based) | Classification (CNN-based)
+Classifier | Regularization Technique | Regularization Technique | Additional data preprocessing | Additional data preprocessing | Train/Val Acuracy | Test Accuracy | Test Accuracy | Precision (Avg) | Precision (Avg) | Recall (Avg) | Recall (Avg) | F1-Score
+CNN | - | - | - | - | - | 0.27 | 0.27 | 0.33 | 0.33 | 0.28 | 0.28 | -
+CNN | Dropout | Dropout | - | - | - | 0.33 | 0.33 | 0.23 | 0.23 | 0.33 | 0.33 | -
+CNN | Early Stopping (Patience = 10) | Early Stopping (Patience = 10) | - | - | - | 0.38 | 0.38 | 0.42 | 0.42 | 0.49 | 0.49 | -
+CNN | Early Stopping (Patience = 10) Dropout | Early Stopping (Patience = 10) Dropout | - | - | - | 0.4 | 0.4 | 0.48 | 0.48 | 0.45 | 0.45 | -
+CNN | - | - | Oversample the training set | Oversample the training set | - | 0.372 | 0.372 | 0.325 | 0.325 | 0.372 | 0.372 | 0.346
+CNN | Dropout | Dropout | Oversample the training set | Oversample the training set | - | 0.395 | 0.395 | 0.329 | 0.329 | 0.395 | 0.395 | 0.352
+CNN | - | - | augmentation on dataset | augmentation on dataset | - | 0.030 | 0.030 | 0.210 | 0.210 | 0.030 | 0.030 | 0.025
+CNN | Dropout | Dropout | augmentation on dataset | augmentation on dataset | - | 0.025 | 0.025 | 0.150 | 0.150 | 0.025 | 0.025 | 0.018
+ResNet50 custom (#1) | Dropout | Dropout | - | - | Train :0.897 Val: 0.732 | 0.58 | 0.58 | 0.60 | 0.60 | 0.57 | 0.57 | 0.55
+Convnext -tiny custom (#2) | Dropout | Dropout | - | - | Train: 0.941 Val: 0.729 | 0.6441 | 0.6441 | 0.6095 | 0.6095 | 0.6181 | 0.6181 | 0.5816
+ResNet50 (#3) | Dropout | Dropout | - | - | Train: 0.7535 Val: 0.6101 | 0.53 | 0.53 | 0.56 | 0.56 | 0.50 | 0.50 | 0.48
+InceptionV3 | - | - | - | - | Train: 0.6607 Val: 0.6456 | 0.65 | 0.65 | 0.62 | 0.62 | 0.65 | 0.65 | 0.63
+MobileNetV2 | Dropout (0.6, 0.5) | Dropout (0.6, 0.5) | - | - | Train: 0.49  Val:  0.5544 | 0.5544 | 0.5544 | 0.3074 | 0.3074 | 0.5544 | 0.5544 | 0.3955
+VGG19 | Dropout (0.5) | Dropout (0.5) | - | - |  | 0.551 | 0.551 | 0.309 | 0.309 | 0.551 | 0.551 | 0.396
+
+--- TABLE 9 ---
+Custom models specification | Custom models specification | Custom models specification | Custom models specification
+Experiment# | Classifier Head | Fine-tuning | Notes
+1 | Multi-layer head (2 hidden layers + LayerNorm + GELU + Dropout) | Last 3 layers partially unfrozen; backbone not frozen | -Stronger head with advanced activation (GELU) and normalization (LayerNorm) for medical images; deeper fine-tuning -Used on augmented dataset
+2 | Multi-layer head (2 hidden layers + ReLU + Dropout) | Backbone unfrozen | -Stronger classifier; BatchNorm stabilizes learning -Used on augmented dataset
+3 | GAP Dense(512) Dropout(0.4) Dense(265) Dropout(0.3) Dense(128) Dropout(0.2) Dense(9) | Backbone Partial Frozen | -  GAP compresses spatial feature maps into a compact vector. - Dense layers (512 → 265 → 128) progressively reduce dimensionality and learn higher-level class features. - Dropout (0.4 → 0.3 → 0.2) provides staged regularization to reduce overfitting. - Final Dense (9) outputs logits for the 9 target classes.
+
+--- TABLE 10 ---
+Segmentation | Segmentation | Segmentation | Segmentation | Segmentation | Segmentation | Segmentation
+Model | Regulariza-tion Technique | Test Loss | IoU | Dice | Accuracy | Avg Inference Time (s)
+Mask R-CNN  (Fully trained) | None | 0.4947 | 0.7937 | 0.8723 | 0.9298 | 0.1096
+DeepLabV3 (Fully trained) | None | 0.2229 | 0.6217 | 0.7266 | 0.9068 | 0.0197
+DeepLabV3 (Frozen backbone) | None | 0.2269 | 0.6418 | 0.7473 | 0.9116 | 0.0227
+SegFormer | None | - | 0.9270 | - | 0.9664 | 0.0026
+MobileNet-Unet | None | - | 0.4994 | 0.6521 | - | 374.34 ms
+U-Net Small | None | 0.4050 | 0.4183 | 0.5694 | 0.8303 | 0.15
+MedSAM | Auto-Prompting + Fine-tuning | 0.0767 | 0.8773 | 0.9236 | - | 0.41591
+Attention U-Net | Partial Freezing (ResNet34 encoder stem) | 0.0629 | 0.9073 | 0.9504 | - | 0.01300
+Hybrid U-Net (DSC) | Partial Freezing + DSC + BRM | 0.0644 | 0.9017 | 0.9470 | - | 0.01241
+MobileNetV2-UNet | Dropout | - | 0.4994 | 0.6521 | - | 0.374
+
+--- TABLE 11 ---
+Detection | Detection | Detection | Detection | Detection | Detection
+Model | Regularization Technique | Accuracy | mAP | Mean IoU | Inference Time
+YOLOv8 | L2 Regularization | - | - | 0.9108 | 0.0119
+EfficientDet | L2 Regularization | - | - | 0.6699 | 0.0289
+RetinaNet | Focal Loss | - | 0.9208 | 0.9220 | -
+FCOS | Focal Loss (built-in) | - | 0.8897 | 0.8949 | 28.77 ms
+
+--- TABLE 12 ---
+Classical ML models | Classical ML models | Classical ML models | Classical ML models | Classical ML models
+Rank | Model | Experiment | Description | Test Accuracy
+1 | ANN | Exp. 1 | Full fused features: ResNet50 + LBP + Gabor + HSV | 0.8361
+2 | KNN | Exp. 1 | Fused features; k = 5 with distance weighting | 0.8151
+3 | ANN | Exp. 2 | Reduced version of the fused feature set | 0.8130
+4 | SVM | Exp. 1 | RBF kernel; full fused feature vector | 0.7815
+5 | SVM | Exp. 2 | ResNet18 + reduced HSV feature set | 0.7542
+6 | SVM | Exp. 3 | ResNet18 + Gabor + HSV (no LBP) | 0.7521
+Deep learning models | Deep learning models | Deep learning models | Deep learning models | Deep learning models
+Rank | Model | Experiment | Description | Test Accuracy
+7 | ResNet50 | Exp. 3 | Fine-tuned backbone + enhanced classifier head | 0.8697
+8 | VGG19 | Exp. 3 | Fine-tuned backbone + enhanced classifier head | 0.7626
+9 | ConvNeXt-Tiny | Exp. 2 | Enhanced classifier head | 0.6492
+10 | InceptionV3 | Exp. 3 | Fine-tuned backbone + enhanced classifier head | 0.6092
+11 | ResNet50 | Exp. 2 | Enhanced classifier head | 0.6092
+12 | ConvNeXt-Tiny | Exp. 1 | Baseline ConvNeXt-Tiny | 0.5987
+13 | InceptionV3 | Exp. 2 | Enhanced classifier head | 0.5840
+14 | ResNet50 | Exp. 1 | Baseline ResNet50 | 0.5735
+15 | VGG19 | Exp. 2 | Enhanced classifier head | 0.5588
+16 | InceptionV3 | Exp. 1 | Baseline InceptionV3 | 0.5504
+17 | VGG19 | Exp. 1 | Baseline VGG19 | 0.5378
+17 | VGG19 | Exp. 1 | Baseline VGG19 | 0.5378
+
+--- TABLE 13 ---
+Classical ML models | Classical ML models | Classical ML models | Classical ML models | Classical ML models | Classical ML models
+Model | Experiment # | Accuracy | Precision | Recall | F1-score
+ANN | 1 | 0.8361 | 0.8082 | 0.8361 | 0.8189
+ANN | 2 | 0.8130 | 0.8074 | 0.8130 | 0.7984
+KNN | - | 0.8151 | 0.8031 | 0.8151 | 0.8041
+SVM | 1 | 0.7815 | 0.7942 | 0.7815 | 0.7587
+SVM | 2 | 0.7542 | 0.7564 | 0.7542 | 0.7397
+SVM | 3 | 0.7521 | 0.7529 | 0.7521 | 0.7339
+Deep Learning models | Deep Learning models | Deep Learning models | Deep Learning models | Deep Learning models | Deep Learning models
+Model | Experiment # | Accuracy | Precision | Recall | F1-score
+ConvNeXt-Tiny | 1 | 0.5987 | 0.5691 | 0.5987 | 0.5327
+ConvNeXt-Tiny | 2 | 0.6492 | 0.6010 | 0.6492 | 0.6078
+InceptionV3 | 1 | 0.5504 | 0.4970 | 0.5504 | 0.4836
+InceptionV3 | 2 | 0.5840 | 0.5078 | 0.5840 | 0.5323
+InceptionV3 | 3 | 0.6092 | 0.5746 | 0.6092 | 0.5849
+ResNet50 | 1 | 0.5735 | 0.5287 | 0.5735 | 0.5303
+ResNet50 | 2 | 0.6092 | 0.6010 | 0.6092 | 0.5868
+ResNet50 | 3 | 0.8697 | 0.8745 | 0.8697 | 0.8669
+VGG19 | 1 | 0.5378 | 0.5040 | 0.5378 | 0.5179
+VGG19 | 2 | 0.5588 | 0.5473 | 0.5588 | 0.5384
+VGG19 | 3 | 0.7626 | 0.7684 | 0.7626 | 0.7490
+
+--- TABLE 14 ---
+ANN Experiment 1 | ANN Experiment 2 | KNN
+ |  | 
+SVM Experiment 1 | SVM Experiment 2 | SVM Experiment 3
+ |  | 
+
+--- TABLE 15 ---
+InceptionV3 Experiment 1 | InceptionV3 Experiment 1 | InceptionV3 Experiment 1 | InceptionV3 Experiment 1 | InceptionV3 Experiment 1
+ |  |  |  | 
+InceptionV3 Experiment 2 | InceptionV3 Experiment 2 | InceptionV3 Experiment 2 | InceptionV3 Experiment 2 | InceptionV3 Experiment 2
+ |  |  |  | 
+InceptionV3 Experiment 2 | InceptionV3 Experiment 2 | InceptionV3 Experiment 2 | InceptionV3 Experiment 2 | InceptionV3 Experiment 2
+ |  |  |  | 
+ResNet50 Experiment 1 | ResNet50 Experiment 1 | ResNet50 Experiment 1 | ResNet50 Experiment 1 | ResNet50 Experiment 1
+ |  |  |  | 
+ResNet50 Experiment 2 | ResNet50 Experiment 2 | ResNet50 Experiment 2 | ResNet50 Experiment 2 | ResNet50 Experiment 2
+ |  |  |  | 
+ResNet50 Experiment 3 | ResNet50 Experiment 3 | ResNet50 Experiment 3 | ResNet50 Experiment 3 | ResNet50 Experiment 3
+ |  |  |  | 
+VGG19 Experiment 1 | VGG19 Experiment 1 | VGG19 Experiment 1 | VGG19 Experiment 1 | VGG19 Experiment 1
+ |  |  |  | 
+VGG19 Experiment 2 | VGG19 Experiment 2 | VGG19 Experiment 2 | VGG19 Experiment 2 | VGG19 Experiment 2
+ |  |  |  | 
+VGG19 Experiment 3 | VGG19 Experiment 3 | VGG19 Experiment 3 | VGG19 Experiment 3 | VGG19 Experiment 3
+ |  |  |  | 
+ConvNeXt-Tiny Experiment 1 | ConvNeXt-Tiny Experiment 1 | ConvNeXt-Tiny Experiment 1 | ConvNeXt-Tiny Experiment 1 | ConvNeXt-Tiny Experiment 1
+ |  |  |  | 
+ConvNeXt-Tiny Experiment 2 | ConvNeXt-Tiny Experiment 2 | ConvNeXt-Tiny Experiment 2 | ConvNeXt-Tiny Experiment 2 | ConvNeXt-Tiny Experiment 2
+ |  |  |  | 
+
+--- TABLE 16 ---
+ANN Experiment 1 | ANN Experiment 2
+ | 
+SVM Experiment 1 | SVM Experiment 2
+ | 
+SVM Experiment 3 | KNN
+ | 
+
+--- TABLE 17 ---
+InceptionV3 Experiment 1 | InceptionV3 Experiment 1
+ | 
+InceptionV3 Experiment 2 | InceptionV3 Experiment 2
+ | 
+InceptionV3 Experiment 3 | InceptionV3 Experiment 3
+ | 
+ResNet50 Experiment 1 | ResNet50 Experiment 1
+ | 
+ResNet50 Experiment 2 | ResNet50 Experiment 2
+ | 
+ResNet50 Experiment 3 | ResNet50 Experiment 3
+ | 
+VGG19 Experiment 1 | VGG19 Experiment 1
+ | 
+VGG19 Experiment 2 | VGG19 Experiment 2
+ | 
+VGG19 Experiment 3 | VGG19 Experiment 3
+ | 
+ConvNeXt-Tiny Experiment 1 | ConvNeXt-Tiny Experiment 1
+ | 
+ConvNeXt-Tiny Experiment 2 | ConvNeXt-Tiny Experiment 2
+ | 
+
+--- TABLE 18 ---
+Classical ML models | Classical ML models | Classical ML models
+Model | Strength | Weakness
+ANN (Exp. 1) | Strongest classical ML performer (83.61%). Effectively leverages fused handcrafted + CNN features with simple, efficient inference. | Performance limited by handcrafted feature quality; cannot learn new representations from raw images.
+ANN (Exp. 2) | Maintains high accuracy (81.30%) with a simpler compressed feature representation. Architecture remains lightweight and interpretable. | Dimensionality reduction removes some discriminative information, slightly reducing accuracy.
+KNN | Extremely simple, training-free classifier with fully interpretable nearest-neighbor decisions. | High-dimensional feature space severely degrades performance; sensitive to noise and not scalable.
+SVM (Exp. 1) | RBF kernel provides strong non-linear decision boundaries, achieving 78.15% accuracy on fused features. | Requires careful parameter tuning; still constrained by handcrafted feature space.
+SVM (Exp. 2) | Reduced feature dimensionality improves efficiency while maintaining competitive accuracy (75.42%). | Lower accuracy than Exp. 1, showing that aggressive feature reduction removes useful information.
+SVM (Exp. 3) | Provides insight into texture feature contribution by isolating feature groups. | Slightly lower performance (75.21%), confirming LBP is important for dermoscopy texture representation.
+Deep Learning models | Deep Learning models | Deep Learning models
+Model | Strength | Weakness
+ConvNeXt-Tiny (Exp. 2) | Enhanced classifier head improves generalization, reaching 64.92% accuracy. | Still well below top-performing models; limited by shallow design and small input resolution.
+InceptionV3 (Exp. 1) | Multi-scale Inception modules extract features at different receptive fields efficiently. | Baseline performance low (55.04%); requires stronger regularization and fine-tuning.
+InceptionV3 (Exp. 2) | Improved regularization leads to better performance (58.40%) and more stable validation behavior. | Still underperforms compared to deeper or fine-tuned models; multi-branch design may overfit.
+InceptionV3 (Exp. 3) | Best-performing Inception variant; fine-tuning enables improved feature adaptation (60.92%). | Still significantly below top models: architecture does not generalize as well to dermoscopic patterns.
+ResNet50 (Exp. 1) | Residual connections support stable optimization and strong feature reuse. | Baseline configuration underperforms (57.35%) without classifier enhancement or fine-tuning.
+ResNet50 (Exp. 2) | Improved classifier head increases performance (60.92%) and generalization. | Still below fine-tuned version: shallow modifications are not enough for optimal learning.
+ResNet50 (Exp. 3) | Best-performing model overall (86.97%); fine-tuning + enhanced head capture rich dermoscopic patterns. Efficient: far fewer parameters than VGG19. | Higher training complexity; requires careful fine-tuning strategy.
+VGG19 (Exp. 1) | Simple, fully convolutional design offers clear interpretability and stable feature extraction. | Weak generalization (53.78%); lacks residual connections and requires strong regularization.
+VGG19 (Exp. 2) | Dropout-enhanced head reduces overfitting and improves performance slightly (55.88%). | Still among lowest performers, model is extremely large and sensitive to overfitting.
+VGG19 (Exp. 3) | Large gain in accuracy (76.26%) after fine-tuning; consistent generalization and improved stability. | Very large model (144M parameters); slower and less efficient than ResNet50 for similar accuracy.
+ConvNeXt-Tiny (Exp. 2) | Enhanced classifier head improves generalization, reaching 64.92% accuracy. | Still well below top-performing models; limited by shallow design and small input resolution.
+
+--- TABLE 19 ---
+Classical ML models | Classical ML models | Classical ML models | Classical ML models | Classical ML models | Classical ML models | Classical ML models | Classical ML models | Classical ML models
+Model | Accuracy | Accuracy | Precision | Precision | Recall | Recall | F1-score | F1-score
+Model | train | validation | train | validation | train | validation | train | validation
+ANN Exp #1 | 0.9348 ± 0.0035 | 0.6411 ± 0.0116 | 0.9365 ± 0.0038 | 0.6442 ± 0.0159 | 0.9348 ± 0.0035 | 0.6411 ± 0.0116 | 0.9351 ± 0.0035 | 0.6400 ± 0.0132
+ANN Exp #2 | 0.9061 ± 0.0223 | 0.6060 ± 0.0173 | 0.9081 ± 0.0219 | 0.6095 ± 0.0168 | 0.9061 ± 0.0223 | 0.6060 ± 0.0173 | 0.9062 ± 0.0221 | 0.6046 ± 0.0179
+KNN | 0.9637 ± 0.0020 | 0.4907 ± 0.0137 | 0.9677 ± 0.0016 | 0.5261 ± 0.0127 | 0.9637 ± 0.0020 | 0.4907 ± 0.0137 | 0.9648 ± 0.0019 | 0.4910 ± 0.0154
+SVM Exp #1 | 0.8616 ± 0.0038 | 0.6228 ± 0.0113 | 0.8660 ± 0.0035 | 0.6414 ± 0.0140 | 0.8616 ± 0.0038 | 0.6228 ± 0.0113 | 0.8570 ± 0.0045 | 0.6080 ± 0.0117
+SVM Exp #2 | 0.8279 ± 0.0027 | 0.6550 ± 0.0129 | 0.8319 ± 0.0026 | 0.6636 ± 0.0128 | 0.8279 ± 0.0027 | 0.6550 ± 0.0129 | 0.8256 ± 0.0030 | 0.6492 ± 0.0135
+SVM Exp #3 | 0.8213 ± 0.0028 | 0.6480 ± 0.0180 | 0.8252 ± 0.0031 | 0.6573 ± 0.0194 | 0.8213 ± 0.0028 | 0.6480 ± 0.0180 | 0.8174 ± 0.0025 | 0.6407 ± 0.0192
+
+--- TABLE 20 ---
+Deep Learning models | Deep Learning models | Deep Learning models | Deep Learning models | Deep Learning models | Deep Learning models
+Model | Accuracy | Precision | Recall | F1-score | loss_val
+ConvNeXt-Tiny Exp #1 | 0.5646 ± 0.0112 | 0.5429 ± 0.0175 | 0.5646 ± 0.0112 | 0.5366 ± 0.0080 | 1.2208 ± 0.0144
+ConvNeXt-Tiny Exp #2 | 0.6281 ± 0.0222 | 0.6322 ± 0.0273 | 0.6281 ± 0.0222 | 0.6144 ± 0.0218 | 1.0073 ± 0.0184
+InceptionV3 Exp #1 | 0.4492 ± 0.0187 | 0.4244 ± 0.0297 | 0.4492 ± 0.0187 | 0.3954 ± 0.0150 | 1.4943 ± 0.0153
+InceptionV3 Exp #2 | 0.5126 ± 0.0163 | 0.4965 ± 0.0192 | 0.5126 ± 0.0163 | 0.4790 ± 0.0147 | 1.3617 ± 0.0157
+InceptionV3 Exp #3 | 0.5854 ± 0.0109 | 0.5489 ± 0.0134 | 0.5854 ± 0.0109 | 0.5630 ± 0.0104 | 1.1640 ± 0.0471
+ResNet50 Exp #1 | 0.5460 ± 0.0117 | 0.5363 ± 0.0230 | 0.5460 ± 0.0117 | 0.5184 ± 0.0125 | 1.3373 ± 0.0122
+ResNet50 Exp #2 | 0.6252 ± 0.0109 | 0.6364 ± 0.0214 | 0.6252 ± 0.0109 | 0.6095 ± 0.0123 | 1.0521 ± 0.0104
+ResNet50 Exp #3 | 0.7298 ± 0.0148 | 0.7387 ± 0.0146 | 0.7298 ± 0.0148 | 0.7319 ± 0.0146 | 0.8446 ± 0.0254
+VGG19 Exp #1 | 0.4719 ± 0.0113 | 0.4843 ± 0.0229 | 0.4719 ± 0.0113 | 0.4456 ± 0.0115 | 1.3557 ± 0.0284
+VGG19 Exp #2 | 0.4934 ± 0.0142 | 0.5116 ± 0.0249 | 0.4934 ± 0.0142 | 0.4682 ± 0.0169 | 1.3280 ± 0.0261
+VGG19 Exp #3 | 0.6745 ± 0.0032 | 0.6797 ± 0.0052 | 0.6745 ± 0.0032 | 0.6711 ± 0.0054 | 0.8867 ± 0.0142
+
+--- TABLE 21 ---
+Aspect / Model | SegFormer | Attention U-Net | LightWeightUNet | HybridMiniViT | DeepLabV3+
+Architecture Summary | Pure Transformer-based segmentation pipeline (no CNN backbone) using global attention | CNN-based U-Net enhanced with attention gates | Custom CNN-U-Net hybrid designed for efficiency | CNN backbone + embedded Mini-Transformer to inject global awareness | Dilated CNN architecture with multi-scale context extraction
+Encoder | MiT-B0 Transformer (pretrained ADE20K) | ResNet34 (ImageNet) | ResNet34 | ResNet34 + Mini-ViT inserted after Layer1 | ResNet34 + ASPP module
+Decoder | All-MLP lightweight fusion decoder | U-Net decoder + scSE attention | Lightweight U-Net decoder (single-conv blocks) | Attention U-Net decoder + scSE | DeepLab decoder for mask refinement
+Key Idea / Mechanism | Captures global context efficiently using hierarchical self-attention | Attention gates highlight lesions & suppress irrelevant background | Balance between accuracy & speed with reduced parameters | MHSA block adds global dependencies early | Multi-scale feature aggregation using ASPP
+Experiment Versions | V1: Full Fine-Tune  V2: Partial Freezing (Stage1) | V1: Full Fine-Tune  V2: Freeze Stem+Layer1 | V1: Full Fine-Tune  V2: freezing (Stem+Layer1) V3: freezing (Stem+Layer1 + Layer2) | V1: Full FT  V2: Freeze Stem  V3: Freeze Stem+Layer1 | V1: Full FT V2: Freeze (Stem+L1) V3: Freeze (Stem+L1+L2)
+Advantages | Excellent global feature extraction, strong boundary segmentation, lightweight decoding | Stable training, good texture-level segmentation, strong lesion localization | Fast training, fewer parameters, suitable for limited GPU | Best trade-off: CNN locality + ViT global reasoning, superior boundary precision | Strong performance for large lesions, robust to scale variation
+Limitations | Requires high GPU memory for attention ops, training sensitive to LR/weight decay | Computationally heavier than standard U-Net, performance limited for irregular shapes | May lose fine-grained details vs larger models, global context weaker | More complex than U-Net/HybridNet, requires tuning to avoid overfitting | Heavy model, slower inference, may blur thin lesions
+
+--- TABLE 22 ---
+Model | Version | Dice | IoU | Pixel Accuracy | Loss | Inference Time (ms)
+SegFormer | v1 (Best Fold) | 0.9257 | 0.8632 | 0.9597 | 0.1129 | 10.04
+SegFormer | v2 (Best Fold) | 0.9212 | 0.8555 | 0.9570 | 0.1157 | 11.22
+LightWeightUNet | v1 (Best Fold) | 0.7986 | 0.6682 | 0.8658 | 0.9923 | 8.61
+LightWeightUNet | v2 (Best Fold) | 0.7966 | 0.6651 | 0.8644 | 0.9922 | 8.69
+LightWeightUNet | v3 (Best Fold) | 0.7953 | 0.6634 | 0.8637 | 0.9923 | 8.86
+Hybrid ViT U-Net | v1 (Best Fold) | 0.7167 | 0.5627 | 0.7912 | 0.9923 | 17.94
+Hybrid ViT U-Net | v2 (Best Fold) | 0.7319 | 0.5814 | 0.8039 | 0.9922 | 18.24
+Hybrid ViT U-Net | v3 (Best Fold) | 0.7375 | 0.5885 | 0.8088 | 0.9922 | 18.47
+DeepLabV3+ | v1 (Best Fold) | 0.7217 | 0.5689 | 0.7940 | 0.9922 | 9.34
+DeepLabV3+ | v2 (Best Fold) | 0.7606 | 0.6175 | 0.8326 | 0.9922 | 9.17
+DeepLabV3+ | v3 (Best Fold) | 0.7529 | 0.6066 | 0.8264 | 0.9922 | 8.44
+Attention U-Net | v1 (Best Fold) | 0.9132 | 0.8419 | 0.9531 | 0.0880 | 9.98
+Attention U-Net | v2 (Best Fold) | 0.9222 | 0.8573 | 0.9568 | 0.0786 | 10.39
+
+--- TABLE 23 ---
+Segmentation | Segmentation | Segmentation | Segmentation | Segmentation
+Model | Dice Coefficient | Pixel Accuracy | Time/s | Loss
+LightWeightUNet | 0.7985 | 0.8657 | 0.0086 | 0.9922
+HybirdMiniViT | 0.7319 | 0.8038 | 0.0182 | 0.9922
+SegFormer | 0.9257 | 0.9597 | 0.01 | 0.1129
+DeepLabv3+ | 0.7216 | 0.7939 | 0.0093 | 0.9922
+Attention U-Net | 0.9221 | 0.9568 | 0.0103 | 0.078
+
+--- TABLE 24 ---
+Segmentation | Segmentation | Segmentation
+Model | Strengths | Weaknesses
+LightWeightUNet | - Fastest inference among all models (8.6–8.8 ms). - Lightweight architecture → efficient on limited GPU. - Stable performance across v1–v3. | - Low Dice & IoU (≈0.79 / 0.66).  - Misses fine lesion details.  - Weaker global context understanding → lower overall accuracy.
+HybridMiniViT (Hybrid ViT U-Net) | - Adds transformer reasoning → slightly improved v3 score (Dice 0.737).  - Consistent behavior across versions. | - Slowest model (~18 ms).  - Lower Dice / IoU than CNN-only or transformer models.  - Struggles with complex boundaries.
+SegFormer | - Best segmentation performance overall (Dice ~0.925, IoU ~0.863).  - Highest pixel accuracy (0.957–0.960).  - Strong boundary segmentation thanks to global attention. | - Requires more GPU memory than CNNs.  - Slightly slower inference (~10–11 ms).  - Sensitive to learning-rate and weight decay.
+DeepLabV3+ | - Good improvement in v2 (Dice 0.760, IoU 0.617).  - Strong for large lesions thanks to ASPP module.  - Inference time is fast (~8–9 ms). | - Lower accuracy compared to SegFormer and Attention U-Net.  - Performance drops on thin/small lesions.  - Can blur edges slightly.
+Attention U-Net | - Second-best model overall (Dice 0.913–0.922).  - Very low loss (0.078–0.088) → stable training.  - Excellent focus on lesion regions via attention.  - Good pixel accuracy (~0.956). | - Slightly slower (~10–10.3 ms).  - More complex architecture vs U-Net → longer training.  - Slightly weaker generalization than SegFormer.
+
+--- TABLE 25 ---
+Training From Scratch | Transfer Learning
+Requires large dataset | Works well with smaller datasets
+Slow training | Faster convergence
+Lower early performance | High initial accuracy from early epochs
+
+--- TABLE 26 ---
+Fold | Dice | IoU | Pixel_Acc | Loss | Inference_Time_ms
+1 | 0.7782999386 | 0.640532683 | 0.8441288131 | 0.9922324313 | 8.163473584
+2 | 0.7755900036 | 0.637047997 | 0.8540016583 | 0.9922478518 | 8.287502483
+3 | 0.8190183927 | 0.6966718518 | 0.8803087643 | 0.9922580655 | 8.248537861
+4 | 0.7598788621 | 0.6151072806 | 0.8344827379 | 0.9922370953 | 8.242617609
+5 | 0.7443344253 | 0.5994159308 | 0.8266026633 | 0.9922374487 | 8.26604619
+
+--- TABLE 27 ---
+Fold | Dice | IoU | Pixel_Acc | Loss | Inference_Time_ms
+1 | 0.7395747323 | 0.5912690746 | 0.8054760524 | 0.9922185838 | 20.96127216
+2 | 0.7359741053 | 0.5861387528 | 0.8181851251 | 0.9922256044 | 21.224725
+3 | 0.7686419598 | 0.6271522356 | 0.8328630584 | 0.9922298193 | 20.82750803
+4 | 0.712573271 | 0.5563444814 | 0.7855144228 | 0.992226292 | 20.64205048
+5 | 0.5427747263 | 0.382861914 | 0.5779792922 | 0.9922576355 | 20.74213742
+
+--- TABLE 28 ---
+Fold | Dice | IoU | Pixel_Acc | Loss | Inference_Time_ms
+1 | 0.9392866571 | 0.8863247627 | 0.9663389751 | 0.0816240481 | 10.41153604
+2 | 0.9284046057 | 0.8676687193 | 0.9625606537 | 0.08567758962 | 9.23944132
+3 | 0.9405045579 | 0.8884018699 | 0.9672666958 | 0.08388370129 | 9.390424913
+4 | 0.9389571754 | 0.8852452035 | 0.9676213946 | 0.07337249217 | 9.461166068
+5 | 0.9336154845 | 0.8765723756 | 0.9661037581 | 0.0853295731 | 9.398332444
+
+--- TABLE 29 ---
+Fold | Dice | IoU | Pixel_Acc | Loss | Inference_Time_ms
+1 | 0.7329406788 | 0.5844958335 | 0.8029512678 | 0.9922225752 | 8.572842331
+2 | 0.6544076863 | 0.4923176664 | 0.7363398416 | 0.992229913 | 8.691873299
+3 | 0.7243207618 | 0.5716894359 | 0.7903761183 | 0.9922566542 | 8.711417425
+4 | 0.7460619141 | 0.5975670083 | 0.8252706528 | 0.9922232607 | 8.518171915
+5 | 0.7022738802 | 0.54671754 | 0.7882706778 | 0.9922346451 | 8.966990165
+
+--- TABLE 30 ---
+Fold | Dice | IoU | Pixel_Acc | Loss | Inference_Time_ms
+1 | 0.9290055422 | 0.8684805068 | 0.960170814 | 0.07232925083 | 10.42509188
+2 | 0.9255213307 | 0.8625112796 | 0.9622677394 | 0.07552738913 | 9.954973919
+3 | 0.9322464508 | 0.8739149597 | 0.9628418514 | 0.0688369487 | 10.25471869
+4 | 0.9379295033 | 0.8834213659 | 0.9673023224 | 0.06291727722 | 10.13956757
+5 | 0.9275164503 | 0.8660237535 | 0.9614087514 | 0.07563813456 | 10.44913074
+
+--- TABLE 31 ---
+Detection | Detection | Detection | Detection | Detection | Detection
+Model | mAP@0.5 | mAP@0.5-0.95 | Precision | Recall | Mean IoU
+Yolo8 | 0.608 | 0.469 | 0.598 | 0.601 | 0.8837
+Faster R-CNN | 0.5220 | 0.2907 | 0.7105 | 0.7349 | 0.7695
+RetinaNet | 0.3069 | 0.1848 | - | - | 0.5811
+EfficientDet | 0.1299 | 0.0376 | - | - | -
+DETR | 0.0381 | 0.0101 | 0.57 | 0.30 | 0.2871
+
+--- TABLE 32 ---
+Detection | Detection | Detection
+Model | Strengths | Weaknesses
+YOLOv8 | - Very fast, real-time detection - End-to-end training - Lightweight for deployment | - Slightly lower accuracy on small objects - May miss very dense objects
+Faster R-CNN | - High accuracy, especially for small objects - Two-stage detector provides precise bounding boxes | - Slower inference than single -stage detectors - Heavy computational cost
+RetinaNet | - Handles class imbalance well with Focal Loss - Good accuracy for medium objects | - Slower than YOLO - Complex training compared to simpler detectors
+EfficientDet | - Efficient with good accuracy vs. speed trade-off - Scalable (D0–D7 versions) - Lightweight for deployment | - Complex architecture for larger versions - Slightly slower for real-time on high-res images
+DETR | - End-to-end transformer-based detector - Eliminates need for anchors - Handles global context well - Simple post-processing | - Slow to train and converge - High computational cost - May struggle with small objects initially
+
+--- TABLE 33 ---
+Fold | mAP@0.5 | mAP@0.5:0.95 | Final Train Loss | Final Val Loss
+1 | 0.6392 | 0.4967 | 2.11 | 2.11
+2 | 0.5899 | 0.4441 | 2.09 | 2.10
+3 | 0.6235 | 0.4903 | 2.09 | 2.12
+4 | 0.5938 | 0.4614 | 2.12 | 2.28
+5 | 0.5916 | 0.4525 | 2.13 | 2.16
+
+--- TABLE 34 ---
+Fold | mAP@0.5 | mAP@0.5:0.95 | Final Train Loss | Final Val Loss
+1 | 0.5496 | 0.3080 | 0.1052 | 0.1127
+2 | 0.5195 | 0.2884 | 0.1056 | 0.1196
+3 | 0.5150 | 0.2894 | 0.1046 | 0.1144
+4 | 0.5318 | 0.2976 | 0.1060 | 0.1160
+5 | 0.5219 | 0.2873 | 0.1057 | 0.1170
+
+--- TABLE 35 ---
+Fold | mAP@0.5 | mAP@0.5:0.95 | Final Train Loss | Final Val Loss
+1 | 0.3112 | 0.1883 | 0.3353 | 0.4347
+2 | 0.3016 | 0.1790 | 0.3198 | 0.4762
+3 | 0.3181 | 0.1922 | 0.3230 | 0.4472
+4 | 0.3120 | 0.1882 | 0.3268 | 0.4455
+5 | 0.2916 | 0.1763 | 0.3351 | 0.4398
+
+--- TABLE 36 ---
+Fold | mAP@0.5 | mAP@0.5:0.95 | Final Train Loss | Final Val Loss
+1 | 0.1236 | 0.0354 | 0.8742 | 0.9046
+2 | 0.1242 | 0.0354 | 0.8704 | 0.8994
+3 | 0.1244 | 0.0356 | 0.8678 | 0.8799
+4 | 0.1341 | 0.0385 | 0.8623 | 0.8730
+5 | 0.1303 | 0.0365 | 0.8623 | 0.8668
+
+--- TABLE 37 ---
+Fold | mAP@0.5 | mAP@0.5:0.95 | Final Train Loss | Final Val Loss
+1 | 0.6222 | 0.3591 | 0.7591 | 0.7548
+2 | 0.0000 | 0.0000 | 0.7929 | 0.8246
+3 | 0.8236 | 0.5308 | 0.7536 | 0.7656
+4 | 0.0000 | 0.0000 | 1.4427 | 3.6920
+5 | 0.9772 | 0.6851 | 0.7628 | 0.7801
+
+--- TABLE 38 ---
+Model(s) | Impact on Segmentation Performance
+LightWeightUNet, HybirdMiniViT, DeepLabv3+, Attention U-Net | • Standardized input size improved training stability • Normalization reduced intensity variation across datasets • Binary masks preserved lesion boundary clarity • Improved Dice/IoU especially on well-defined lesions
+SegFormer | • Advanced normalization boosted feature extraction • Better texture representation for transformer encoder • Contributed to highest Dice and Pixel Acc. in results • More robust to illumination & color variations
+
+--- TABLE 39 ---
+Fusion Strategy | Method | Dice Score | Weights / Logic | Models Used | Notes
+All Models | Weighted | 0.8867 | resnet=0.26, ann=0.15 knn=0.3, svm=0.18, vgg19=0.09 | All 5 | Highest accuracy overall; optimized weights successfully exploit model diversity.
+Top 3 Models | Weighted | 0.8845 | resnet=0.36, ann=0.21, knn=0.43 | Top 3 (resnet, ann, knn) | Strong performance, removes low-accuracy models for better efficiency.
+Top 3 Models | Average | 0.8824 | Equal Average | Top 3 (resnet, ann, knn) | Stable generalization from the best models
+All Models | Voting | 0.8802 | Hard Voting (Majority) | All 5 | simple baseline but loses soft confidence.
+
+--- TABLE 40 ---
+Fusion Strategy | Method | Dice Score | Weights / Logic | Models Used | Notes
+Top 3 (Heavy SegFormer Bias) | Weighted | 0.9165 (BEST) | segf:0.60, att:0.20, Ligh:0.20 | SegFormer, Att-U-Net, Lightweight U-Net | Highest accuracy overall; strong reliance on SegFormer improves boundary precision.
+Elite 2 (Heavy SegFormer Bias) | Weighted | 0.9061 | segf:0.65, att:0.35 | SegFormer, Att-U-Net | Very stable and fast; strong performance despite fewer models.
+All Models (Heavy SegFormer Bias) | Weighted | 0.9013 | Many models included | Full model set | Good generalization but diluted accuracy due to weaker models.
+Elite 2 (Hard Voting) | Voting | 0.8971 | Majority vote | SegFormer, Att-U-Net | Robust against outliers; slightly lower precision.
+Top 3 (Median Fusion) | Median | 0.8967 | Outlier removal | SegFormer, Att-U-Net, Lightweight U-Net | Stable but less precise; median reduces fine-boundary confidence.
+
+--- TABLE 41 ---
+Task | Best Model | Reason
+Classification | ResNet50 (fine-tuned) | Highest accuracy & robust feature extraction
+Segmentation | SegFormer, then Attention U-Net | Transformer attention + strong lesion boundary detection
+Detection | YOLOv8 | Best IoU/mAP & real-time inference speed

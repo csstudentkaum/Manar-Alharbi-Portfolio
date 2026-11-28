@@ -1080,6 +1080,28 @@ body.menu-open .drawer-overlay {
   animation: greeting-pop 0.7s cubic-bezier(0.34, 1.25, 0.64, 1) forwards;
 }
 
+/* Unique visitor count — sits before the eyes inside the greeting pill */
+.hero-visitor-count {
+  flex-shrink: 0;
+  display: inline-block;
+  min-width: 1.2ch;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: inherit;
+  opacity: 0.92;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.hero-visitor-count[hidden] {
+  display: none !important;
+}
+
 /* Minimal cartoon eyes — white sclera, black pupils */
 .hero-smile {
   flex-shrink: 0;

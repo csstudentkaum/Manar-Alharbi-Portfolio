@@ -5,3 +5,7 @@
 *.key
 credentials.json
 secrets.json
+.wrangler/
+.dev.vars
+anura/.dev.vars
+anura/.embed-build-secret

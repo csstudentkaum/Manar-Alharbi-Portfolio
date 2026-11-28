@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "updated": "2026-11-23",
+  "privacy": {
+    "authorized_name_en": "Manar Alharbi",
+    "authorized_name_ar": "منار الحربي",
+    "exclude_patterns": [
+      "GPA",
+      "gpa",
+      "4.88",
+      "transcript",
+      "grades",
+      "المعدل",
+      "درجات",
+      "Student ID",
+      "2206712",
+      "2205046",
+      "2006010",
+      "+966",
+      "50 731 6914",
+      "Report Grade",
+      "Reema",
+      "Alghamdi",
+      "Sara Saleh",
+      "Alsalmi",
+      "Haneen Banjar",
+      "Arwa Basbrain",
+      "Kawthar Moria",
+      "Mona Jamal",
+      "Mona Jammal",
+      "Majdi Shawosh",
+      "Renad Alzahrani",
+      "Mohammed Alshehri",
+      "Ragdah Magboul"
+    ],
+    "notes": "GPA, grades/transcripts, student IDs, phone numbers, and all unauthorized personal names must never be indexed or disclosed. Only Manar Alharbi / منار الحربي may be named."
+  },
+  "documents": [
+    {
+      "id": "cv-2026-11",
+      "title": "MANAR ALHARBI CV 2",
+      "type": "cv",
+      "path": "source-docs/cv.txt",
+      "original": "/Users/manaralharbi/Downloads/MANAR ALHARBI CV 2.pdf",
+      "status": "indexed",
+      "languages": ["en"],
+      "topics": ["profile", "education", "experience", "skills", "certifications", "projects"],
+      "notes": "Updated CV. GPA present in source but excluded from index."
+    },
+    {
+      "id": "saudia-2025",
+      "title": "SAUDIA Summer Training Final Report",
+      "type": "experience-report",
+      "path": "source-docs/saudia.txt",
+      "original": "/Users/manaralharbi/Downloads/SAUDIA SUMMER TRAINING FINAL REPORT  copy 2.pdf",
+      "status": "indexed",
+      "languages": ["en"],
+      "topics": ["experience", "metropolitan", "frontend", "agile"],
+      "notes": "Student ID and evaluation form grades excluded."
+    },
+    {
+      "id": "khotaa-report-2025-12",
+      "title": "KHOTAA Project Report (Smart Diabetic Foot Shield)",
+      "type": "project-report",
+      "path": "source-docs/khotaa.txt",
+      "original": "/Users/manaralharbi/Downloads/KHOTAA REPORT.pdf",
+      "status": "indexed",
+      "languages": ["en"],
+      "topics": ["khotaa"],
+      "notes": "Design/requirements-focused report (Dec 2025). Team project. Does not contain EfficientNetV2-S evaluation tables. Hardware simulation listed as upcoming/near-future work."
+    },
+    {
+      "id": "skin-cpcs432",
+      "title": "CPCS432 AI2 — Skin Lesion Classification for Early Cancer Detection",
+      "type": "project-report",
+      "path": "source-docs/skin.txt",
+      "original": "/Users/manaralharbi/Downloads/CPCS432 Ai2 Project - Skin Lesion Classification for Early Cancer Detection.docx",
+      "status": "indexed",
+      "languages": ["en"],
+      "topics": ["skin"],
+      "notes": "Detailed multi-task CV project. Metrics take precedence over CV one-line summary where they conflict."
+    },
+    {
+      "id": "portfolio-live",
+      "title": "Live portfolio project cards (script.js)",
+      "type": "portfolio",
+      "path": null,
+      "status": "harvested-at-runtime",
+      "languages": ["en"],
+      "topics": ["projects"],
+      "notes": "Harvested in browser from window.projects. Useful for metrics not yet in earlier reports (e.g. KHOTAA EfficientNetV2-S table)."
+    },
+    {
+      "id": "arainsights-2026",
+      "title": "AraInsights — Intelligent Arabic Review Analytics for Business Insights",
+      "type": "project-notes",
+      "path": "source-docs/arainsights.txt",
+      "original": null,
+      "status": "indexed",
+      "languages": ["en", "ar"],
+      "topics": ["arainsights", "nlp", "slm", "sentiment"],
+      "notes": "Samsung Innovation Campus (SIC) × Misk AI capstone. Binary Positive/Negative experiments; Gemma published on Hugging Face. Full platform and LLM recommendation pipeline still under development."
+    }
+  ],
+  "pending": [
+    {
+      "id": "khotaa-implementation",
+      "title": "KHOTAA Term-2 / Implementation & Evaluation Report",
+      "reason": "Needed for EfficientNetV2-S training details, Macro F1/AUC tables, Wokwi setup, Firebase schema, Flutter modules, and individual contribution split."
+    },
+    {
+      "id": "certs-pack",
+      "title": "Certification PDFs / Credly exports",
+      "reason": "Strengthen recruiter answers about NVIDIA, SDAIA, IBM, DataCamp credentials."
+    },
+    {
+      "id": "yolo-hajj",
+      "title": "YOLO Hajj emergency detection report",
+      "reason": "Only CV/portfolio summary currently indexed."
+    },
+    {
+      "id": "shipsmart",
+      "title": "ShipSmart technical notes",
+      "reason": "Clarify API (TrackingMore vs generic) and personal contributions."
+    }
+  ]
+}

@@ -1601,6 +1601,160 @@ function initProjectsScrollHint() {
   window.addEventListener("resize", refresh, { passive: true });
 }
 
+/* ─────────────────────────────────────────────────────────
+   HERO UNIQUE VISITOR COUNTER
+   Anonymous browser ID in localStorage (one device ≈ one visit).
+   Total comes from the Cloudflare Worker + D1 — never invented locally.
+───────────────────────────────────────────────────────── */
+const VISITOR_ID_KEY = "manar_portfolio_visitor_id";
+const VISITOR_ID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const VISITOR_API_FALLBACK = "https://anura-portfolio.manar-anura.workers.dev";
+let visitorCountRequest = null;
+let visitorCountBootstrapped = false;
+
+function createAnonymousVisitorId() {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  if (typeof crypto !== "undefined" && typeof crypto.getRandomValues === "function") {
+    const bytes = new Uint8Array(16);
+    crypto.getRandomValues(bytes);
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+    return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+  }
+  return null;
+}
+
+function readStoredVisitorId() {
+  try {
+    const fromLocal = localStorage.getItem(VISITOR_ID_KEY);
+    if (fromLocal && VISITOR_ID_RE.test(fromLocal)) return fromLocal;
+  } catch (_) { /* private mode */ }
+  try {
+    const fromSession = sessionStorage.getItem(VISITOR_ID_KEY);
+    if (fromSession && VISITOR_ID_RE.test(fromSession)) return fromSession;
+  } catch (_) { /* unavailable */ }
+  return null;
+}
+
+function writeStoredVisitorId(id) {
+  try {
+    localStorage.setItem(VISITOR_ID_KEY, id);
+  } catch (_) { /* fall through */ }
+  try {
+    sessionStorage.setItem(VISITOR_ID_KEY, id);
+  } catch (_) { /* ignore */ }
+}
+
+function getOrCreateVisitorId() {
+  const existing = readStoredVisitorId();
+  if (existing) return existing;
+  const id = createAnonymousVisitorId();
+  if (!id) return null;
+  writeStoredVisitorId(id);
+  return id;
+}
+
+function formatVisitorCount(n) {
+  return Number(n).toLocaleString("en-US");
+}
+
+function easeOutQuint(t) {
+  return 1 - Math.pow(1 - t, 5);
+}
+
+function animateVisitorCount(el, target) {
+  const prefersReduced =
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const formatted = formatVisitorCount(target);
+  el.hidden = false;
+  el.removeAttribute("aria-hidden");
+  el.textContent = formatted;
+  // Measure after unhiding so min-width is real and the badge does not jump.
+  el.style.minWidth = `${Math.max(el.offsetWidth, 1)}px`;
+
+  if (prefersReduced || target <= 0) {
+    el.textContent = formatted;
+    return;
+  }
+
+  el.textContent = "0";
+  const duration = Math.min(1500, Math.max(1000, 850 + Math.log10(target + 1) * 220));
+  const start = performance.now();
+  let lastShown = -1;
+
+  const tick = (now) => {
+    const t = Math.min(1, (now - start) / duration);
+    const value = Math.round(easeOutQuint(t) * target);
+    if (value !== lastShown) {
+      lastShown = value;
+      el.textContent = formatVisitorCount(value);
+    }
+    if (t < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      el.textContent = formatted;
+    }
+  };
+
+  requestAnimationFrame(tick);
+}
+
+function visitorApiUrl() {
+  const fromWindow =
+    typeof window !== "undefined" && window.ANURA_API_URL
+      ? String(window.ANURA_API_URL).trim()
+      : "";
+  return fromWindow || VISITOR_API_FALLBACK;
+}
+
+async function fetchVisitorCount(visitorId) {
+  const apiUrl = visitorApiUrl();
+  if (!apiUrl || !visitorId) return null;
+
+  if (visitorCountRequest) return visitorCountRequest;
+
+  visitorCountRequest = (async () => {
+    const res = await fetch(apiUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "visitor_count", visitor_id: visitorId }),
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    const count = Number(data?.count);
+    if (!Number.isFinite(count) || count < 0) return null;
+    return Math.floor(count);
+  })().catch(() => null);
+
+  return visitorCountRequest;
+}
+
+function initHeroVisitorCount() {
+  if (visitorCountBootstrapped) return;
+  const el = document.getElementById("heroVisitorCount");
+  if (!el) return;
+
+  const visitorId = getOrCreateVisitorId();
+  if (!visitorId) return;
+
+  visitorCountBootstrapped = true;
+
+  fetchVisitorCount(visitorId).then((count) => {
+    if (count == null) {
+      visitorCountBootstrapped = false;
+      return;
+    }
+    el.setAttribute("aria-label", `${formatVisitorCount(count)} unique visitors`);
+    animateVisitorCount(el, count);
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initThemeToggle();
   renderProjects();
@@ -1608,6 +1762,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initMobileMenu();
   initMorphTicker();
   initHeroReveal();
+  initHeroVisitorCount();
   initContactHeadline();
   initProjectsDrag();
   initProjectsScrollHint();

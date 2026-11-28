@@ -1,0 +1,2289 @@
+
+--- PAGE 1 ---
+KHOTAA: SMART DIABETIC FOOT SHIELD
+MANAR ABDULLAH ALHARBI
+REEMA MOHAMMED ALGHAMDI
+SARA SALEH ALSALMI
+DEPARTMENT OF COMPUTER SCIENCE
+KING ABDULAZIZ UNIVERSITY
+December, 2025
+
+--- PAGE 2 ---
+
+
+--- PAGE 3 ---
+KHOTAA: SMART DIABETIC FOOT SHIELD
+MANAR ABDULLAH ALHARBI
+REEMA MOHAMMED ALGHAMDI
+SARA SALEH ALSALMI
+THIS REPORT IS SUBMITTED IN PARTIAL FULFILMENT
+OF THE REQUIREMENTS FOR THE BACHELOR DEGREE
+IN COMPUTER SCIENCE
+DR. HANEEN BANJAR
+DEPARTMENT OF COMPUTER SCIENCE
+F ACULTY OF COMPUTERS INFORMATION TECHNOLOGY
+KING ABDULAZIZ UNIVERSITY
+December, 2025
+
+--- PAGE 4 ---
+ii
+Declaration of Originality
+We hereby declare that this project report is based on our original work except
+for citations and quotations, which had been duly acknowledged. We also declare
+that it has not been previously and concurrently submitted for any other degree
+or award at KAU or other institutions.
+Student Name ID Signature Date
+Manar Abdullah Alharbi 2206712 December, 2025
+Reema Mohammed Alghamdi 2205046 December, 2025
+Sara Saleh Alsalmi 2006010 December, 2025
+
+
+--- PAGE 5 ---
+iii
+Abstract
+This research presents KHOTAA, an intelligent system designed to support the
+early detection and prevention of Diabetic Foot Ulcers (DFUs). The system
+integrates a smart insole equipped with Internet of Things (IoT) sensors that
+continuously measure plantar pressure and skin temperature, an expert-system
+approach that interprets real-time changes using clinically guided thresholds, and
+a computer-vision (CV) model that evaluates foot images uploaded by the patient
+when an active ulcer is suspected. Together, these components enable KHOTAA
+to detect early risk indicators that patients with diabetic neuropathy may not
+sense and to transition smoothly from sensor-based monitoring to image-based
+assessment when needed—ultimately helping prevent serious diabetic-foot com-
+plications. KHOTAA follows the principles of P4 Medicine—being Predictive
+in recognizing early patterns, Preventive in delivering timely alerts and recom-
+mendations, Personalized through image-based evaluation and tailored guidance,
+and Participatory by keeping both patients and clinicians engaged through con-
+tinuous monitoring and follow-up. The mobile application provides real-time
+alerts, personalized recommendations, foot-health tracking, and seamless access
+to consultations, while clinicians can easily review the patient’s condition and
+o!er appropriate medical guidance. The system’s rules and knowledge base were
+developed from medical literature, expert input, and international diabetic-foot
+guidelines to ensure accuracy and safety. Overall, KHOTAA aims to o !er a prac-
+tical and accessible tool that empowers patients to take early action, reduces the
+risk of complications, and supports a more proactive and intelligent model of
+diabetic-foot care.
+
+--- PAGE 6 ---
+iv
+/char91/charca /char09/char6a/char10/char4a/char82/char0c/chardc/charcf/char40
+/char51/charba/char4a/char2e/chard6/charcf/char40 /char09/charac/char41 /char11/char82/char10/char1c/charbb /char42/char40 /chard1/charab/char58 /charfa/charcd/char40 /char0d /char09/charac/char59/charee/char45/char0a /charfa/char0a/charbb/char09/char58/chard0 /char41 /char09/chara2/char09/char1d/charf1 /chareb /charf0/char2c /charf9 /chara2 /char0c/char09/char6b/chard0 /char41 /char09/chara2/char09/char1d /char11/char49/char6a/char4a/char2e/charcb/char40 /char40 /char09/char59/chareb /chard0 /char0f/char59/char10/charae/char4b/char0a/char10/chare8 /char09/char51/char0f/charea/char6d/char2e/chard7 /chard0/char59 /char10/charae/charca/charcb /char10/chare9/char4a/char0a/charbb/char09/char58 /char10/chare9/char09/char4b/char41/chara2/char1d/char2e /chard0/char41 /char09/chara2/char09/char4a/charcb/char40 /char6c /char2e/chard7/char59/char4b/char0a /char2e/charf8/char0a /char51/charba/char82/charcb/char40 /charfa/chare6 /char09/char95/char51/chard3 /charf8/char59/charcb /chard0/char59 /char10/charae/charcb/char40 /char10/char48/char41/char67/char0f/char51/char10/charae/char10/char4b /char09/chare1/chard3 /char10/chare9/char4b/char0a/char41/char10/charaf/charf1/charcb /char40/charf0
+/char2c /char51/chard2/char10/char4a/char82/chard3 /charc9/charbe /char11/char82/char1d/char2e /char59/charca/char6d/char2e/charcc/char27/char40 /char10/chare8/char50/char40/char51/char6b /char10/chare9/char6b/char2e /char50/char58 /charf0 /chard0/char59 /char10/charae/charcb/char40 /charc9 /char09/charae/char83/char0d/char40/chara9 /char10/charaf/char40 /charf1/charcb/char40 /chara1 /char09/charaa /char09/char92/charcb/char40 /char80/char41/char4a /char0a/char10/charae/char4b/char2e /chard0/charf1 /char10/charae/char10/char4b /char10/char48/char41/char83/char41/char82/char6d /char1a/char27/char2e
+/char2c /char10/chare9/charea /char0f/char6b/char2e /charf1/chard3 /char10/chare9/char4a/char0a/char4a/char2e/chara3 /char51/char1e/char0a/char4b/char0a/char41/charaa/chard3 /charfa/charce/charab/char40 /char13/char58/char41/chard2/char10/char4a/charab/char40 /char10/chare9/char4a/char0a /char09/chara2/char6a/charca/charcb/char40 /char10/char48/char40/char51/char0f/char1e/char0a /char09/charaa/char10/char4a/charcb/char40 /char51/chare5/char0f/char84 /char09/charae/char4b/char0a /charfa/char0a/charbb/char09/char58/charc8 /char42 /char59 /char10/char4a/char83/char40 /chard0/char41 /char09/chara2/char09/char1d/char49/char2e /char09/char4b/char41/char67/char2e /charfa/charcd/char40/char0d/char59/char09/char4a/charab /char09/char91/char1d/char0a/char51/chard6/charcf/char40/char41 /charea /charaa/char09/charaf/char51/char4b/char0a /charfa/char0a/char10/chare6/charcb/char40 /chard0/char59 /char10/charae/charcb/char40 /char50/charf1/char93 /charc9/char4a /char0a/charca/char6a/char10/char4a/char4b/char2e /chard0/charf1 /char10/charae/char4b/char0a /char10/chare9/char4a/char0a/char4b/char2e /charf1/char83/char41/char6d/charcc/char27/char40 /char10/chare9/char4b/char0a /char0d/charf0/char51/charca/charcb /char68/char2e /char09/char58/charf1/chard6 /char09/chardf /charfa/charcd/char40/char0d /char10/chare9/char09/charaf/char41 /char09/char93/char42/char0d /char41/char4b/char2e/char10/char48/char40/char51/chare5/char11/char85 /char0d/charf1/chard3 /char59/char93/char50 /char09/chare1/chard3 /charf9/chara2 /char0c/char09/char6b/chard0 /char41 /char09/chara2/char09/char1d /char09/chare1/char1e/char0a/charba/chard2/char10/char4a/charcb /char41 /char13/charaa/chard3 /char10/char48/char41 /char09/char4b/char0f/charf1/charba/chard6/charcf/char40/chare8 /char09/char59/chareb /charc9/chard2/charaa /char10/char4b/char2e /char10/chare9/char6b/char51/char10/charaf/char58 /charf1 /char6b/char2e /charf1/char4b/char2e /chare8/char41/char4a/char2e/char10/char1c /char11/char83/char42/char40
+/charbd/charcb /char09/char59/charbb /charf0 /char2c /charfa/char0a/chare6/char2e/char92/charaa/charcb/char40 /char80/char41/char82/char6b/char42/char0d /char40 /char09/charad/charaa /char09/char92/char1d/char2e /char09/chare0/charf1/char4b/char2e /char41/char92/chard6/charcf/char40/charfa /chare6 /char09/char95/char51/chard6/charcf/char40/char41 /charee /char45/char2e /char51/charaa /char11/char82/char1d/char0a /char42/char59 /char10/charaf/charfa /char0a/char10/chare6/charcb/char40 /char10/chare8/char51/charba/char4a/char2e/chard6/charcf/char40 /char51/chara2 /char09/char6d/charcc/char27/char40/char50/charf1/char92/charcb/char40 /charfa/charce/charab/char59 /chard2 /char10/char4a/charaa/chard6/charcf/char40/chard5 /chare6/char0a/char4a/char0a/char10/charae/char10/char4a/charcb/char40 /charfa/charcd/char40 /char0d /char10/char48/char41/char83/char41/char82/char6d /charcc/char27/char40 /charfa/charce/charab /char10/chare8/char59/chard2/char10/char4a/charaa/chard6/charcf/char40 /char10/chare9/char4a/char2e/char10/charaf/char40/char51/chard6/charcf/char40 /char09/chare1/chard3 /char81/charca/char83 /charc8/char41 /char10/charae/char10/char4a/char09/char4b/char40 /char51/char1e/char0a/char09/charaf/charf1/char10/char4b
+/charfa/char0f/char09/chare6/char0b/char4a/char2e/char0b/char10/char1c/char4b/char0a/charf0/char2e /charf8/char0a /char51/charba/char82/charcb/char40 /chard0/char59 /char10/charae/charca/charcb /char10/chare8/char51/char1e/char0a/chara2/char09/char6d/charcc/char27/char40 /char10/char48/char41 /char09/charae/charab/char41 /char09/char92/chard6/charcf/char40/char50 /char0f/charf1/chara2/char10/char1d /char09/chare1/chard3 /char0f/char59/char6d/charcc/char27/char40 /charfa/char0a/char09/charaf/chard1 /charee /char44 /char84 /char1d/char0a /char41/chardc/chard8 /char2c /char10/chare9/char6b/char2e /char41/char6d/charcc/char27/char40 /char59 /char09/char4a/charab
+/charc8/char43 /char09/char67 /char09/chare1/chard3 /char10/chare9/char4b/char0a /char0d/charf1/char0f/char4a/char2e /char09/char1c/char10/char4b /char10/chare8/char50 /charf1/char92/char1d/char2e /charc9/chard2/charaa/char4b/char0a /char09/char58/char40/char0d /char3b /char10/chare9/char4a/char0a/char82/char1c/char0a/char0d/char4b/char50 /char0d/charf8/char58/char41/char4a/char2e/chard3 /char10/chare9/charaa/char4b/char2e /char50/char0d/char40 /charfa/charce/charab/chard0 /charf1 /char10/charae/char4b/char0a /char41/char13/char4a/char0a/char4a/char2e/chara3/char41 /char13/char6a/char2e /charee /char09/char44/chard3 /chard0/char41 /char09/chara2/char09/char4a/charcb/char40
+/char10/char49/char10/charaf/charf1/charcb /char40 /charfa/char0a/char09/charaf /char10/char48/char41/char4a/char0a/char93/charf1/char10/char4a/charcb/char40/charf0 /char10/char48/char41/charee/char44/char0a/char4a/char2e /char09/char1c/char10/char4a/charcb/char40 /chard5/chare7/char27 /char0a/char59/char10/charae/char10/char4b /char51/char1e/char2e/charab /char10/chare9/char4a/char0a/char0d/char4b/char41/char10/charaf/charf0 /charf0 /char2c /char10/chare8/char51/charba/char4a/char2e/chard6/charcf/char40/chara0 /char41 /chard6 /char09/chardf/char0d/char42/char40 /charfa/charce/charab /char09/charac/char0f/char51/charaa/char10/char4a/charcb/char40
+/charc8/char43 /char09/char67 /char09/chare1/chard3 /char10/chare9/char4a/char0a/charca/charab/char41 /char09/charae/char10/char4b/charf0 /char2c /char10/chare9/charea /char0f/char6b/char2e /charf1/chard6/charcf/char40 /char10/char48/char40/char58/char41 /char11/char83/char50 /char42/char0d /char40/charf0 /charf8/char0a /char50/charf1/char92/charcb/char40 /chard5/chare6 /char0a/char4a/char0a/char10/charae/char10/char4a/charcb/char40 /charc8/char43 /char09/char67 /char09/chare1/chard3 /char10/chare9/char4a/char0a/char92/char09/char6d/char19/char11/char85/charf0/char2c /char49/char2e /char83/char41 /char09/char4a/chard6/charcf/char40
+/chard0/char41 /char09/chara2/char09/char4a/charca/charcb /char49/char2e /char6b/char41/char92/chard6/charcf/char40 /char10/char87/char4a/char0a/char4a/char2e/chara2/char10/char4a/charcb/char40 /char51 /char0f/char09/charaf/charf1/char4b/char0a /char2e /char10/chare9/charaa/char4b/char2e /char41/char10/char4a/chard6/charcf/char40 /char10/chare9/char4a/char0a/charca/chard4/charab /charfa/char0a/char09/charaf/charfa /char0a/char6a/char92/charcb/char40 /char80/char50/char41/chard2/chard6 /charcf/char40/charf0 /char09/char91/char1d/char0a/char51/chard2/charca/charcb /char51/chard2 /char10/char4a/char82/chard6/charcf/char40/char50 /charf0 /char59 /charcb /char40/char81/charca/char82/charcb/char40 /charc8/charf1/char93/charf1/charcb/char40 /char09/chare1/char1e/char0a/charba/chard6 /char10/chardf /charfa/charcd/char40/char0d /char10/chare9/char09/charaf/char41 /char09/char93/char40/char0d /char2c/chard0/char59 /char10/charae/charcb/char40 /char10/chare9/charcb/char41/char6d/charcc /char41/char13/charaa/char4a/char2e/char10/char1c/char10/char4b/charf0 /char2c /char10/chare9/char92 /char0f/char92/char09/char6d/chard7 /char10/char48/char41/char4a/char0a/char93/charf1/char10/char4b/charf0 /char2c /char10/chare9/char4b/char0a/char50/charf1 /char09/charaf /char10/char48/char41/charee/char44/char0a/char4a/char2e /char09/char1c/char10/char4b
+/chard5/chare7/char27/char0a/char59/char10/charae/char10/char4b/charf0 /char09/char91/char1d/char0a/char51/chard6/charcf/char40 /char10/chare9/charcb/char41/char67 /char10/chare9/charaa/char6b/char2e /char40/char51/chard3 /charfa/char0a/char6a/char92/charcb/char40 /char80/char50/char41/chard2/chard6 /charcf/char40 /charfa/charce/charab/charc9 /char0f/charee/char44/char84/char1d/char0a /char41/chard2/charbb /char2e /char10/chare9/char4a/char0a/char4a/char2e/chara2/charcb/char40 /char10/char48/char40 /char50/char41/char11/char82/char10/char1c/char83/char42/char40 /charfa/charcd/char40 /char0d/charfa/charcd/char40/char0d /chard0/char41 /char09/chara2/char09/char4a/charcb/char41/char4b/char2e /char10/chare9/char93/char41/char09/char6d/charcc/char27/char40 /char10/chare9/char09/charaf/char51/charaa/chard6/charcf/char40 /char10/chare8/char59/charab/char41 /char10/charaf/char59 /char09/char4a/char10/char1c/char82/char10/char1d/charf0 /char2e /char10/chare9/char6b/char41/char10/char4a/chard6/charcf/char40 /char10/char48/char41 /char09/char4b/char41/char4a/char0a/char4a/char2e/charcb/char40 /charfa/charcd/char40 /char0d /char40 /char13/char58/char41 /char09/char4a/char10/char1c/char83/char40 /char49/char2e /char83/char41 /char09/char4a/chard6/charcf/char40/chare9 /char4a/char0a/char6b/char2e /charf1/char10/char4a/charcb/char40
+/char09/char50 /char0f/char09/char51/charaa/char4b/char0a /char41/chardc/chard8 /char2c/charf8/char0a /char51/charba/char82/charcb/char40 /chard0/char59 /char10/charae/charcb/char41/char4b/char2e /char10/chare9/char4b/char0a/char41/char09/char4a/charaa/charca/charcb /char10/chare9/char4a/char0a/chard6/charcf/char41/charaa/charcb/char40 /char10/char48/char40/char58/char41 /char11/char83/char50 /char42/char0d /char40/charf0 /char09/chare1/char1e/char0a/char92/char10/char4a /char09/char6a/chard6/charcf/char40/char5a /char40 /char50/char0e/char40/charf0 /char10/chare9/char4a/char0a/char4a/char2e/chara2/charcb/char40 /char10/char48/char41/char4a/char0a/char4b/char2e /char58/char0d/char42/char40/char10/chare9/charca/charee/char44/char85/charf0 /char10/chare9/char4a/char0a/charca/chard4/charab /char10/chare8/char40/char58 /char0d/char40 /char51/char1e/char0a/char09/charaf/charf1/char10/char4b/charfa /charcd /char40/char0d /charf9/chara2 /char0c/char09/char6b/chard0 /char41 /char09/chara2/char09/char1d/charf9 /charaa /char82 /char1d/char0a /char2c /char10/chare9/chard3/char41/charab /char10/chare8/char50 /charf1/char92/char1d/char2e /charf0/char2e /chare9 /char10/char4a/chard3/char43/char83/charf0 /char5a/char40/char58 /char0d/char42/char40 /char10/chare9/char10/charaf/char58/char11/char48/charf0 /char59/char67 /char10/chare9/char4a/char0a/charcb/char41/chard2/char10/char4a/char6b/char40 /char09/chare1/chard3 /charc9 /char0f/charca/char10/charae/char10/char4b/charf0 /char2c /char10/chare8/char51/charba/char4a/char2e/chard3 /char10/chare9/char4a/char0a/char0d/char4b/char41/char10/charaf/charf0 /char10/char48/char40/char5a/char40/char51/char6b/char2e /char40/char0d /char09/char58/char41/char09/char6d/char1a/char10/char27/char40 /charfa/charce/charab/charfa /chare6 /char09/char95/char51/chard6/charcf/char40/char59 /charab /char41 /char82/char10/char1d/chard0 /char40 /char59 /char09/char6a/char10/char4a/char83/char42/char40
+/charf8/char59/charcb /chard0/char59 /char10/charae/charcb/char40 /char10/chare9/char6d/char19/char95 /charc8/char41/char6d/char2e/chard7 /charfa/char0a/char09/charaf /char10/chare9/char4a/char0a/char10/charaf/char41/char4a/char2e/char10/char1c/char83/char40/charf0 /char13/char5a/char41/charbf /char09/char58 /char51/char11/char1e/charbb/char0d/char40 /char10/chare9/char4b/char0a/char41/charab/char50 /char68/char2e /char09/char58/charf1/chard6 /char09/chardf /chard1/charab/char59/char10/char4b/charf0 /char2c /char10/chare8/char51/char1e/char0a/chara2 /char09/char6b /char10/char48/char41 /char09/charae/charab/char41 /char09/char92/chard3/char2e/charf8/char0a /char51/charba/char82/charcb/char40 /charfa/chare6 /char09/char95/char51/chard3
+
+--- PAGE 7 ---
+v
+Contents
+Declaration of Originality ii
+Abstract iii
+Table of Contents iv
+List of Tables vii
+List of Figures viii
+List of Abbreviations ix
+List of Appendices x
+1I N T R O D U C T I O N 1
+1.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+1.2 Motivation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+1.3 Problem Deﬁnition . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+1.4 Proposed Solution . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+1.5 Aim . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+1.6 Objectives . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+1.7 Scope . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+1.8 Target Users . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+1.9 Methodology . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+1.10 Plan and milestones . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+1.11 Conclusions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+2B A C K G R O U N D & L I T E R A T U R E R E V I E W 8
+2.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+2.2 Background . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+2.2.1 Artiﬁcial Intelligence (AI) . . . . . . . . . . . . . . . . . . 8
+2.2.2 Computer Vision (CV) . . . . . . . . . . . . . . . . . . . . 9
+2.2.3 Expert System (ES) . . . . . . . . . . . . . . . . . . . . . 9
+2.2.4 Deep Learning (DL) . . . . . . . . . . . . . . . . . . . . . 10
+2.2.5 Internet of Things (IoT) . . . . . . . . . . . . . . . . . . . 11
+2.2.6 Sensors . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+2.2.6.1 Temperature Sensors . . . . . . . . . . . . . . . . 11
+2.2.6.2 Plantar Pressure Sensors . . . . . . . . . . . . . . 12
+2.2.7 P4 Medicine in DFU . . . . . . . . . . . . . . . . . . . . . 12
+2.3 Literature Review . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+2.3.1 Predictive Approaches . . . . . . . . . . . . . . . . . . . . 12
+
+--- PAGE 8 ---
+vi
+2.3.2 Preventive Approaches . . . . . . . . . . . . . . . . . . . . 13
+2.3.3 Personalized Approaches . . . . . . . . . . . . . . . . . . . 15
+2.3.4 Participatory Approaches . . . . . . . . . . . . . . . . . . 16
+2.3.5 Summary of Literature Review . . . . . . . . . . . . . . . 17
+2.4 Competitive Feature Matrix . . . . . . . . . . . . . . . . . . . . . 19
+2.5 Conclusions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+3 SYSTEM ANALYSIS & REQUIREMENTS 21
+3.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+3.2 Proposal Updates . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+3.3 Available Datasets . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+3.4 Dataset Speciﬁcations . . . . . . . . . . . . . . . . . . . . . . . . 23
+3.4.1 Plantar Pressure and Temperature Dataset . . . . . . . . . 23
+3.4.2 DFU Image Datasets . . . . . . . . . . . . . . . . . . . . . 24
+3.4.3 Medical Guidelines . . . . . . . . . . . . . . . . . . . . . . 25
+3.4.4 Dataset Limitations . . . . . . . . . . . . . . . . . . . . . . 26
+3.5 Information-Gathering Methods . . . . . . . . . . . . . . . . . . . 26
+3.5.1 Stakeholder Survey . . . . . . . . . . . . . . . . . . . . . . 26
+3.5.1.1 Questions and Their Purposes . . . . . . . . . . . 27
+3.5.1.2 Summary of Findings . . . . . . . . . . . . . . . 28
+3.5.2 Expert Interview . . . . . . . . . . . . . . . . . . . . . . . 29
+3.5.2.1 Interview Results . . . . . . . . . . . . . . . . . . 30
+3.5.3 Critical Comparison & Selected Approach . . . . . . . . . 32
+3.5.3.1 Critical Comparison . . . . . . . . . . . . . . . . 32
+3.5.3.2 Selected Approach . . . . . . . . . . . . . . . . . 33
+3.6 Requirements Speciﬁcation . . . . . . . . . . . . . . . . . . . . . . 33
+3.6.1 Functional Requirements . . . . . . . . . . . . . . . . . . . 33
+3.6.2 Non-Functional Requirements . . . . . . . . . . . . . . . . 35
+3.6.3 Data Requirements . . . . . . . . . . . . . . . . . . . . . . 35
+3.6.4 Security Requirements . . . . . . . . . . . . . . . . . . . . 36
+3.6.5 Software Requirements . . . . . . . . . . . . . . . . . . . . 36
+3.6.6 Hardware Requirements . . . . . . . . . . . . . . . . . . . 37
+3.6.7 Required Skills . . . . . . . . . . . . . . . . . . . . . . . . 38
+3.7 Conclusions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+4 SYSTEM DESIGN 40
+4.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+4.2 Database Design . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+4.2.1 Entity–Relationship (ER) Diagram . . . . . . . . . . . . . 40
+4.2.2 Relationships and Descriptions . . . . . . . . . . . . . . . 41
+4.3 Database Schema . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+4.4 Use-Case Diagram . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+4.5 Domain Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . 54
+4.6 Class Diagram . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 55
+4.7 Flow Chart Model . . . . . . . . . . . . . . . . . . . . . . . . . . 56
+4.8 Sequence Diagrams . . . . . . . . . . . . . . . . . . . . . . . . . . 58
+4.9 Prototype Design . . . . . . . . . . . . . . . . . . . . . . . . . . . 60
+4.9.1 Interface Type . . . . . . . . . . . . . . . . . . . . . . . . . 60
+4.9.2 KHOTAA Interface Screens . . . . . . . . . . . . . . . . . 60
+
+--- PAGE 9 ---
+vii
+4.9.3 Prototyping Tools . . . . . . . . . . . . . . . . . . . . . . . 62
+4.10 Model Selection . . . . . . . . . . . . . . . . . . . . . . . . . . . . 62
+4.11 Training Pipeline . . . . . . . . . . . . . . . . . . . . . . . . . . . 63
+4.12 Near-Future Work . . . . . . . . . . . . . . . . . . . . . . . . . . . 64
+4.13 Conclusions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 64
+References 65
+Appendices 70
+1 Stakeholder Survey Results 70
+
+--- PAGE 10 ---
+viii
+List of Tables
+1.1 Plan and Milestones . . . . . . . . . . . . . . . . . . . . . . . . . 6
+2.1 Performance of Selected Deep Learning Models for DFU Classiﬁ-
+cation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+2.2 Summary of Literature Review . . . . . . . . . . . . . . . . . . . 18
+2.3 Competitive Feature Matrix of DFU Management Solutions . . . 20
+4.1 Create Account Description . . . . . . . . . . . . . . . . . . . . . 46
+4.2 Log In Description . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+4.3 Connect Insole Description . . . . . . . . . . . . . . . . . . . . . . 48
+4.4 Start Monitoring Description . . . . . . . . . . . . . . . . . . . . . 49
+4.5 Generate Alerts Description . . . . . . . . . . . . . . . . . . . . . 50
+4.6 Upload Foot Image Description . . . . . . . . . . . . . . . . . . . 51
+4.7 Book Consultation Description . . . . . . . . . . . . . . . . . . . . 52
+4.8 Access Patient Details Description . . . . . . . . . . . . . . . . . 53
+4.9 Update Treatment Plan Description . . . . . . . . . . . . . . . . . 54
+4.10 Candidate Models for Classiﬁcation and DFU Detection . . . . . 63
+
+--- PAGE 11 ---
+ix
+List of Figures
+1.1 KHOTAA’s System Framework . . . . . . . . . . . . . . . . . . . 4
+1.2 Iterative Waterfall Methodology . . . . . . . . . . . . . . . . . . . 6
+2.1 KHOTAA Expert System architecture. . . . . . . . . . . . . . . . 10
+3.1 Wagner Classiﬁcation of Diabetic Foot Ulcers . . . . . . . . . . . 25
+4.1 ER Diagram . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43
+4.2 Database Schema . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+4.3 Use Case Diagram . . . . . . . . . . . . . . . . . . . . . . . . . . 45
+4.4 Domain Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . 55
+4.5 Class Diagram . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 56
+4.6 Flow Chart Model . . . . . . . . . . . . . . . . . . . . . . . . . . 57
+4.7 Sequence Diagram for User Login . . . . . . . . . . . . . . . . . . 58
+4.8 Sequence Diagram for Booking Consultation . . . . . . . . . . . . 59
+4.9 Sequence Diagram for Accessing Patient Details . . . . . . . . . . 59
+4.10 Sequence Diagram for Generating Alerts and Recommendations . 59
+4.11 Sequence Diagram for Uploading Foot Image for AI Diagnosis . . 60
+4.12 KHOTAA Patient Prototype Interfaces . . . . . . . . . . . . . . . 61
+4.13 KHOTAA Doctor Prototype Interfaces . . . . . . . . . . . . . . . 62
+4.14 Framework for DFU Severity Classiﬁcation Using Deep Learning . 64
+1.1 General Information Part 1 . . . . . . . . . . . . . . . . . . . . . 70
+1.2 General Information Part 2 . . . . . . . . . . . . . . . . . . . . . 71
+1.3 Disease and Care Habits Part 1 . . . . . . . . . . . . . . . . . . . 72
+1.4 Disease and Care Habits Part 2 . . . . . . . . . . . . . . . . . . . 73
+1.5 Disease and Care Habits Part 3 . . . . . . . . . . . . . . . . . . . 74
+1.6 Disease and Care Habits Part 4 . . . . . . . . . . . . . . . . . . . 75
+1.7 System User Experience Part 1 . . . . . . . . . . . . . . . . . . . 76
+1.8 System User Experience Part 2 . . . . . . . . . . . . . . . . . . . 77
+1.9 System User Experience Part 3 . . . . . . . . . . . . . . . . . . . 78
+1.10 System User Experience Part 4 . . . . . . . . . . . . . . . . . . . 79
+
+--- PAGE 12 ---
+x
+List of Abbreviations
+AI Artiﬁcial Intelligence.
+CGM Continuous Glucose Monitoring.
+CV Computer Vision.
+DFU Diabetic Foot Ulcer.
+DL Deep Learning.
+ES Expert System.
+IoT Internet of Things.
+IWGDF International Working Group on the Diabetic Foot.
+P4 Predictive, Preventive, Personalized, and Participatory.
+
+--- PAGE 13 ---
+xi
+List of Appendices
+Appendix 1 Stakeholder Survey Results 70
+
+--- PAGE 14 ---
+CHAPTER 1
+INTRODUCTION
+1.1 Introduction
+Diabetic Foot Ulcer (DFU) often develop silently. Patients with peripheral neu-
+ropathy lose protective sensation, making them unable to detect early changes in
+temperature or pressure—signals that appear before visible tissue damage. Evi-
+dence shows that abnormal foot pressure and localized temperature elevations are
+reliable early markers of ulcer development (Castro-Martins et al., 2025; Rosell-
+Diago et al., 2024). Yet these indicators remain largely unmonitored in daily
+life, leaving care reactive and dependent on intervention only after ulcers form
+(International Working Group on the Diabetic Foot (IWGDF), 2023).
+Current technologies fall short. Most consumer wearables track general
+activity rather than ulcer-relevant foot conditions, and single-sensor devices lack
+accuracy in everyday use. Cloud-based platforms introduce delays, drain battery
+life, and raise privacy concerns (Wilson et al., 2025; Charlton et al., 2023). What
+is needed is a smart, on-device system capable of continuously sensing foot health
+and acting before damage occurs.
+KHOTAA addresses this gap by shifting diabetic-foot care from delayed
+treatment to proactive, continuous monitoring. Rooted in P4 Medicine principles,
+it integrates multi-sensor data and Artiﬁcial Intelligence (AI)-based insights to
+detect risks early, deliver timely guidance, and maintain patient engagement.
+This closed-loop, patient-centered approach enhances safety and aligns with Saudi
+Vision 2030 digital health objectives.
+
+--- PAGE 15 ---
+2
+1.2 Motivation
+In Saudi Arabia, diabetes a !ects more than 23% of adults, and many families
+have experienced the impact of foot complications—hospital visits, long recovery
+periods, and, in severe cases, amputations (International Diabetes Federation,
+2024; Zaki et al., 2024; Alkalash et al., 2024). For many patients, daily life
+continues without a clear way to check their foot health or notice early warning
+signs.
+Current technologies o!er little help. General wearables ignore foot-speciﬁc
+risks, single-sensor devices often fail in everyday use, and cloud-based systems in-
+troduce delays and privacy worries (Wilson et al., 2025; Charlton et al., 2023).
+This leaves patients without practical support when early action matters most.
+There is a growing need for simple, reliable technology that ﬁts naturally
+into daily routines and helps prevent avoidable complications—supporting both
+individuals and the broader goals of Saudi Arabia’s digital health future.
+1.3 Problem Deﬁnition
+Many DFU develop without any early symptoms, especially in people with pe-
+ripheral neuropathy who cannot feel rising pressure or temperature in their feet.
+Research shows that these small changes—higher pressure on certain areas or a
+warm spot on the skin—often appear before an ulcer becomes visible (Castro-
+Martins et al., 2024; Rothenberg et al., 2024). However, these early signs are
+rarely monitored in daily life, so problems are usually noticed only after real
+damage has already occurred (International Working Group on the Diabetic Foot
+(IWGDF), 2023).
+Current monitoring methods are not enough. Occasional visual checks
+miss the constant pressure and temperature changes that occur during normal
+activities. Single-sensor devices often lose accuracy in everyday use, and cloud-
+based systems can be slow, drain battery life, and raise privacy concerns (Sidhu
+et al., 2024). Although medical guidelines recommend tracking foot pressure and
+temperature (Bus and et al., 2024), most existing devices only measure general
+health metrics and do not focus on early warning signs of foot ulcers.
+
+--- PAGE 16 ---
+3
+1.4 Proposed Solution
+This project introduces KHOTAA, a smart insole–application system grounded in
+Predictive, Preventive, Personalized, and Participatory (P4) medicine that aims
+to transition DFU management from reactive treatment to proactive, continuous,
+and intelligent care.
+In the Predictive stage, the smart insole continuously collects multimodal
+data—skin temperature and plantar pressure—and streams them in real time to
+the mobile application. A hybrid inference engine, combining deep learning mod-
+els with clinical rule-based thresholds, analyzes these inputs to detect abnormal
+patterns and generate early warning signals.
+The Preventive stage activates whenever abnormal patterns are detected.
+The app provides instant alerts and tailored recommendations, such as reducing
+walking or adjusting footwear, enabling patients to intervene early. The insole
+continues to be used throughout the Predictive and Preventive stages until a
+patient develops an active ulcer or reaches a condition where insole use becomes
+unsafe.
+In such cases, the system transitions to the Personalized stage, where the
+insole is no longer feasible. The patient captures and uploads foot images through
+the smartphone app. These images are analyzed by an AI-powered computer vi-
+sion model that classiﬁes wounds and evaluates severity. Severe cases are referred
+to clinicians for urgent care through an in-app consultation.
+The Participatory stage emphasizes long-term follow-up. The app sup-
+ports periodic image uploads, symptom tracking, and adherence monitoring,
+maintaining a continuous feedback loop until the patient’s condition stabilizes.
+Once risk levels decrease, monitoring shifts back to the Predictive stage, allowing
+the safe re-use of the insole.
+Overall, the system functions as a “digital nervous system”—sensing risk
+factors patients cannot feel, predicting complications, supporting preventive ac-
+tions, delivering personalized diagnostics, and enabling participatory care. By
+integrating IoT-based sensors, AI-driven image analysis, and patient-generated
+data, KHOTAA dynamically adapts to individual needs with the ultimate goal
+of preventing DFUs and protecting patients from complications such as infection,
+
+--- PAGE 17 ---
+4
+hospitalization, and amputation.Figure 1.1 illustrates the proposed KHOTAA
+system framework.
+Figure 1.1: KHOTAA’s System Framework
+1.5 Aim
+The main objective of this project is to present a smart system that supports
+early intervention and prevention of diabetic foot complications. KHOTAA aims
+to improve patient safety by continuous monitoring and o !ering useful health
+insights that minimize the possibility of the development of ulcers and adverse
+clinical outcomes.
+1.6 Objectives
+The KHOTAA Project is designed to achieve the following objectives:
+1. Enable continuous monitoring and collection of foot health data using IoT-
+enabled sensors for reliable tracking.
+2. Implement a prediction system that analyzes foot health data and generates
+early alerts to help patients take proactive measures to prevent DFUs.
+3. Implement computer vision techniques to assess ulcer severity from smartphone-
+acquired foot images.
+
+--- PAGE 18 ---
+5
+4. Develop a user-friendly mobile application that provides real-time preven-
+tive recommendations, seamless communication between patients and doc-
+tors, and ensures data security.
+1.7 Scope
+The scope of the KHOTAA Project is to develop an intelligent, wearable system
+for the proactive management of DFUs. The system integrates a smart insole
+with sensors that measure skin temperature and plantar pressure, combined with
+AI-driven analytics to detect early risk patterns. It also incorporates computer
+vision models that analyze foot images captured by the patient’s smartphone
+to support diagnostic assessment and personalized care. A mobile application
+provides real-time alerts, preventive recommendations, and dual interfaces for
+both patients and clinicians.
+While the system o !ers comprehensive monitoring of key foot health in-
+dicators, it does not include measurements of additional factors such as blood
+oxygen levels or foot moisture. The focus remains on early detection of risk
+factors related to pressure and temperature changes.
+1.8 Target Users
+The target users of the KHOTAA project are patients with diabetes at risk of or
+with active DFUs and healthcare providers. Patients often cannot feel problems
+in their feet due to nerve damage and poor circulation. KHOTAA helps by con-
+tinuously monitoring foot health, while healthcare providers can diagnose issues,
+track progress, and make timely decisions.
+1.9 Methodology
+For our project, we selected the Iterative Waterfall Methodology due to its clear
+and identiﬁable nature at the requirements stage. Our project involves the in-
+tegration of hardware and software, and this methodology in Figure 1.2 allows
+us to make adjustments and improvements at each stage. This reduces the risk
+of defects being identiﬁed in later phases. In addition, all medical and safety
+standards are reviewed throughout this process, making it an ideal approach to
+ensure the quality of medical systems that focus on patient care.
+
+--- PAGE 19 ---
+6
+Figure 1.2: Iterative Waterfall Methodology
+1.10 Plan and milestones
+Table 1.1 presents the overall plan and milestones outlining the key stages, out-
+comes, and timelines for the project’s execution.
+Table 1.1: Plan and Milestones
+Term Stages Milestones Description Ta sks Week #
+Term 1
+Requirements Introduction (Ch1)
+Motivation
+Week 4
+Problem Statement
+Proposed Solution
+Aims
+Objectives
+Scope
+Target User
+Methodology
+Literature Review (Ch2)
+Search & Collect Sources
+Week 7Summarize References
+Analysis of Related Work
+Select AI Techniques
+System Analysis System Analysis (Ch3) System Requirements
+Week 12Design System Design (Ch4) System Design
+Mobile App Prototype
+Term 2
+Implementation System Development (Ch5)
+Hardware simulation and Integration
+Upcoming in the
+second semester
+Front End
+Back End
+Testing & Maintenance Application Testing (Ch6)
+Integration Testing (Hardware + App)
+Testing the Application
+Deploy
+
+--- PAGE 20 ---
+7
+1.11 Conclusions
+This chapter established the foundation for KHOTAA, a P4 Medicine platform
+aimed at preventing diabetic foot complications through predictive risk mod-
+elling, preventive monitoring and alerts, personalized care pathways, and partic-
+ipatory patient–clinician engagement. Together, these elements deﬁne a coher-
+ent roadmap toward early detection and timely intervention that is feasible on
+resource-constrained wearables while respecting privacy and usability constraints.
+The next chapter presents a focused literature review on diabetic foot
+complications and current techniques for early detection and management, posi-
+tioning our approach within the state of the art and informing the design choices
+that follow.
+
+--- PAGE 21 ---
+CHAPTER 2
+BACKGROUND & LITERATURE REVIEW
+2.1 Introduction
+A comprehensive understanding of the technological foundations underlying the
+proposed system is essential for contextualizing its development within current
+scientiﬁc and engineering paradigms. This section provides an overview of the
+principal domains that collectively enable intelligent health monitoring for dia-
+betic foot management. It begins by introducing AI as the overarching discipline
+driving computational intelligence, followed by Computer Vision (CV), which
+facilitates automated visual analysis for wound detection and assessment. Subse-
+quently, it examines Expert Systems (ESs), outlining their architecture, reasoning
+mechanisms, and contribution to the P4 medicine framework, including the in-
+tegration of fuzzy logic for handling uncertainty in clinical decision-making. The
+discussion then extends to Deep Learning (DL) techniques that underpin predic-
+tive analytics, the Internet of Things (IoT) paradigm that supports data connec-
+tivity and real-time transmission, and the sensor technologies—speciﬁcally plan-
+tar pressure and temperature sensors—that constitute the primary data sources
+of the system. Together, these subsections establish the theoretical and techno-
+logical background required to understand the multimodal, intelligent framework
+proposed in this research.
+2.2 Background
+2.2.1 Artiﬁcial Intelligence (AI)
+AI has evolved into a foundational ﬁeld of modern technology, focusing on devel-
+oping systems that can perceive, learn, and adapt in ways that resemble human
+
+--- PAGE 22 ---
+9
+cognitive processes. It aims to make intelligent decisions, provide accurate recom-
+mendations, and support humans in decision-making and analysis. AI is applied
+in various ﬁelds, o !ering innovative solutions to complex problems and continu-
+ously evolving to improve e ”ciency and enhance overall outcomes (Hirani et al.,
+2024). This chapter will review in detail the di !erent branches of AI.
+2.2.2 Computer Vision (CV)
+CV is a branch of AI that deals with granting computer systems the capability
+to interpret, read, and comprehend visual input from the external environment,
+including images and videos. It encompasses the ability to identify patterns,
+classify visual data, and make predictions based on the information inferred, with
+the aim of emulating aspects of human visual perception in computer systems
+(Shamoo Excel, 2024). This capability allows computer systems to interpret
+complex visual inputs and behave accordingly in response to di !erent situations.
+In healthcare, through automated pathological image analysis, CV im-
+proves medical diagnosis. Improves the accuracy and e ”cacy of disease detection,
+as it enables systems to detect small patterns and features in medical images that
+may be di ”cult for the human eye to identify. CV algorithms help physicians
+identify anomalies early on, especially for e !ective treatment planning and early
+intervention, by categorizing and segmenting portions of images (Matsuzaka and
+Yashiro, 2025).
+2.2.3 Expert System (ES)
+An expert system is a rule-based artiﬁcial intelligence model that applies struc-
+tured clinical rules to generate clear, explainable decisions (Chen et al., 2023).
+In healthcare, it supports clinical decision-making by linking sensor data to
+guideline-based recommendations (Thayer et al., 2024). In KHOTAA, the ex-
+pert system interprets foot-pressure and skin-temperature data using rules from
+International Working Group on the Diabetic Foot (IWGDF) , with all processing
+done on-device for speed and privacy.
+The KHOTAA Expert System consists of three components:
+1. Knowledge Base: guideline-aligned rules derived from IWGDF.
+
+--- PAGE 23 ---
+10
+2. Inference Engine: a hybrid reasoning module combining rule-based logic
+with fuzzy operators to manage measurement uncertainty.
+3. User Interface: af r o n t - e n dl a y e rt h a td e l i v e r sc l e a r ,c o n t e x t - a w a r er e c -
+ommendations to patients and clinicians.
+Figure 2.1 illustrates the overall system architecture.
+Figure 2.1: KHOTAA Expert System architecture.
+Fuzzy logic further enhances robustness by converting continuous, noisy
+measurements into linguistic categories (e.g., low, medium, high)a n dg e n e r a t i n g
+interpretable risk scores based on guideline-informed rules (Els, 2024; Mienye
+et al., 2024).
+2.2.4 Deep Learning (DL)
+Deep learning is a type of machine learning that allows computer models to
+learn useful patterns directly from images and other raw data. With many layers
+working together, these models can recognize both simple shapes and complex
+medical details.
+In diabetic foot care, deep learning has shown promising results. Sendilraj
+et al. used a YOLOv5 model to detect ulcers and classify infection and ischemia
+on mobile devices (Sendilraj et al., 2024). Another study used Faster R-CNN with
+a ResNet-50 backbone to identify and localize ulcers in images (da Costa Oliveira
+et al., 2021). These examples show how deep learning can help support early
+detection and monitoring in everyday healthcare.
+
+--- PAGE 24 ---
+11
+2.2.5 Internet of Things (IoT)
+The IoT is a technological paradigm in which devices embedded with sensors,
+processors, and communication modules are interconnected via the Internet to
+acquire, transmit, and analyze data in real time. This interconnectivity bridges
+the physical and digital domains, enabling automation, informed decision-making,
+and innovative services across various ﬁelds (Choudhary, 2024). In healthcare,
+IoT has emerged as a transformative framework, as wearable devices and con-
+nected systems allow continuous monitoring of vital parameters outside tradi-
+tional clinical environments. Unlike episodic or clinic-based care, IoT-enabled
+platforms support early detection of abnormalities, generate timely alerts, and de-
+liver personalized interventions, making them highly e !ective in managing chronic
+conditions where minor physiological changes can lead to serious complications
+(Abdulmalek et al., 2022). For this project, IoT serves as the foundation for
+integrating multimodal sensing within a smart insole, combined with AI-driven
+analytics and mobile interfaces. This approach enables predictive, preventive, and
+personalized monitoring of DFUs, addressing a critical clinical need in diabetic
+foot care.
+2.2.6 Sensors
+2.2.6.1 Temperature Sensors
+Temperature is widely recognized as an early physiological marker for DFUs, as
+even small localized increases may indicate inﬂammation before visible ulcers de-
+velop. Recent studies report that placing thermal sensors at high-risk areas, such
+as the hallux, the ﬁrst and ﬁfth metatarsal heads, and the calcaneus, enables re-
+liable monitoring of inter-foot temperature di !erences. Integrating these sensors
+into wearable devices allows continuous and real-time tracking of subtle changes
+that may indicate elevated ulcer risk, thereby supporting timely preventive inter-
+ventions. Clinical ﬁndings further suggest that a temperature di !erence of more
+than 4→F between corresponding sites on the two feet is a signiﬁcant threshold for
+predicting the likelihood of ulcer development (Billings et al., 2024; Kosaji et al.,
+2025).
+
+--- PAGE 25 ---
+12
+2.2.6.2 Plantar Pressure Sensors
+Excessive plantar pressure is a key biomechanical factor in the development of
+DFUs, especially in patients with neuropathy. Continuous monitoring of pressure
+distribution at common stress points—the hallux, metatarsal heads, and calca-
+neus—helps identify areas most likely to break down under repetitive loading.
+Wearable systems equipped with force-sensitive pressure sensors at these sites
+have been shown to detect abnormal gait patterns and highlight zones of risk.
+This evidence supports their use in early ulcer prevention and in guiding o #oad-
+ing strategies such as footwear modiﬁcations(Billings et al., 2024; Agrawal et al.,
+2024; Lockhart et al., 2024)
+2.2.7 P4 Medicine in DFU
+Conventional management of DFU is usually reactive, treating complications only
+after they occur. To overcome this limitation, the P4 Medicine framework, char-
+acterized by its four pillars of Predictive, Preventive, Personalized, and Participa-
+tory care, represents a paradigm shift toward proactive healthcare. The predic-
+tive element enables the identiﬁcation of physiological risk patterns before they
+manifest clinically, using AI technologies and wearable sensors. The preventive
+pillar focuses on interventions aimed at averting ulcer development. Personal-
+ized care involves clinical decisions that provide individualized recommendations
+and monitoring plans based on a patient’s unique risk proﬁle and behavioral
+patterns. Meanwhile, participatory technologies enhance patient engagement, al-
+lowing patients to actively participate in their care through mobile applications
+and continuous self-monitoring. Collectively, these four pillars form a synergistic
+framework that improves prevention, enables earlier detection, and ultimately re-
+duces amputation rates while enhancing patients’ quality of life (Ardelean et al.,
+2024).
+2.3 Literature Review
+2.3.1 Predictive Approaches
+Predictive smart insoles allow patients to continuously monitor plantar pressure
+and temperature, providing early indications of potential foot complications. The
+
+--- PAGE 26 ---
+13
+collected data is transmitted in real time to IoT-based systems, where advanced
+analytical models can detect abnormal pressure patterns and temperature asym-
+metries that may lead to ulcer development. By identifying high-risk conditions
+before clinical symptoms appear, these systems enable timely preventive actions
+by both patients and clinicians. Overall, the integration of wearable sensing de-
+vices with predictive analytics o !ers a proactive approach to reducing the risk
+of diabetic foot ulcers and supports comprehensive risk management (Kashyap
+et al., 2022).
+Recent advances in intelligent wearable technologies have enabled con-
+tinuous monitoring of the diabetic foot using non-invasive sensors embedded in
+insoles and other wearable devices. These sensors track plantar pressure, load
+distribution, and physiological parameters such as temperature and tissue perfu-
+sion. By detecting subtle changes in pressure patterns and localized temperature
+variations, these systems can identify high-risk conditions before clinical symp-
+toms appear. The combination of wearable sensing and real-time analytics allows
+patients and healthcare providers to receive timely alerts and take proactive pre-
+ventive actions, reducing the risk of ulcer development. This approach illustrates
+how predictive monitoring can support early detection and personalized manage-
+ment of diabetic foot complications (Kosaji et al., 2025).
+Overall, the predictive stage emphasizes early detection and prevention
+through the integration of wearable sensing, continuous monitoring, IoT connec-
+tivity, and predictive analytics, providing actionable insights that guide timely
+interventions and proactive management of diabetic foot complications.
+2.3.2 Preventive Approaches
+Preventing diabetic foot ulcers requires strategies that combine early warning
+systems, proper footwear, and patient engagement before tissue damage develops.
+Temp erature monitoring o!ers an e !ective early detection method for ul-
+cer prevention. Bus et al. (2021) conducted a multicenter trial examining home-
+based infrared temperature monitoring in diabetic patients. The study found
+that monitoring reduced ulcer recurrence at monitored sites compared to stan-
+dard care. However, the key insight was that beneﬁts occurred primarily among
+
+--- PAGE 27 ---
+14
+patients who reduced their walking and activity when elevated temperatures were
+detected. This demonstrates that monitoring technology functions as an alert sys-
+tem requiring active patient response rather than providing passive protection.
+Specialized footwear plays a crucial role in preventing ulcers by reducing
+pressure on vulnerable foot areas. Collings et al. (2021) reviewed multiple studies
+on footwear and insole design for diabetic patients with neuropathy. Their analy-
+sis identiﬁed three important design features: contoured arch support, metatarsal
+padding, and customization based on individual pressure measurements. Custom
+insoles with these features substantially reduced plantar pressures compared to
+regular footwear, while therapeutic shoes with rocker soles achieved even greater
+pressure reductions. The research emphasized that using pressure measurements
+to guide individual footwear design enables personalized protection tailored to
+each patient’s speciﬁc needs.
+Comprehensive prevention frameworks require systematic screening and
+risk stratiﬁcation. Schaper et al. (2024) published the updated IWGDF practi-
+cal guidelines on diabetic foot disease prevention and management, establishing
+evidence-based recommendations for screening frequencies based on risk levels.
+The guidelines recommend annual screening for low-risk patients and more fre-
+quent assessments for higher-risk individuals, with screening frequencies ranging
+from every six months for moderate risk to every one to three months for high-risk
+patients. The framework emphasizes ﬁve key prevention elements: identifying
+at-risk feet through systematic screening, regular inspection and examination,
+structured patient education on foot self-care, ensuring appropriate therapeutic
+footwear, and treating pre-ulcerative lesions promptly. This integrated approach
+provides healthcare professionals with clear protocols for delivering preventive
+care tailored to individual risk proﬁles.
+These studies show that successful ulcer prevention requires integrating
+early warning technology, biomechanically designed footwear, systematic risk as-
+sessment, and patient participation in activity modiﬁcation. Future prevention
+programs should combine remote monitoring with customized footwear, struc-
+tured screening protocols, and behavioral support to achieve optimal outcomes.
+
+--- PAGE 28 ---
+15
+2.3.3 Personalized Approaches
+Personalized care in diabetic foot management focuses on adapting treatments
+to each patient’s unique risks and healing needs. While clinical methods such as
+custom footwear and targeted o #oading remain essential, recent research shows
+that deep learning models can further support personalized care by improving
+the accuracy of DFU image assessment and helping clinicians detect problems
+earlier.
+Recent research has shown major improvements in DFU classiﬁcation us-
+ing deep learning. One study introduced a hybrid model that combined a re-
+current network with a fast CNN to classify ulcers into ﬁve severity levels. It
+achieved high accuracy, demonstrating strong potential for automated clinical
+assessment (Sathya Preiya et al., 2023).
+Another study compared several well-known CNN models. With trans-
+fer learning and basic augmentation, ResNet50 achieved the best performance,
+reaching very high accuracy for ischemia detection. The results showed that deep
+learning models clearly outperform traditional methods for DFU image analysis
+(Ahsan et al., 2023).
+Together, these studies show how deep learning is improving diab etic fo ot
+care by making DFU classiﬁcation more accurate and reliable. By supporting
+better image analysis and earlier recognition of severity levels, these models help
+clinicians make faster and more personalized decisions for each patient. These
+ﬁndings are consistent with broader trends in DFU research, as summarized in
+Table 2.1.
+
+--- PAGE 29 ---
+16
+Table 2.1: Performance of Selected Deep Learning Models for DFU Classiﬁcation
+Study Model Performance Metrics
+Ahsan et al. (2023) ResNet50 Accuracy: 99.49%, Sensitiv-
+ity: 99.59%
+Ahsan et al. (2023) DenseNet Accuracy: 99.30%, Sensitiv-
+ity: 99.49%
+Ahsan et al. (2023) GoogleNet Accuracy: 99.65%, Sensitiv-
+ity: 99.80%
+Ahsan et al. (2023) MobileNet Accuracy: 99.08%, Sensitiv-
+ity: 99.70%
+Ahsan et al. (2023) ResNet101 Accuracy: 99.39%, Sensitiv-
+ity: 99.39%
+Sathya Preiya et al. (2023) PFCNN + DRNN Accuracy: 99.32%, Precision:
+93.54%
+2.3.4 Participatory Approaches
+Participatory approaches in DFU management emphasize the sustained involve-
+ment of patients throughout the healing journey, particularly through digital tools
+that support regular follow-up and continuous information exchange. Matijevich
+et al. (2024) illustrated how long-term engagement—through ongoing reporting
+of pressure patterns and clinician review of physiological trends—helped high-
+risk individuals maintain ulcer stability over extended periods. Their ﬁndings
+highlight that when patients remain actively involved in observing and commu-
+nicating changes, clinicians can intervene earlier and guide patients toward safer
+daily habits (Matijevich et al., 2024).
+Similarly, Keegan et al. (2023) showed that structured digital participa-
+tion, in which patients routinely submitted wound updates for professional as-
+sessment, facilitated timely adjustments in care plans and strengthened patients’
+sense of involvement in their own treatment. This consistent ﬂow of information
+supported smoother clinical decision-making and provided patients with reassur-
+ance and clearer insight into their progress (Keegan et al., 2023).
+In another study, Swerdlow et al. (2021) demonstrated that even simple,
+app-based self-monitoring routines encouraged meaningful adherence, enabling
+both patients and clinicians to identify emerging issues before they progressed
+and to address them within a shared decision-making framework (Swerdlow et al.,
+2021) .
+
+--- PAGE 30 ---
+17
+All these studies point to the fact that participatory engagement is one of
+the fundamental elements of DFU management because it helps to maintain self-
+observation, ensure communication between patients and clinicians, and make
+timely changes to the care plans. This stage aids in ensuring the condition’s sta-
+bility and keeping patients safely monitored until the threat of deterioration has
+subsided by means of constant digital follow-up and active patient contribution.
+2.3.5 Summary of Literature Review
+This section provides an overview of the key studies discussed across the predic-
+tive, preventive, personalized, and participatory domains of diabetic foot manage-
+ment. Table 2.2 summarizes the main contributions of each study, highlighting
+their methods, ﬁndings, and relevance to the KHOTAA system.
+
+--- PAGE 31 ---
+18
+Table 2.2: Summary of Literature Review
+Approach Study Focus / Method Key Findings Relevance to
+KHOTAA
+Predictive Kashyap
+et al. (2022)
+Smart insoles
+measuring plantar
+pressure and
+temperature with
+IoT-based analytics.
+Detected abnormal
+pressure and
+temperature
+asymmetries before
+symptoms appear,
+enabling early
+intervention.
+Supports KHOTAA’s
+predictive monitoring
+module using
+continuous sensor-based
+early risk detection.
+Predictive Kosaji et al.
+(2025)
+Intelligent wearables
+tracking pressure, load
+distribution, and
+tissue perfusion.
+Identiﬁed subtle
+biomechanical and
+thermal variations early
+through real-time
+analytics.
+Enhances KHOTAA’s
+real-time alerts based
+on multi-sensor data.
+Preventive Bus et al.
+(2021)
+Home-based infrared
+temperature
+monitoring in a
+multicenter clinical
+trial.
+Monitoring reduced
+ulcer recurrence only
+when patients
+decreased walking
+activity in response to
+alerts.
+Highlights KHOTAA’s
+need for patient
+engagement and
+activity modiﬁcation
+after receiving alerts.
+Preventive Collings et al.
+(2021)
+Review of diabetic
+footwear and
+customized insole
+design.
+Custom insoles with
+arch support and
+metatarsal padding
+signiﬁcantly reduced
+plantar pressure.
+Supports KHOTAA’s
+personalized footwear
+recommendations to
+reduce pressure
+hotspots.
+Preventive Schaper et al.
+(2024)
+IWGDF practical
+guidelines for
+screening, education,
+footwear, and early
+treatment.
+Deﬁned risk-based
+screening intervals and
+core prevention
+principles.
+Provides
+evidence-based
+structure for
+KHOTAA’s risk
+classiﬁcation and
+monitoring frequency.
+Personalized Sathya Preiya
+et al. (2023)
+Hybrid PF-CNN +
+DRNN deep learning
+model for DFU
+severity classiﬁcation.
+Achieved 99.32%
+accuracy, showing
+strong potential for
+automated ulcer
+severity assessment.
+Informs KHOTAA’s
+personalized DFU
+image-analysis module.
+Personalized Ahsan et al.
+(2023)
+Comparative CNN
+models (ResNet50,
+DenseNet, GoogleNet,
+MobileNet,
+ResNet101).
+CNN models achieved
+up to 99.65% accuracy,
+outperforming
+traditional DFU
+image-analysis
+methods.
+Strengthens
+KHOTAA’s AI-driven
+personalized evaluation
+of ulcer images.
+Participatory Matijevich
+et al. (2024)
+Long-term digital
+reporting of pressure
+and physiological
+trends.
+Continuous engagement
+improved ulcer stability
+and enabled earlier
+clinician intervention.
+Supports KHOTAA’s
+weekly reporting and
+patient–clinician
+feedback loop.
+Participatory Keegan et al.
+(2023)
+Routine digital wound
+updates submitted for
+clinician review.
+Enabled faster
+care-plan adjustments
+and improved patient
+reassurance.
+Reinforces KHOTAA’s
+remote consultation
+and clinician
+communication
+features.
+Participatory Swerdlow
+et al. (2021)
+App-based
+self-monitoring
+routines.
+Improved adherence
+and early detection of
+emerging issues.
+Validates KHOTAA’s
+focus on patient
+participation and daily
+self-monitoring.
+
+--- PAGE 32 ---
+19
+2.4 Competitive Feature Matrix
+In this section, we present the main DFU management systems and highlight
+their key functionalities along with the supporting clinical evidence.
+Siren Care provides smart socks equipped with sensors that continuously
+monitor foot temperature. The collected data is sent to trained nurses, who track
+trends and contact patients if signs of inﬂammation or potential injury appear.
+This remote patient monitoring system aims to detect early signs of foot ulcers
+by identifying temperature di!erences—a known predictor of tissue stress—before
+any visible wounds develop (Siren Care, 2025).
+Orpyx SI is a smart insole that continuously measures plantar pressure
+and temperature during daily activities. It delivers real-time alerts when pressure
+overload or abnormal temperature changes indicate a high risk of ulcer forma-
+tion. Clinicians can access the data through a cloud-based dashboard to detect
+early deterioration and recommend preventive interventions. Clinical studies have
+shown that using Orpyx SI reduces the recurrence of diabetic foot ulcers by ap-
+proximately 86 (Orpyx Medical Technologies Inc., 2025).
+Actics Medical o !ers customizable smart insoles, such as the “Hybrid+,”
+which combine embedded sensors with AI-based analytics. Their platform sup-
+ports real-time monitoring of pressure, temperature, and gait, cloud-based remote
+diagnostics, and uniquely provides dynamically adjustable insoles (“o !-loading”)
+to redistribute pressure and prevent ulcer development. This active intervention
+distinguishes Actics from passive orthotics, o !ering preventive support in real
+time (Actics Medical, 2025).
+MyFootSnap (also referred to as FootSnap in the literature) takes a di !er-
+ent approach. Rather than using wearable sensors, it relies on a mobile or tablet
+application to capture standardized images of the plantar foot surface over time.
+This visual record allows clinicians—or patients under remote supervision—to
+track wound healing, identify anatomical changes such as callus formation or
+skin breakdown, and monitor DFU progression. Studies have shown that us-
+ing the app over several weeks helps patients self-monitor ulcers, follow healing
+progress, and share the data with healthcare providers, making it a practical tool
+for long-term management (of Technology, 2025).
+
+--- PAGE 33 ---
+20
+We made a comparison between our project KHOTAA and other current
+applications, as shown in Table 2.3.
+Table 2.3: Competitive Feature Matrix of DFU Management Solutions
+Feature / System Siren Care Orpyx SI Actics Medical MyFootSnap KHOTAA
+Temp erature Monitoring Yes Yes Yes No Yes
+Pressure Monitoring No Yes Yes No Yes
+Wound Image Analysis No No No Yes Yes
+Real-time Alerts Yes Yes Yes No Yes
+Diagnostic Support No No No Yes Yes
+Integrated P4 Medicine Approach No No No No Yes
+2.5 Conclusions
+The literature review emphasizes the importance of combining advanced tech-
+nologies with personalized care in managing DFUs. Predictive tools, like wear-
+able smart insoles, help detect issues early by monitoring pressure and temper-
+ature changes. Preventive measures, such as regular screenings, reduce ulcer
+risk. Personalized care tailors treatments to individual needs, while participatory
+approaches keep patients engaged through regular follow-ups. Together, these
+strategies form a comprehensive approach to diabetic foot care, focusing on pre-
+vention, early detection, and follow-up.In the next chapter, we will discuss the
+system analysis and requirements.
+
+--- PAGE 34 ---
+CHAPTER 3
+SYSTEM ANALYSIS & REQUIREMENTS
+3.1 Introduction
+Acquisition of relevant data is one of the primary conditions of an intelligent
+health-monitoring system development. The e !ectiveness of the KHOTAA sys-
+tem relies on having high-quality and heterogeneous datasets that would reﬂect
+the actual manifestations of the pathology of diabetic foot. Quality data are re-
+quired in the analytical processes, which will allow the system to identify early
+warning signs, identify trends, and come up with insights that will be used in pre-
+ventive care and personal care. In addition, the clear deﬁnition of explicit system
+requirements is also critical to ensure that KHOTAA will be used with optimal
+e”ciency and adherence to end-user requirements, as well as clinical reliability.
+This chapter introduces the datasets used in the KHOTAA project and the
+system requirements. It starts with an overview of the recent developments of the
+project and then the available datasets, including sensor-derived temperature and
+pressure measurements, medical images of DFUs, and clinical guidelines published
+by the International Working Group on the Diabetic Foot. The chapter then
+outlines the characteristics of each dataset and concludes this part by describing
+the datasets’ limitations.
+Afterward, the chapter proceeds to the information-gathering methods
+that are used to determine the system requirements by engaging in rigorous in-
+teraction with the key stakeholders. These methods will include stakeholder sur-
+veys, stakeholder interviews, and a stringent comparative evaluation that will be
+intended to choose the most e !ective methodology to be used in the KHOTAA
+system. The chapter concludes with a requirements speciﬁcation that clearly
+
+--- PAGE 35 ---
+22
+addresses the functional, non-functional, data, security, software, hardware, and
+skill-related requirements. All these sections together form a developed frame-
+work that establishes a connection between the database and the practical and
+technical requirements of the KHOTAA system.
+3.2 Proposal Updates
+Having checked the project structure, we chose to change the design of the Per-
+sonalized stage and make it more consistent and reliable. Initially, this step was
+to receive two categories of inputs, which are foot images using the app and re-
+sponses to a guideline-based questionnaire. Nevertheless, we knew that using a
+combination of the two would lead to conﬂicts in the outcomes. The question-
+naire relies on the interpretation of the questions as perceived by the user, which
+may easily give wrong or inaccurate answers—particularly when the user lacks
+adequate medical knowledge. Such subjective responses may not align with the
+results that the system gets from the foot images, which would cause confusion in
+the ﬁnal analysis. To prevent this issue and make the data accurate and reliable,
+we revised the proposal and decided to rely on the use of foot images obtained
+through the application. This means that the AI model will evaluate clear, vi-
+sual, and objective data, making the system less complicated, more accurate, and
+more applicable in the real world.
+3.3 Available Datasets
+This project makes use of two complementary datasets that serve as supporting
+elements of the KHOTAA system in its predictive, preventive, and personalized
+components.
+The ﬁrst dataset contains synchronized plantar pressure and temperature
+monitoring records, measured using specialized in-shoe sensors (Niemann et al.,
+2016). These data are essential for spotting early changes in foot pressure and
+temperature. Such variations are widely recognized as strong indicators of the
+risk for developing diabetic foot ulcers (Golledge et al., 2022).
+The second dataset consists of clinically annotated images of diabetic foot
+ulcers, organized according to the Wagner-Meggitt classiﬁcation system (Siddiqui,
+
+--- PAGE 36 ---
+23
+2023; Shah et al., 2022). These visual samples are used to train and evaluate
+deep learning models capable of detecting and determining ulcer severity based on
+smartphone images. By combining physiological sensor data with computer vision
+data, the KHOTAA system integrates continuous monitoring with diagnostic
+interpretation, providing a comprehensive and data-driven approach to diabetic
+foot care.
+3.4 Dataset Speciﬁcations
+3.4.1 Plantar Pressure and Temperature Dataset
+In this project, we have used multifaceted data that provide synchronized plan-
+tar pressure and plantar temperature measurements(Niemann et al., 2016). This
+dataset was chosen because of its relevance to the problem of diabetic foot com-
+plications, speciﬁcally for the early identiﬁcation of ulceration risk. It contains
+information from participants with diabetic neuropathy as well as from a con-
+trol group of healthy participants, allowing a thorough comparison between the
+two groups. The bivariate nature of the dataset, encompassing both pressure
+and temperature, o !ers a unique opportunity to study the correlations between
+mechanical stress and local thermal variations in the foot, both of which are rec-
+ognized as predisposing factors for ulcer development. Specialized in-shoe sensor
+insoles were used to record the data.
+These insoles are equipped with numerous pressure and temperature sen-
+sors placed at critical areas of the foot that are prone to stress or deformation,
+and these regions include the ﬁrst to ﬁfth metatarsal heads, the hallux (big toe),
+the lateral mid foot and the heel. The sensors continuously capture measure-
+ments during controlled postures, such as standing and sitting, providing the
+opportunity to dynamically analyze how pressure and temperature change across
+the plantar surface over time. Normalization and analysis of these data allow the
+identiﬁcation of patterns in plantar loading and thermal asymmetry, which are
+central to assessing individual risk proﬁles for diabetic foot ulcers.
+The inclusion of this dataset in the KHOTAA system plays a central role
+in enabling its core functionality. During the predictive stage, real-time sen-
+sor data collected by the insole is transmitted to the mobile application, where
+
+--- PAGE 37 ---
+24
+it is analyzed using a hybrid inference engine combining deep learning models
+and rule-based thresholds. Early indicators, such as changes in plantar pressure
+or temperature, trigger alerts for potential abnormalities, prompting preventive
+measures including reduced activity, adjusted footwear, or increased rest. By
+leveraging the insights provided by this dataset, the system can proactively detect
+high-risk conditions and guide personalized interventions, transforming diabetic
+foot ulcer management from a reactive approach into a preventive and intelligent
+process.
+3.4.2 DFU Image Datasets
+On Kaggle, we identiﬁed a publicly available dataset, called ”DFU Dataset An-
+notated into 4 Classes”, that contains a clinically structured set of DFUs images
+(Siddiqui, 2023). The photographs are grouped on the basis of the most accept-
+able Wagner-Meggitt Classiﬁcation System, which classiﬁes the severity of ulcers
+in diabetic patients (Shah et al., 2022).
+The data sample is a collection of 10,062 color images that represent a
+wide range of ulcerary manifestations. Each picture has been labeled with one of
+the Wagner-Meggitt grades, which shows a rank of gradual development of ulcer
+and tissue damage:
+1. Grade 1: as h a l l o ww o u n dt h a ti sl i m i t e dt ot h ee p i d e r m a ll a y e r .
+2. Grade 2: deep ulcer that spreads to the tendon, bone, or even the joint
+capsule.
+3. Grade 3: an extreme ulcer with abscess or osteomyelitis (bone infection).
+4. Grade 4: localized gangrene of a single region of the forefoot or toes.
+Figure 3.1 illustrates the Wagner Classiﬁcation of DFUs.
+
+--- PAGE 38 ---
+25
+Figure 3.1: Wagner Classiﬁcation of Diabetic Foot Ulcers
+Source: MyEndoConsult (2025)
+All the images were rescaled to a standardized size of 224x224 pixels and
+coded in RGB format, thus giving all computer-vision and deep-learning models
+ac o m m o ni n p u t . T h ed a t as e ti ss o r t e di n t oc l a s s - s p e c i ﬁ cf o l d e r s ,e a c ho fw h i c h
+represents one of the four Wagner-Meggitt grades, making it easier to train and
+test the models. The dataset is used to develop and evaluate multiclass classiﬁca-
+tion algorithms that can be used to distinguish between di !erent stages of DFU
+severity based on visual ﬁndings.
+In the framework of the KHOTAA Smart Insole and AI-Powered Applica-
+tion project, these data are to be used to teach an AI-based image-analysis system
+that will determine the severity of an ulcer based on images taken by a smart-
+phone. Before being integrated, the dataset will be preprocessed to ensure that
+it works with the target environment, as well as recreate the visual environment
+of the real-world conditions of mobile imaging.
+3.4.3 Medical Guidelines
+The project complies with the 2023 Practical Guidelines of the International
+Working Group on the Diabetic Foot (IWGDF) so that the system is run accord-
+ing to the existing clinical procedures in managing diabetic patients with foot
+complications. It outlines risk factors for developing a foot ulcer, such as patients
+
+--- PAGE 39 ---
+26
+with impaired plantar sensation, peripheral arterial insu ”ciency, foot deformities,
+or any history of ulceration or amputation. Moreover, it suggests that high-risk
+persons should have more frequent surveillance compared to low-risk patients,
+and that preventive care should initially include patient education, choosing the
+right footwear, and treating uncomplicated foot conditions before ulcers appear.
+The recommendations outlined in these guidelines are used in the system as the
+main resource to create alerts and follow-up decisions, which will ensure that all
+actions can be tracked to the IWGDF framework without any non-clinical or ar-
+bitrary principles International Working Group on the Diabetic Foot (IWGDF)
+(2023). Besides, the recommendation on inter-foot temperature asymmetry in
+the IWGDF may serve as a practical clinical threshold in the monitoring module
+to raise early-risk warnings, and, similarly, the footwear/o !-loading recommen-
+dation that accepts either a reduction of in-shoe peak plantar pressure by at least
+30% or achieving an in-shoe peak pressure below 200,kPa when measured with a
+validated system can be used as a system target for pressure-related alerts.
+3.4.4 Dataset Limitations
+The dataset of plantar pressure-temperature measurements was only in controlled
+standing/sitting conditions, which is not a reﬂection of walking or everyday ac-
+tivity. The DFU image dataset has only four classes (Grades 1-4) based on
+Wagner–Meggitt Classiﬁcation,so it does not cover all grades in the full scale
+(e.g. Grade 0 or advanced gangrenous cases). In addition, it was taken under
+clinical conditions, so the phone/home images will require additional preprocess-
+ing and data augmentation to be provided to the system. Since no single dataset
+is available that captures pressure, temperature, and ulcer images of a particular
+patient, the multimodal KHOTAA system will have to merge individual datasets
+and make the decision with IWGDF guidelines.
+3.5 Information-Gathering Methods
+3.5.1 Stakeholder Survey
+A structured questionnaire was administered to stakeholders, including individu-
+als with diabetes and their caregivers, to guide the design and functional priorities
+
+--- PAGE 40 ---
+27
+of the KHOTAA Smart Diabetic Foot Shield. The survey explored demographic
+characteristics, clinical history, current self-care practices, attitudes toward con-
+tinuous foot monitoring, and preferences for features and interfaces of a smart
+insole and companion application.
+3.5.1.1 Questions and Their Purposes
+• Gender / Age / Type and duration of diabetes: Capture the respon-
+dent proﬁle to check whether needs and preferences di !er by demographic
+or clinical subgroup and to contextualize interpretation of subsequent re-
+sponses.
+• Awareness of diabetic foot risks: Determine baseline knowledge about
+foot-related complications so the system can include appropriate educa-
+tional content or onboarding materials.
+• Frequency of self-foot inspection (wounds, temperature changes):
+Assess current preventive behaviour and identify gaps that the device or
+app should address (e.g., reminders, daily checks).
+• History of ulcers / slow-healing wounds; symptoms of neuropa-
+thy: Establish clinical risk markers that increase the urgency or level of
+monitoring required for particular users.
+• Di!culty noticing changes in feet; foot pain or strain during walk-
+ing/standing: Understand sensory and mechanical issues that a !ect users’
+ability to self-monitor and to inform alarm thresholds (e.g., temperature
+di!erentials, pressure spikes).
+• Footwear and o ”oading practices: Learn what shoes or supports users
+already use so the device’s design and advice can be compatible with com-
+mon practices.
+• Clinic follow-up frequency: Determine how often users are in clinical
+contact and whether the system should prioritise remote monitoring and
+clinician-facing alerts.
+
+--- PAGE 41 ---
+28
+• Perceived importance of continuous foot monitoring: Gauge accept-
+ability and perceived value of continuous sensing to prevent ulcers.
+• Use of Continuous Glucose Monitoring (CGM): Identify whether
+respondents are already comfortable with wearable health tech, which may
+predict acceptance of an insole.
+• Expected comfort when wearing a smart insole daily: Assess toler-
+ance for a daily wearable and inform ergonomic design priorities.
+• Preferred information from the insole (e.g., pressure readings,
+temperature, weekly reports, early warnings): Prioritise sensor modal-
+ities and notiﬁcation types in the product roadmap.
+• Preference for clear instructions (charging / pairing): Identify the
+need for simple setup guides and accessible support resources.
+• Preferred presentation of health results in the app; desire for
+clinician communication section: Guide UI design and integration with
+healthcare providers.
+• Concerns about using a smart monitoring system (usability, pri-
+vacy, cost, over-reliance on tech): Surface barriers to adoption so they
+can be mitigated through design and policy choices.
+• Overall interest in using an app that detects foot problems early:
+Quantify user demand and readiness to adopt the solution.
+• Open question about desired features: Collect free-text ideas that may
+suggest novel features or user expectations not covered by closed questions.
+3.5.1.2 Summary of Findings
+• Sample Proﬁle: The respondent group is predominantly female (95.0%) and
+skewed toward younger adults, with 87.5% under 30 years of age. Majority
+(70.0%) reported being “not sure” about diabetes type.
+• Awareness and Self-Examination: Awareness of diabetic foot risks is lim-
+ited. Preventive self-checks are infrequent, indicating a substantial gap
+between recommended daily self-inspection and actual practice.
+
+--- PAGE 42 ---
+29
+• Clinical History and Symptoms: A minority reported prior foot ulcers or
+slow-healing wounds; neuropathic symptoms and sensory limitations are
+present. 47.5% reported foot pain or strain when walking/standing.
+• Healthcare Engagement: Most visit a clinic only when a problem arises
+(67.5%), suggesting a need for remote continuous monitoring.
+• Attitude to Monitoring and Wearable Comfort: Strong interest in technol-
+ogy for early detection (97.5% want clear instructions for charging/pairing).
+Expected comfort for daily insole wear is generally acceptable.
+• Existing Technology Use: 35.0% currently use a Continuous Glucose Mon-
+itor (CGM), 65.0% do not.
+• Desired Information and Notiﬁcation Priorities: Weekly report on foot con-
+dition (30.0%) is most requested. Pressure readings, temperature info, and
+early warnings are also prioritized.
+• Barriers and Concerns: Di ”culty of use/complexity (35.0%), privacy/data
+protection (32.5%), high cost (25.0%), over-reliance on technology (7.5%).
+• Feature Preferences: Automated early-warning alerts, pressure mapping,
+weekly summary reports, practical foot-care guidance, reminders/setup guid-
+ance, clinician communication channel, accessible/easy UI (including Ara-
+bic support and elderly options).
+In conclusion, for more details and a complete view of the survey results related
+to KHOTAA, refer to Appendix 1.
+3.5.2 Expert Interview
+A professional interview was conducted with an endocrinology specialist to col-
+lect expert insights about the clinical causes, early indicators, and preventive
+measures of DFU. The purpose of this interview was to gather practical medical
+perspectives that could guide the development of the KHOTAA smart insole and
+mobile application.
+The questions discussed during the interview included:
+
+--- PAGE 43 ---
+30
+Q1. What do you consider to be the most prevalent causes of foot ulcers in
+diabetic patients?
+Q2. Can temperature — either cold or excessive heat — be one of the factors
+causing foot ulcers?
+Q3. What type of footwear do you recommend for diabetic patients to reduce
+pressure and protect the foot?
+Q4. What clinical indicators and tests are commonly used to assess neuropathy
+and blood perfusion?
+Q5. How often should these tests, such as monoﬁlament or vibration tests, be
+performed by the patient or doctor?
+Q6. Is it possible for the patient to perform self-check tests at home, with guid-
+ance from the app?
+Q7. Could skin dryness be considered one of the early signs that might lead to
+ulceration?
+Q8. Would integrating image-based screening or AI-supported tele-consultation
+add value to early diagnosis?
+Q9. Could continuous-glucose-monitoring Continuous Glucose Monitoring (CGM)
+data or time-in-range indicators support ulcer-risk assessment?
+Q10. How should a diabetic-foot questionnaire be structured to include preven-
+tive and screening questions e !ectively?
+3.5.2.1 Interview Results
+The interview provided practical and clinical knowledge essential for understand-
+ing the formation and prevention of diabetic foot ulcers. The endocrinology
+specialist explained that the most frequent causes of ulcers in diabetic patients
+begin with nerve damage (neuropathy), which gradually leads to loss of sensation
+to pain, pressure, or temperature. This numbness allows injuries to go unnoticed
+until they become infected. She also noted that inadequate blood circulation
+(ischemia), often due to diabetes, hypertension, or high cholesterol, further slows
+healing and increases ulceration risk.
+
+--- PAGE 44 ---
+31
+The specialist highlighted that temperature changes can also serve as im-
+portant warning indicators: cold feet may suggest poor circulation, while exces-
+sive warmth can indicate inﬂammation or infection. Thus, integrating temper-
+ature and pressure sensors within the KHOTAA insole may e !ectively support
+early detection of ulcer risk.
+Regarding footwear, she strongly recommended closed, medical-grade shoes
+that protect the foot and distribute pressure evenly. Open footwear exposes the
+foot to friction and trauma, increasing the likelihood of ulceration.
+For clinical indicators, the specialist emphasized the importance of stan-
+dard diagnostic tests, including:
+1. Monoﬁlament testing to assess loss of protective sensation.
+2. Vibration perception testing for early neuropathy.
+3. Doppler ﬂow assessment to evaluate blood perfusion.
+She recommended performing these tests every three to six months, even
+in the absence of symptoms, to ensure early detection. She also suggested that the
+KHOTAA system could guide patients through simple at-home checks supported
+by visual instructions and reminders.
+Skin dryness was identiﬁed as another early warning sign. Cracks result-
+ing from dryness can allow bacteria to enter and cause infections. The specialist
+recommended including hydration reminders and foot-care education in the ap-
+plication.
+The endocrinology expert also supported integrating AI-based image anal-
+ysis to detect active ulcers and enable remote consultations with healthcare
+providers. While CGM does not directly detect ulcers, poor glycemic control
+is strongly correlated with neuropathic and vascular complications; therefore,
+CGM data can serve as an indirect risk indicator.
+Finally, she recommended structuring the diabetic-foot questionnaire into
+two main parts:
+• Prevention: daily foot-care routines, footwear habits, and skin hydration.
+
+--- PAGE 45 ---
+32
+• Screening indicators: temperature changes, sensation loss, dryness, and
+circulation-related symptoms.
+These insights provided by the endocrinology specialist will guide the
+KHOTAA system’s design to enhance early detection, continuous monitoring,
+and preventive management of diabetic-foot complications.
+3.5.3 Critical Comparison & Selected Approach
+3.5.3.1 Critical Comparison
+The two information-gathering techniques used in this study, the stakeholder
+survey and the expert interview, provided complementary information that con-
+tributed to the design of the KHOTAA Smart Diabetic Foot Shield. However, a
+critical comparison reveals clear di !erences in their scope, depth, reliability, and
+alignment with the project’s objectives.
+The stakeholder survey generated broad, user-focused insights that reﬂect
+the real behaviors, preferences, and challenges experienced by individuals with
+diabetes and their caregivers. Its main advantage lies in its ability to capture pat-
+terns across a relatively large sample, enabling the identiﬁcation of user needs,
+desired features, perceived risks, and barriers to adoption. As a quantitative
+method, the survey o !ered generalizable ﬁndings, such as the low rates of pre-
+ventive self-care, the need for continuous monitoring, and the willingness to use
+wearable technologies. However, it also has limitations. Survey responses are
+vulnerable to self-report bias and often inﬂuenced by limited medical knowledge,
+as demonstrated by the high number of participants who were unsure of their
+diabetes type. In addition, users may underestimate clinical risks, and the sur-
+vey format itself restricts the ability to explore medical reasoning or underlying
+causal mechanisms in depth.
+In contrast, the expert interview provided specialized clinical insights that
+are not accessible through non-expert sources. The interview o !ered detailed
+explanations of the pathophysiology of DFUs, early clinical signs, standard di-
+agnostic tests, appropriate footwear recommendations, and the signiﬁcance of
+sensory and circulatory impairments. The strength of this method lies in the
+accuracy and depth of information it provides; expert input ensures that the
+
+--- PAGE 46 ---
+33
+system’s monitoring logic, sensor selection, and preventive recommendations are
+grounded in evidence-based clinical practice. Its main limitation, however, is that
+the data reﬂect the perspective of a single clinician and therefore do not capture
+the diversity of patient experiences. Additionally, while the expert’s qualitative
+insights are medically robust, they do not fully address usability expectations or
+large-scale adoption challenges.
+3.5.3.2 Selected Approach
+For the purposes of this project, the expert interview is considered the more
+e!ective approach because KHOTAA relies on clinically accurate indicators to
+identify early signs of diabetic-foot complications. The interview supplied medi-
+cally validated information regarding neuropathy, temperature variations, circu-
+latory issues, and recommended diagnostic practices, forming the foundation of
+the system’s monitoring logic. Although the stakeholder survey is invaluable for
+understanding user needs and supporting usability design, the expert interview
+provides the essential clinical perspective required to develop safe, reliable, and
+evidence-based functionalities for the smart insole and its accompanying mobile
+application.
+3.6 Requirements Speciﬁcation
+3.6.1 Functional Requirements
+Patients:
+R1. KHOTAA system shall allow the patient to create an account and log in
+securely.
+R2. KHOTAA system shall allow the patient to connect the smart insole (ESP32)
+via Bluetooth or Wi-Fi.
+R3. KHOTAA system shall receive plantar pressure and skin temperature read-
+ings from the insole in real-time.
+R4. KHOTAA system shall analyze the received data using AI algorithms com-
+bined with IWGDF-based clinical rules to detect early DFU risks.
+R5. KHOTAA system shall display the current foot condition to the patient
+using clear visual indicators.
+
+--- PAGE 47 ---
+34
+R6. KHOTAA system shall send instant alerts when abnormal temperature
+asymmetry or high plantar pressure is detected.
+R7. KHOTAA system shall provide preventive recommendations, such as reduc-
+ing walking, resting, or adjusting footwear according to the detected risk
+level.
+R8. KHOTAA system shall allow the patient to capture or upload foot and
+wound images through the mobile application.
+R9. KHOTAA system shall analyze uploaded images using a computer vision
+model to classify DFU severity based on predeﬁned categories.
+R10. KHOTAA system shall store sensor readings, alerts, and image analysis
+results securely in the database for follow-up and review.
+R11. KHOTAA system shall allow the patient to view historical data, including
+readings, alerts, images, and recommendations.
+R12. KHOTAA system shall allow the patient to update personal information
+and control notiﬁcation preferences.
+R13. KHOTAA system shall allow the patient to book a consultation request
+with the assigned doctor through the mobile application.
+Doctors:
+R14. KHOTAA system shall allow the doctor to create an account and log in
+securely.
+R15. KHOTAA system shall allow the doctor to access the patient’s record, in-
+cluding recent alerts, sensor history, and image results.
+R16. KHOTAA system shall allow the doctor to update the treatment or pre-
+vention plan and add clinical notes when needed.
+R17. KHOTAA system shall display a summary dashboard highlighting patients
+with high-risk readings.
+R18. KHOTAA system shall allow the doctor to view and respond to consultation
+requests by approving, declining, or sending a follow-up message.
+
+--- PAGE 48 ---
+35
+3.6.2 Non-Functional Requirements
+Availability:
+R1. KHOTAA system shall be available to both patients and doctors 24/7 with
+minimal downtime.
+R2. KHOTAA system shall store all records in a reliable and backed-up database
+to prevent data loss.
+Usability:
+R3. KHOTAA mobile application shall provide a simple and intuitive interface
+suitable for elderly patients.
+R4. KHOTAA system shall provide separate and clearly designed interfaces for
+patients and doctors to ensure ease of use.
+Security:
+R5. KHOTAA system shall protect all user data through encrypted communi-
+cation and authenticated access.
+R6. KHOTAA system shall ensure patient privacy and comply with medical
+data protection standards.
+Performance:
+R7. KHOTAA system shall deliver alerts and recommendations in near real time
+after receiving sensor data.
+R8. KHOTAA system shall maintain e ”cient operation with low latency and
+minimal power consumption for the smart insole.
+3.6.3 Data Requirements
+R1. The KHOTAA system shall rely on data collected from two primary sources:
+R1.1 Data on plantar pressure and temperature, in-shoe sensor data of sit-
+ting and standing.
+R1.2 Clinically annotated images of diabetic foot ulcers labeled using the
+Wagner-Meggitt classiﬁcation system.
+
+--- PAGE 49 ---
+36
+R2. The system shall store essential information about the patient, including
+age, diabetes duration, foot condition, and relevant medical history.
+R3. The system shall store essential information about the doctor, including
+name, specialization, contact details, and a ”liated medical institution.
+R4. The system shall continuously record real-time monitoring data to generate
+early alerts that support predictive and preventive actions.
+3.6.4 Security Requirements
+R1. The KHOTAA system shall verify the user’s identity through a one-time
+code sent to their registered mobile number.
+R2. The system shall protect user accounts by enforcing strong password poli-
+cies.
+R3. All personal and medical data shall be encrypted during storage and trans-
+mission.
+R4. Data sharing shall be limited to authorized medical personnel and per-
+formed only with patient consent.
+R5. The system shall comply with data protection and privacy regulations.
+3.6.5 Software Requirements
+R1. The system shall provide a simple and easy-to-use interface.
+R2. The system shall include separate interfaces for patients and doctors.
+R3. The system shall display the patient’s health status in an easy visual way.
+R4. The system shall analyze temperature and pressure data to detect risks.
+R5. The system shall send real-time warnings where abnormal temperature and
+pressure readings are identiﬁed that may result in ulcers.
+R6. The system shall provide preventive recommendations based on the detected
+risks.
+R7. The system shall allow patients to upload images of their feet for monitoring
+and medical analysis.
+
+--- PAGE 50 ---
+37
+R8. The doctor interface shall enable doctors to update treatment plans and
+add clinical notes.
+R9. The doctor interface shall provide a dashboard for patient monitoring.
+R10. The system shall allow communication between patients and doctors for
+medical consultations and feedback.
+R11. The system shall provide continuous follow-up of patient conditions through
+regular updates and alerts.
+R12. The backend shall be developed using Python.
+R13. The mobile application shall be developed using Flutter (Dart).
+R14. The system shall use Firebase for real-time data synchronization and user
+authentication.
+R15. The user interface shall be designed using Figma.
+3.6.6 Hardware Requirements
+R1. Plantar Pressure Sensor: detects the pressure beneath the main foot areas to
+ensure that the system records the places that are at risk of high or repeated
+loading that can lead to foot ulcer.
+R2. Plantar Temperature Sensor: it measures the skin temperature in both feet
+in order that the system can compare the right and left temperature and
+detect abnormal temperature variations that could be indicative of early
+risks.
+R3. Microcontroller / Processor ( ESP32 board): retrieves the pressure and tem-
+perature data of all sensors and transmits the information via Bluetooth /
+Wi-Fi to the KHOTAA system to analyze the data.
+R4. Wearable Insole: o !ers a permanent and comfortable area to mount the
+sensors and the ESP32 into the shoe in such a way that the patient can wear
+the system in their regular daily life.
+R5. Simulation Tools: provide synthetic pressure and temperature data to test
+the system, validate real-time data ﬂow, and support early prototyping.
+
+--- PAGE 51 ---
+38
+3.6.7 Required Skills
+R1. Hardware / IoT Skills:
+R1.1 ESP32 programming: capability of reading FlexiForce A502 pressure
+sensors and MLX90614 temperature sensor and transmitting data through
+BLE/Wi-Fi.
+R1.2 Sensor integration and calibration: Wiring the sensors, mapping them
+to foot regions and basic calibration.
+R2. Software Skills:
+R2.1 Python: prepare the data, train the DFU deep-learning model, and the
+rule engine.
+R2.2 Computer vision / deep learning: manipulating DFU datasets and CNN
+models.
+R2.3 Mobile app development (Flutter/Dart): development of the patient
+KHOTAA app in terms of alerts, image uploads, and history.
+R2.4 Database (Firebase/SQLite): The database that contains sensor data,
+image data, and notiﬁcations.
+R2.5 UI/UX solutions (Figma): creating patient screens.
+R3. General Skills:
+R3.1 Teamwork and communication.
+R3.2 New sensors/datasets adaptable and self-training.
+R3.3 Time management to meet project deadlines.
+Such skills are needed as the system should read the actual plantar infor-
+mation in the insole, process it and interpret it, draw conclusions that comply
+with IWGDF 2023, save all the data in a safe database, and show messages and
+preventive measures in a user-friendly mobile app.
+Skills to Be Developed
+The next set of skills is chosen to develop since they are of paramount importance
+to the project’s successful completion:
+
+--- PAGE 52 ---
+39
+• Sensor/IoT integration: to ensure the validity of pressure/temperature
+data and transmit it to the app.
+• Deep learning and computer vision: to classify the wound images of
+patients automatically.
+• Expert-system modelling (IWGDF 2023): in order to make all alerts
+clinically traceable.
+3.7 Conclusions
+To sum up, this chapter has described the data resources and system require-
+ments that form the basis of the KHOTAA system. It has highlighted the fact
+that sensor-based measurements, medical imaging, and clinical guidelines can be
+integrated to help improve the detection and prevention of diabetic foot com-
+plications in the early stages. Moreover, this chapter has outlined the system
+requirements, which include functional, non-functional, data, security, software,
+hardware, and skill-related aspects that all characterize the working structure of
+the KHOTAA system. The following chapter will focus on the system design and
+prototype, where the key architecture, the components that make it up, as well
+as how the hardware and the software interact in the KHOTAA system, will be
+explained.
+
+--- PAGE 53 ---
+CHAPTER 4
+SYSTEM DESIGN
+4.1 Introduction
+This chapter describes the design stage of KHOTAA, which demonstrates how
+the system’s structure, components, and data organization were planned to meet
+the primary objectives. The design began with a critical examination of the
+system requirements and then proceeded to develop clear models that explain
+how KHOTAA should function in practice.
+The database schema and entity–relationship (ER) diagram describe how the data
+is structured and connected to ensure accuracy and easy access. The use-case
+diagram illustrates the major actions that users can perform within the system,
+while the domain model explains the main elements and their relationships with
+each other. The ﬂowchart and sequence diagram assist in visualizing the internal
+logic and the order of processes in various operations. Lastly, the prototype design
+brings all these concepts together into an initial version of the interface, providing
+a clear view of how KHOTAA will look and perform once implemented.
+4.2 Database Design
+4.2.1 Entity–Relationship (ER) Diagram
+The Entity Relationship Diagram shows the organization of the KHOTAA sys-
+tem’s database, discloses the principal entities, their attributes, and the relations
+between the entities, which Figure 4.1 illustrates. It demonstrates the way var-
+ious elements, including patient health data, sensor measurements, treatment
+plans, and preventive suggestions, are handled by the system. The relationships
+between these entities are described as follows:
+
+--- PAGE 54 ---
+41
+4.2.2 Relationships and Descriptions
+• Patient and UserAccount (1:1)
+A patient has one user account, and each user account is linked to only one
+patient.
+• Doctor and UserAccount (1:1)
+A doctor has one user account, and each user account is assigned to a single
+doctor.
+• Patient and Device (1:m)
+Each patient can be associated with several devices, while each device is
+assigned to a single patient.
+• Device and SensorReading (1:m)
+A device collects multiple sensor readings, while each reading is collected
+by one device.
+• SensorReading and Snapshots (1:m)
+A sensor reading can generate multiple snapshots, while each snapshot is
+derived from a single reading.
+• Alert and Snapshots (1:m)
+An alert is connected to several snapshots, while each snapshot is linked to
+as i n g l ea l e r t .
+• Alert and PreventiveRecommendation (1:m)
+An alert may result in several preventive recommendations, while each rec-
+ommendation is based on a single alert.
+• Patient and MedicalImages (1:m)
+A patient uploads many medical images, and each medical image is up-
+loaded by one patient.
+• MedicalImages and ImageAnalysis (1:1)
+Each medical image has one image analysis, and each analysis is linked to
+as i n g l em e d i c a li m a g e .
+
+--- PAGE 55 ---
+42
+• Patient and PreventiveRecommendation (1:m)
+Each patient can receive multiple preventive recommendations, while each
+preventive recommendation is associated with only one patient.
+• Patient and Consultation (1:m)
+A patient can have multiple consultations, but each consultation belongs
+to one patient.
+• Doctor and Consultation (1:m)
+A doctor may conduct many consultations, and each consultation is carried
+out by one doctor.
+• Consultation and TreatmentPlan (1:m)
+A consultation has several treatment-plan items, and each treatment-plan
+item belongs to one consultation.
+
+--- PAGE 56 ---
+43
+Figure 4.1: ER Diagram
+
+--- PAGE 57 ---
+44
+4.3 Database Schema
+The schema is created when the ER diagram has been constructed. It explains
+the database’s design, including tables, columns, and their relationships. It also
+determines database constraints like primary and foreign keys. Figure 4.2 depicts
+the database schema.
+Figure 4.2: Database Schema
+4.4 Use-Case Diagram
+The use case diagram illustrates the major functions of the system and how
+di!erent users interact with it. It outlines the system’s actors and the use cases
+they are able to perform. The KHOTAA system has two primary actors: the
+
+--- PAGE 58 ---
+45
+patient and the doctor. Figure 4.3 depicts the diagram.
+Figure 4.3: Use Case Diagram
+
+--- PAGE 59 ---
+46
+The tables below describe some of these use cases in detail, with descrip-
+tions, preconditions, postconditions, and success scenarios, to provide a better
+understanding of how these use cases are implemented within the system. Ta-
+ble 4.1 describes the ’Create Account’ use case, while Table 4.2 outlines the ’Log
+In’ use case. Table 4.3 explains the ’Connect Insole’ use case, and Table 4.4
+covers the ’Start Monitoring’ use case. Table 4.5 describes the ’Generate Alerts’
+use case, while Table 4.6 explains the ’Upload Foot Image’ use case. Table 4.7
+outlines the ’Book Consultation’ use case, and Table 4.8 describes the ’Access
+Patient Details’ use case. Finally, Table 4.9 covers the ’Update Treatment Plan’
+use case.
+Table 4.1: Create Account Description
+Use Case Name Create Account
+Description
+The KHOTAA mobile application allows both patients
+and doctors to create personal accounts. Each account
+provides secure access and enables personalized moni-
+toring features while maintaining the privacy and safety
+of health information.
+Primary Actor Patient / Doctor
+Preconditions
+The user has downloaded and opened the KHOTAA ap-
+plication. If the user is a doctor, they must upload a
+valid professional medical license for veriﬁcation.
+Postconditions A new account is successfully created, and the user canlog in to access the system’s features.
+Main Success
+Scenario
+1. On the start page, the user selects the “Create Ac-
+count” option.
+2. The system displays a registration form.
+3. The user provides personal details such as name,
+phone number, and password.
+4. The system veriﬁes that the provided information is
+valid and not already registered.
+5. Once veriﬁcation is complete, the account is created,
+and the user is redirected to the main dashboard.
+Extensions If the entered phone number is already registered, thesystem displays an error message.
+
+--- PAGE 60 ---
+47
+Table 4.2: Log In Description
+Use Case Name Log In
+Description
+Gives the patients and doctors the ability to access their
+KHOTAA accounts safely and securely through their
+registered credentials.
+Primary Actor Patient / Doctor
+Preconditions The user must be registered in the KHOTAA system.
+Postconditions The user successfully logs in and gains access to thepersonalized dashboard.
+Main Success
+Scenario
+1. On the start screen, the user chooses the option to
+log in.
+2. The system displays the login form.
+3. The user is asked to provide his/her registered phone
+and password.
+4. The system veriﬁes the provided credentials.
+5. Once authenticated, the user is redirected to the main
+dashboard.
+Extensions
+In case of login failure due to incorrect credentials, the
+system displays an error message and prompts the user
+to re-enter the information.
+
+--- PAGE 61 ---
+48
+Table 4.3: Connect Insole Description
+Use Case Name Connect Insole
+Description
+Allows the patient to pair the smart insole with the
+KHOTAA mobile application to enable real-time data
+collection and monitoring.
+Primary Actor Patient
+Preconditions The patient is logged into the KHOTAA application andthe smart insole is powered on.
+Postconditions The insole is successfully connected, and the system be-gins receiving sensor data.
+Main Success
+Scenario
+1. The patient opens the “Connect Insole” option.
+2. The system starts searching for nearby KHOTAA-
+compatible insoles.
+3. The patient selects their insole from the available de-
+vices.
+4. The system pairs with the insole and veriﬁes the con-
+nection.
+5. The system conﬁrms a successful connection and be-
+gins receiving data.
+Extensions
+If the insole is not found or the connection fails, the sys-
+tem displays an error message and prompts the patient
+to try again.
+
+--- PAGE 62 ---
+49
+Table 4.4: Start Monitoring Description
+Use Case Name Start Monitoring
+Description
+The patient begins a walking session using the KHO-
+TAA smart insole to record real-time plantar pressure
+and temperature data. These readings are monitored by
+the application to detect any abnormal patterns.
+Primary Actor Patient
+Preconditions
+The patient is registered in the KHOTAA application,
+and the insole is connected either through Bluetooth or
+a Wi-Fi connection.
+Postconditions
+The walking data is saved and analyzed. If any ab-
+normal readings are detected, the system automatically
+triggers Generate Alerts to notify the patient.
+Main Success
+Scenario
+1. The patient opens the KHOTAA mobile application.
+2. The system conﬁrms that the smart insole is con-
+nected via Bluetooth.
+3. The patient clicks Start Walking Session to begin
+monitoring.
+4. The insole continuously sends pressure and tempera-
+ture readings in real time.
+5. The system analyzes the data for abnormal values.
+6. If an issue is detected, Generate Alerts is activated,
+and the session data is securely saved for future analysis.
+Extensions
+If a connection problem occurs, the system informs the
+patient and pauses the session until the connection is
+restored.
+
+--- PAGE 63 ---
+50
+Table 4.5: Generate Alerts Description
+Use Case Name Generate Alerts
+Description
+The KHOTAA system monitors patients’ sensor read-
+ings and identiﬁes abnormal values that can be a sign
+of the risk of developing an ulcer. In case a problem is
+detected, an alert is automatically sent to the patient
+by the system.
+Primary Actor KHOTAA system
+Preconditions
+The patient has an active account, and the insole
+equipped with the sensors is connected to the app and
+transmitting data.
+Postconditions
+An alert has been successfully sent to the patient’s mo-
+bile application, notifying them of the potential risk to
+be aware of it.
+Main Success
+Scenario
+1. The system continuously gets real-time sensor data
+from the patient.
+2. The system analyzes the data and compares it to the
+medical guidelines threshold.
+3. The system identiﬁes a possible risk that may cause
+an ulcer.
+4. The system automatically generates an alert message.
+5. The alert is sent to the patient’s mobile application
+as a notiﬁcation.
+6. The patient views the alert and is aware of the risk.
+Extensions
+In case the system is not able to send the alert because of
+a network problem, then it will resend it after regaining
+connection.
+
+--- PAGE 64 ---
+51
+Table 4.6: Upload Foot Image Description
+Use Case Name Upload Foot Image
+Description
+The patient takes a picture of the ulcer using the mobile
+phone camera and uploads it to the system for person-
+alized assessment and risk evaluation.
+Primary Actor Patient
+Preconditions The system has access to the camera or picture gallery.
+Postconditions The image is uploaded and analyzed successfully, andthe system gives the patient the risk assessment.
+Main Success
+Scenario
+1. The patient chooses the ”Upload Image” option.
+2. The system prompts the patient to upload the image.
+3. The patient uploads the image.
+4. The system analyzes the image and identiﬁes the risk
+level.
+Extensions
+If the uploaded picture is unclear, the system will re-
+quest the patient to post a clearer picture for better
+assessment.
+
+--- PAGE 65 ---
+52
+Table 4.7: Bo ok Consultation Description
+Use Case Name Book Consultation
+Description
+The patient uses the KHOTAA mobile application to
+schedule a virtual appointment by choosing a doctor of
+choice and a time slot. The system veriﬁes the avail-
+ability of the doctor, veriﬁes the booking in case the
+slot is available, and informs the patient and the doc-
+tor. In case the chosen slot is not available, the system
+proposes other times.
+Primary Actor Patient
+Preconditions The patient account is active, and the doctor is enrolledand has appointment slots stipulated in the system.
+Postconditions
+A new consultation record is generated and saved in the
+database, and booking notiﬁcations are sent to both the
+patient and the doctor.
+Main Success
+Scenario
+1. The patient opens the KHOTAA application and
+chooses Book Consultation.
+2. The system shows and selects the available doctors
+and their time slots.
+3. In case the slot is free, a new consultation record is
+generated and stored.
+4. The system shows the message of the successful book-
+ing of an appointment and sends the notiﬁcation to
+both parties.
+Extensions When the chosen slot is not available, the system willprovide a message and propose other time slots.
+
+--- PAGE 66 ---
+53
+Table 4.8: Access Patient Details Description
+Use Case Name Access Patient Details
+Description
+The system enables the doctor to view the patient’s
+medical details and the results of the foot image analy-
+sis, along with the data from the sensors.
+Primary Actor Doctor
+Preconditions
+The doctor is logged into the system and has authoriza-
+tion to access the patient’s medical records and prelim-
+inary diagnosis results.
+Postconditions The doctor has successfully obtained and reviewed thepatient’s information.
+Main Success
+Scenario
+1. The doctor selects the patient whose details need to
+be reviewed.
+2. The system retrieves and displays all stored informa-
+tion related to the patient, including medical records,
+foot image analysis (if the patient uploaded it), and
+sensor data.
+3. The doctor reviews the available information to di-
+agnose the condition.
+Extensions
+In case the system does not recall the information of the
+patient, it will provide an error message that the data
+is unavailable.
+
+--- PAGE 67 ---
+54
+Table 4.9: Update Treatment Plan Description
+Use Case Name Update Treatment Plan
+Description The doctor updates the patient’s treatment plan basedon the latest diagnosis.
+Primary Actor Doctor
+Preconditions
+The doctor is logged into the system, has access to the
+patient’s medical records and data, and has conducted
+ac o n s u l t a t i o nf r o mw h i c hat r e a t m e n tp l a nw a sg e n e r -
+ated.
+Postconditions The treatment plan is updated and saved in the system.
+Main Success
+Scenario
+1. The doctor selects the patient’s treatment plan to
+update.
+2. The doctor reviews the patient’s data and makes nec-
+essary adjustments to the plan.
+3. The system saves the updated treatment plan.
+Extensions If required information is missing, the system promptsthe doctor to complete the ﬁelds before saving the plan.
+4.5 Domain Model
+The domain model presents the di !erent classes in the KHOTAA system, their at-
+tributes, and the relationships between these classes. KHOTAA’s domain model
+includes the following classes: User, Doctor, Patient, Consultation, MedicalIm-
+ages, ImageAnalysis, PreventiveRecommendation, WeeklyReport, Device, Sen-
+sorReading, TreatmentPlan, and Alerts. The User class is inherited by both
+Doctor and Patient. As shown in Figure 4.4 it illustrates the classes within the
+system, the attributes of each class, and the various relationships between them.
+
+--- PAGE 68 ---
+55
+Figure 4.4: Domain Model
+4.6 Class Diagram
+The class diagram for KHOTAA, as shown in Figure 4.5, provides a clear technical
+view of how the system is organized and how each part works internally. Unlike
+the domain model, which only explains the concepts, this diagram shows the
+actual classes, their attributes, and the methods that deﬁne their behavior. It
+illustrates how data from the smart insole is handled, how the system’s methods
+check for abnormal patterns, and how alerts and recommendations are generated
+and sent directly to the patient. By highlighting both the structure and the
+
+--- PAGE 69 ---
+56
+actions of each class, the diagram gives a straightforward understanding of how
+KHOTAA operates behind the scenes to support early detection and preventive
+foot care.
+Figure 4.5: Class Diagram
+4.7 Flow Chart Model
+The KHOTAA Flow Chart Model, illustrated in Figure 4.6, provides a compre-
+hensive and systematic visualization of the project’s multi-stage approach, which
+is entirely aligned with the principles of P4 Medicine: Predictive, Preventive,
+
+--- PAGE 70 ---
+57
+Personalized, and Participatory care, for the holistic management of DFUs. The
+model begins with the Predictive Stage, where the patient wears a smart insole
+that continuously collects real-time temperature and pressure data. This data is
+transmitted via IoT Bluetooth/Wi-Fi to the KHOTAA mobile application. The
+application employs Deep Learning algorithms and Rule-based Thresholds to an-
+alyze the data for early risk indicators. Should an Early risk be detected, the
+system transitions into the Preventive Stage, issuing a mobile alert to the patient
+and displaying immediate preventive recommendations. If no risk is detected,
+the patient continues normal monitoring. The process then moves into the Per-
+sonalized Stage if the analysis suggests Signs of ulcer. Here, the patient uploads
+foot images via the app, which an AI model analyzes and classiﬁes. This trig-
+gers a consultation session with a doctor, who then provides a tailored treatment
+plan. Finally, the Participatory Stage focuses on continuous progress tracking
+and follow-up. If the patient’s condition is stable, the management cycle is for-
+mally terminated (End); otherwise, tracking persists until stability is achieved,
+marking the successful closure of the DFU management cycle. This ﬂow clearly
+illustrates KHOTAA’s closed-loop, patient-centric strategy for holistic DFU care.
+Figure 4.6: Flow Chart Model
+
+--- PAGE 71 ---
+58
+4.8 Sequence Diagrams
+The sequence diagrams illustrate the interaction between system components in
+di!erent KHOTAA use cases. Figure 4.7 presents the steps for user authentica-
+tion, showing how login credentials are veriﬁed through the authentication system
+and database before granting access to the dashboard. Figure 4.8 demonstrates
+how the system enables patients to book consultations by selecting available doc-
+tors and preferred time slots, verifying availability, and storing the conﬁrmed
+appointment. Figure 4.9 depicts how doctors access patient information, where
+the system retrieves patient details from the database and displays them through
+the KHOTAA GUI. Figure 4.10 represents the process of generating real-time
+alerts and preventive recommendations; sensor data are analyzed through the
+risk engine, and alerts are displayed when risks are detected. Finally, Figure 4.11
+illustrates how patients upload foot images for AI-based diagnosis, where the sys-
+tem analyzes the image, classiﬁes the risk level, and provides appropriate feedback
+or recommendations.
+Figure 4.7: Sequence Diagram for User Login
+
+--- PAGE 72 ---
+59
+Figure 4.8: Sequence Diagram for Booking Consultation
+Figure 4.9: Sequence Diagram for Accessing Patient Details
+Figure 4.10: Sequence Diagram for Generating Alerts and Recommendations
+
+--- PAGE 73 ---
+60
+Figure 4.11: Sequence Diagram for Uploading Foot Image for AI Diagnosis
+4.9 Prototype Design
+4.9.1 Interface Type
+The initial prototype is designed to be suitable for a mobile application interface,
+as the ﬁnal product of KHOTAA will be a mobile application for both patients
+and doctors. The system is easier to use in everyday life by choosing a mobile
+interface. Patients will be able to monitor the state of their feet, see alerts, and
+capture photos within minutes with their phones. The mobile interface can also
+help doctors check the patient’s condition and guide them. A desktop system
+is not as feasible as a mobile application since it is not portable and cannot be
+accessed at any time, which means that KHOTAA will be able to cover more
+users and ensure the ability to monitor the process 24/7.
+4.9.2 KHOTAA Interface Screens
+The KHOTAA application interfaces were designed to meet the system’s func-
+tional and non-functional needs by including features for real-time monitoring, AI
+assistance, and booking consultations. The prototype interfaces made for both
+types of users are shown in Figures 4.12 and 4.13.
+
+--- PAGE 74 ---
+61
+Figure 4.12: KHOTAA Patient Prototype Interfaces
+
+--- PAGE 75 ---
+62
+Figure 4.13: KHOTAA Doctor Prototype Interfaces
+4.9.3 Prototyping Tools
+Figma was used to create the prototype of KHOTAA. Figma enabled us to create
+the screens of the mobile application in a straightforward and structured manner.
+It assisted us in imagining the primary aspects of the system before proceeding
+to the real implementation. It also simpliﬁed the design process and made the
+interface clear and user-friendly.
+4.10 Model Selection
+The KHOTAA system will require a deep-learning model that can accurately
+classify diabetic foot ulcers according to the Wagner severity scale. To identify
+the most suitable option, several well-known architectures were selected. The
+ﬁnal chosen model will be integrated into the Personalized Stage, where it will
+analyze patient-uploaded foot images and help determine the appropriate next
+steps in care. Table 4.10 provides an overview of the candidate models.
+
+--- PAGE 76 ---
+63
+Table 4.10: Candidate Models for Classiﬁcation and DFU Detection
+Model Type Key Advantage
+ResNet50 CNN Strong and reliable feature extrac-
+tion with 99.49% accuracy (Ahsan
+et al., 2023).
+DenseNet CNN E!cient use of parameters with ex-
+cellent connectivity (Ahsan et al.,
+2023).
+GoogleNet CNN Highest classiﬁcation accuracy
+(99.65%) with inception modules
+(Ahsan et al., 2023).
+MobileNet Lightweight CNN Mobile-friendly architecture with
+99.08% accuracy (Ahsan et al.,
+2023).
+ResNet101 Deep CNN Deeper network architecture im-
+proving feature representation
+(99.39%) (Ahsan et al., 2023).
+PFCNN + DRNN Hybrid Model Multi-class severity classiﬁ-
+cation with 99.32% accuracy
+(Sathya Preiya et al., 2023).
+4.11 Training Pipeline
+All models will follow a straightforward and consistent training pipeline, outlined
+as follows:
+• Preprocessing: The images will be cleaned and prepared for training with
+simple augmentations such as ﬂipping and rotation.
+• Model Setup: Each model will start with pretrained ImageNet weights,
+and a new output layer will be added for the four Wagner grades.
+• Training Conﬁguration: All models will be trained using the same set-
+tings, including the SGD optimizer, a ﬁxed batch size, and early stopping.
+• Fine-Tuning: After the initial training, each model will be further reﬁned
+with a lower learning rate to improve performance on the DFU images.
+The overall workﬂow for the DFU severity classiﬁcation process is illus-
+trated in Figure 4.14.
+
+--- PAGE 77 ---
+64
+Figure 4.14: Framework for DFU Severity Classiﬁcation Using Deep Learning
+4.12 Near-Future Work
+In the next phase, we will begin the full implementation of the KHOTAA sys-
+tem. Since the dataset is already available, we will directly apply the training
+pipeline described in Section 4.11, including preprocessing, model setup, uniﬁed
+training settings, and ﬁne-tuning. This will allow us to select the best model
+for classiﬁcation. At the same time, we will continue developing the front-end
+and back-end of the KHOTAA application. The front-end will ﬁnalize the patient
+and doctor interfaces, while the back-end will handle model integration, database
+setup, and the overall system logic. We will also implement the expert system,
+including the rule-based module and the medical knowledge base derived from
+IWGDF guidelines. For the smart insole, we will create a simulation that mimics
+pressure and temperature sensor readings and connect it to the mobile applica-
+tion to test real-time data ﬂow. Once all components including the AI model,
+expert system, database, app interfaces, and simulated insole are connected, we
+will test the system and ensure a smooth and reliable user experience.
+4.13 Conclusions
+The KHOTAA system design phase provided a clear and structured foundation
+for the development process. The system’s structure, data organization, and user
+interactions were deﬁned and visualized through the various models and diagrams
+
+--- PAGE 78 ---
+65
+presented. This phase helped transform abstract requirements into practical de-
+sign components that deﬁne how each part of KHOTAA should operate. As a
+result, the project now has a well-grounded blueprint that ensures consistency,
+e”ciency, and stability in the upcoming implementation stage.
+
+--- PAGE 79 ---
+66
+References
+(2024). Fuzzy rule-based models for clinical decision-making: Methods and ap-
+plications. Intelligent Systems with Applications . Elsevier review on fuzzy
+rule-based approaches; accessed 2025-10-05.
+Abdulmalek, S., Nasir, A., Jabbar, W. A., Almuhaya, M. A. M., Bairagi, A. K.,
+Khan, M. A.-M., and Kee, S.-H. (2022). Iot-based healthcare-monitoring sys-
+tem towards improving quality of life: A review. Healthcare,1 0 ( 1 0 ) .
+Actics Medical (2025). Actics smart insole and digital health platform. https:
+//www.acticsmedical.com. Accessed October 6, 2025.
+Agrawal, D. K., Jongpinit, W., Pojprapai, S., Usaha, W., Wattanapan, P.,
+Tangkanjanavelukul, P., and Vitoonpong, T. (2024). Smart insole-based plan-
+tar pressure analysis for healthy and diabetic feet classiﬁcation: Statistical vs.
+machine learning approaches. Technologies,1 2 ( 1 1 ) .
+Ahsan, M., Siddiqui, S., and Hussain, M. (2023). Deep learning approaches for
+diabetic foot ulcer classiﬁcation and recognition. Computers in Biology and
+Medicine,1 5 2 : 1 0 6 3 8 1 .
+Alkalash, S. H., Al-Zahrani, E., Al-Masoudi, F., et al. (2024). Knowledge, atti-
+tude, and practice of adult diabetics regarding diabetic foot ulcers: A cross-
+sectional study in saudi arabia. Cureus, 16(1):e53356.
+Ardelean, A. et al. (2024). Personalized and predictive strategies for diabetic foot
+ulcer prevention and management. BMC Endocrine Disorders ,2 4 : 1 – 1 2 .
+Billings, J., Gee, J., Ghulam, Z., and Abdullah, H. A. (2024). Smart compression
+sock for early detection of diabetic foot ulcers. Sensors (Basel) ,2 4 ( 2 1 ) : 6 9 2 8 .
+Bus, S. A., aan de Stegge, W. B., van Baal, J. G., et al. (2021). E !ectiveness
+of at-home skin temperature monitoring in reducing the incidence of foot ulcer
+recurrence in people with diabetes: a multicenter randomized controlled trial
+(diatemp). BMJ Open Diabetes Research Care , 9(1):e002392. DIATEMP trial
+on at-home skin temperature monitoring for DFU prevention.
+Bus, S. A. and et al. (2024). Guidelines on o #oading for the prevention and
+healing of foot ulcers in persons with diabetes (2023 iwgdf guideline). Dia-
+betes/Metabolism Research and Reviews , 40(S1):e3712.
+Castro-Martins, P., Marques, A., Coelho, L., Vaz, M., and Baptista, J. S. (2024).
+In-shoe plantar pressure measurement technologies for the diabetic foot: A
+systematic review. Heliyon, 10(9):e29672.
+
+--- PAGE 80 ---
+67
+Castro-Martins, P., Pinto-Coelho, L., Vaz, M., and Costa, J. T. (2025). A
+portable insole system for actively controlled o #oading and monitoring of plan-
+tar pressure. Sensors, 25(12):3820. Used under your key {Li2025} to support
+predictive in-shoe pressure sensing.
+Charlton, P. H., Allen, J., Bail´ on, R., et al. (2023). The 2023 wearable photo-
+plethysmography roadmap. Physiological Measurement, 44(11):e11TR01.
+Chen, Z. et al. (2023). Harnessing the power of clinical decision support systems.
+Journal of Translational Medicine . Open-access overview of CDSS; accessed
+2025-10-05.
+Choudhary, A. (2024). Internet of Things: a comprehensive overview, architec-
+tures, applications, simulation tools, challenges and future directions. Discover
+Internet of Things ,4 ( 1 ) .
+Collings, R., Freeman, J., Latour, J. M., and Paton, J. (2021). Footwear and
+insole design features for o #oading the diabetic at risk foot—a systematic
+review and meta-analyses. Endocrinology, diabetes & metabolism , 4(1):e00132.
+da Costa Oliveira, A. L., de Carvalho, A. B., and Dantas, D. O. (2021). Faster
+r-cnn approach for diabetic foot ulcer detection. In Proceedings of the 16th
+International Joint Conference on Computer Vision, Imaging and Computer
+Graphics Theory and Applications (VISIGRAPP 2021) – Volume 4: VISAPP ,
+pages 677–684.
+Golledge, J. et al. (2022). E ”cacy of at-home monitoring of foot temperature
+for risk reduction in diabetic foot ulcers. Diabetes/Metabolism Research and
+Reviews, 38(5):e3549.
+Hirani, R., Noruzi, K., Khuram, H., Hussaini, A. S., Aifuwa, E. I., Ely, K. E.,
+Lewis, J. M., Gabr, A. E., Smiley, A., Tiwari, R. K., and Mill, E. (2024). Artiﬁ-
+cial intelligence and healthcare: A journey through history, present innovations,
+and future possibilities. Life (Basel) ,1 4 ( 5 ) : 5 5 7 .
+International Diabetes Federation (2024). Diabetes in saudi arabia (coun-
+try factsheet). https://idf.org/our-network/regions-and-members/
+middle-east-and-north-africa/members/saudi-arabia/ . Adult preva-
+lence 23.1%, 5.34M cases. Accessed 2025-10-05.
+International Working Group on the Diabetic Foot (IWGDF) (2023). Iwgdf prac-
+tical guidelines on the prevention and management of diabetes-related foot
+disease (2023 update). https://iwgdfguidelines.org/guidelines-2023/.
+Includes Practical and O #oading guidance. Accessed 2025-10-05.
+Kashyap, R., Gupta, A., and Rani, P. (2022). Design and implementation of
+as m a r ti n s o l es y s t e mt om e a s u r ep l a n t a rp r e s s u r ea n dt e m p e r a t u r ef o re a r l y
+detection of diabetic foot complications. Sensors, 22(19):7599.
+Keegan, A. C., Bose, S., McDermott, K. M., Starks White, M. P., Stonko, D. P.,
+Jeddah, D., Lev-Ari, E., Rutkowski, J., Sherman, R., Abularrage, C. J., Selvin,
+E., and Hicks, C. W. (2023). Implementation of a patient-centered remote
+
+--- PAGE 81 ---
+68
+wound monitoring system for management of diabetic foot ulcers. Frontiers in
+Endocrinology,1 4 .
+Kosaji, D., Awad, M. I., Katmah, R., Jelinek, H. F., Domingues, M. F., Baguneid,
+M., Alanazi, A., and Khalaf, K. (2025). Diabetic foot prevention, assessment,
+and management using innovative smart wearable technology: a systematic
+review. Journal of NeuroEngineering and Rehabilitation ,2 2 ( 1 ) .
+Lockhart, M., Dinneen, S. F., and O’Kee !e, D. T. (2024). Plantar pressure
+measurement in diabetic foot disease: A scoping review. Journal of Diabetes
+Investigation,1 5 ( 8 ) : 9 9 0 – 9 9 9 .
+Matijevich, E. et al. (2024). A multi-faceted digital health solution for monitoring
+and managing diabetic foot ulcer risk. Sensors, 24(9):2675. Focus: DFU risk
+monitoring and prevention in high-risk patients.
+Matsuzaka, Y. and Yashiro, R. (2025). The diagnostic classiﬁcation of the patho-
+logical image using computer vision. Algorithms,1 8 ( 2 ) .
+Mienye, I. D. et al. (2024). Explainable artiﬁcial intelligence in healthcare: A
+survey of methods and applications. Applied Sciences, 14(15):6638. Survey on
+XAI for clinical decision support; accessed 2025-10-05.
+MyEndoConsult (2025). Diabetic foot ulcer stages – a concise guide. Accessed:
+2025-10-31.
+Niemann, U., Spiliopoulou, M., Szczepanski, T., Samland, F., Gr¨ utzner, J., Senk,
+D., Ming, A., Kellersmann, J., Malanowski, J., Klose, S., and Mertens, P. R.
+(2016). Comparative clustering of plantar pressure distributions in diabetics
+with polyneuropathy may be applied to reveal inappropriate biomechanical
+stress. PLOS ONE , 11(8):e0161326.
+of Technology, Q. U. (2025). Myfootcare: Mobile self-tracking tool for diabetic
+foot ulcers. https://research.qut.edu.au/myfootcare/. Accessed October
+6, 2025.
+Orpyx Medical Technologies Inc. (2025). Orpyx si sensory insoles: Continuous
+pressure and temperature monitoring system. https://www.orpyx.com. Ac-
+cessed October 6, 2025.
+Rosell-Diago, M. P., Izquierdo-Renau, M., Juli´ an-Rochina, I., Arr´ ebola, M., and
+Miralles, M. (2024). Thermography, temperature, pressure force distribution
+and physical activity in the diabetic foot: A systematic review. Applied Sci-
+ences, 14(19):8726. Used under your key {Zhang2024} to support temperature
+asymmetry as a practical early marker.
+Rothenberg, G. M., Petrov, O., and Armstrong, D. G. (2024). Thermal asym-
+metry monitoring for early prediction of diabetic foot ulcers: Current evidence
+and future directions. Frontiers in Endocrinology,1 5 : 1 4 2 0 1 5 6 .
+Sathya Preiya, V. et al. (2023). An e ”cient deep learning approach for detection
+and classiﬁcation of diabetic foot ulcers. Cognitive Computation and Systems .
+
+--- PAGE 82 ---
+69
+Schaper, N. C., Van Netten, J. J., Apelqvist, J., Bus, S. A., Fitridge, R., Game,
+F., Monteiro-Soares, M., Senneville, E., and Board, I. E. (2024). Practical
+guidelines on the prevention and management of diabetes-related foot disease
+(iwgdf 2023 update). Diabetes/Metabolism Research and Reviews, 40(3):e3657.
+Sendilraj, V., Pilcher, W., Choi, D., Bhasin, A., Bhadada, A., Bhadadaa, S.,
+and Bhasin, M. (2024). Dfucare: deep learning platform for diabetic foot ulcer
+detection, analysis, and monitoring. Frontiers in Endocrinology,1 5 : 1 3 8 6 6 1 3 .
+Shah, P., Inturi, R., Anne, D., Jadhav, D., Viswambharan, V., Khadilkar, R.,
+Dnyanmote, A., and Shahi, S. (2022). Wagner’s Classiﬁcation as a Tool for
+Treating Diabetic Foot Ulcers: Our Observations at a Suburban Teaching Hos-
+pital. Cureus.
+Shamoo Excel, D. (2024). Computer vision promising innovations. World Journal
+of Advanced Research and Reviews ,2 3 ( 3 ) : 6 1 0 – 6 1 9 .
+Siddiqui, K. (2023). Dfu dataset annotated into 4 classes.
+https://www.kaggle.com/datasets/khalidsiddiqui2003/
+dfu-dataset-annotated-into-4-classes/data . Dataset available on
+Kaggle; 10,062 colour foot images of diabetic foot ulcers labelled into four
+Wagner–Meggitt grades.
+Sidhu, A. S., Kaur, G., and Narula, A. (2024). Emerging technologies for the
+management of diabetic foot ulcers: A review of smart wearables and edge ai
+solutions. IEEE Access,1 2 : 5 5 4 3 8 – 5 5 4 5 7 .
+Siren Care (2025). Siren socks: Smart diabetic socks for continuous temperature
+monitoring. https://www.siren.care. Accessed October 6, 2025.
+Swerdlow, M., Shin, L., D’Huyvetter, K., Mack, W. J., and Armstrong, D. G.
+(2021). Initial Clinical Experience with a Simple, Home System for Early
+Detection and Monitoring of Diabetic Foot Ulcers: The Foot Selﬁe. Journal of
+Diabetes Science and Technology ,1 7 ( 1 ) : 7 9 – 8 8 .
+Thayer, J. G. et al. (2024). Rule-based clinical decision support: Safety, gover-
+nance, and malfunction prevention. Journal of the American Medical Infor-
+matics Association , 31(11):2730–2743. Best practices for CDSS alerting and
+governance; accessed 2025-10-05.
+Wilson, P., O’Connor, T., Boland, F., Budri, A., et al. (2025). The utility of skin
+surface temperature measurement in the prediction of diabetic foot ulceration.
+Journal of Tissue Viability ,3 4 ( 2 ) : 1 0 0 8 5 1 .
+Zaki, S. M., Karsh, M., Al-Ghamdi, A., et al. (2024). Diabetic foot complications
+in saudi arabia: A retrospective study. International Journal of Diabetes in
+Developing Countries .
+
+--- PAGE 83 ---
+70
+APPENDIX 1
+Stakeholder Survey Results
+Figure 1.1: General Information Part 1
+
+--- PAGE 84 ---
+71
+Figure 1.2: General Information Part 2
+
+--- PAGE 85 ---
+72
+Figure 1.3: Disease and Care Habits Part 1
+
+--- PAGE 86 ---
+73
+Figure 1.4: Disease and Care Habits Part 2
+
+--- PAGE 87 ---
+74
+Figure 1.5: Disease and Care Habits Part 3
+
+--- PAGE 88 ---
+75
+Figure 1.6: Disease and Care Habits Part 4
+
+--- PAGE 89 ---
+76
+Figure 1.7: System User Experience Part 1
+
+--- PAGE 90 ---
+77
+Figure 1.8: System User Experience Part 2
+
+--- PAGE 91 ---
+78
+Figure 1.9: System User Experience Part 3
+
+--- PAGE 92 ---
+79
+Figure 1.10: System User Experience Part 4

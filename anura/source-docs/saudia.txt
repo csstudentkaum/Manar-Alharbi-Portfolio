@@ -1,0 +1,633 @@
+
+--- PAGE 1 ---
+ 
+ 
+ 
+SUMMER TRAINING  
+FINAL REPORT  
+                    
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Student name Manar Abdullah Alharbi  
+Student ID 2206712 
+Department Digital Products and Services 
+Company name Saudia Air Transport Company 
+Supervisor Name Mona Jamal 
+Supervisor Signature  
+Year 2025 
+
+
+--- PAGE 2 ---
+Page | 2 
+ 
+ 
+  
+Form F: Final Report (ST_RPT) 
+Student Name Manar Abdullah Alharbi 
+Student ID 2206712 
+Major Computer Sciences 
+SO Criteria Excellent 4 V. Good 3 Good 2 Poor 1 
+3 Cover Page     
+3 Overall Appearance (Neatness)      
+4 Acknowledgment      
+4 Abstract     
+3 Table of Contents     
+4 Introduction of Organization     
+4 Training Plan      
+4 Description of Activities      
+1 Related Figures/Charts      
+5 Conclusion     
+4 References      
+3 Grammar      
+3 Spelling      
+3 Clarity     
+Total 
+     
+Report Grade 30% Total/56 *30  
+ 
+Evaluated By________________________________ 
+Signature ___________________________________ 
+Date _______________________________________ 
+
+--- PAGE 3 ---
+Page | 3 
+ 
+1. Acknowledgments 
+ 
+Sincere appreciation is extended to all individuals whose support contributed to the 
+successful completion of the summer training at Saudia Airlines. Special thanks are due to 
+Dr. Kawthar Moria, academic supervisor at King Abdulaziz University, for her consistent 
+support, constructive feedback, and professional guidance throughout the training period. 
+Gratitude is also extended to Saudia Airlines for providing valuable training opportunities 
+and a professional learning environment. Appreciation is given to Ms. Mona Jammal, 
+company advisor and SR Specialist, Information Technology, for her ongoing supervision 
+and insightful mentorship. Additional thanks are extended to Mr. Majdi Shawosh, Assist 
+Specialist, Information Technology, Ms. Renad Alzahrani, SR SPECIALIST IT, Mr. 
+Mohammed Alshehri, Front-end Engineering Section Manager (D), and Ms. Ragdah 
+Magboul, Senior IT Specialist, for their technical guidance, training sessions, and valuable 
+contributions throughout the program. 
+2. Abstract 
+ 
+This report details my experience and learning outcomes from the cooperative training 
+at Saudia Air Transport Company between June and July 2025. The training emphasized Agile 
+methodologies, UI/UX design principles, and mobile application development using Figma, 
+Ionic, Angular, TypeScript, Capacitor, and Firebase. Over the six weeks, I engaged in 
+developing a robust mobile application integrated with the Metropolitan Museum of Art , 
+enriched with advanced interactive features. The report describes training activities, projects, 
+methodologies, and skills gained during the program.  
+ 
+ 
+ 
+
+--- PAGE 4 ---
+Page | 4 
+ 
+3. Table of Contents  
+Form F: Final Report (ST_RPT) ................................................................................................................... 2 
+1. Acknowledgments ................................................................................................................................ 3 
+2. Abstract ................................................................................................................................................ 3 
+3. Table of Contents ................................................................................................................................. 4 
+4. List of Tables ........................................................................................................................................ 4 
+5. List of Figures ...................................................................................................................................... 4 
+6. Part One ................................................................................................................................................ 5 
+7. Training Plan ........................................................................................................................................ 5 
+8. Part two ................................................................................................................................................ 8 
+8.1 departments overview .................................................................................................................. 8 
+8.2 Details of main tasks and duties .................................................................................................. 9 
+Week 1: Agile Methodology & Project Planning ................................................................................ 9 
+Week 2 – User-Interface and Experience Design ............................................................................... 12 
+Week 3 – Project Initialization and Implementation of User Stories  ................................................ 13 
+Week 4 – Implementation of User Stories and API Integration ......................................................... 14 
+Week 5 – Splash Screen, Audio Integration, UI Polish, and Department Tab ................................... 14 
+Week 6 – Firebase Push Notifications, Final Testing. ........................................................................ 15 
+8.3 Conclusions ...................................................................................................................................... 16 
+9. References .......................................................................................................................................... 18 
+10. Appendix ........................................................................................................................................ 19 
+10.1 Low-Fidelity Wireframes .................................................................................................................... 19 
+10.2 High-Fidelity Prototypes ..................................................................................................................... 19 
+10.3 Final UI Implementation ..................................................................................................................... 20 
+10.4 Final UI Implementation (Firebase Push Notification) ....................................................................... 20 
+ 
+4. List of Tables 
+ 
+Table 1: Training Plan .................................................................................................................................. 6 
+Table 2: Implementation Plan ....................................................................................................................... 7 
+Table 3: Example Of  The User Story and Test Cases ................................................................................ 12 
+ 
+5. List of Figures  
+ 
+Figure  1: Figma low‑fidelity wirefraime ................................................................................................... 19 
+Figure  2: Figma high‑fidelity prototypes ................................................................................................... 19 
+Figure  3: Final UI Implmentaion ............................................................................................................... 20 
+Figure  4: Firebase campaign console view ................................................................................................ 20 
+Figure  5: Firebase notification on device ................................................................................................... 20 
+
+--- PAGE 5 ---
+Page | 5 
+ 
+ 
+6. Part One  
+Introduction 
+ 
+Saudi Arabian Airlines, commonly known as Saudia, is the national airline of Saudi 
+Arabia. Founded in 1945 with a single aircraft gifted by U.S. President Franklin D. Roosevelt 
+to King Abdulaziz, Saudia has since grown into one of the Middle East's leading airlines, 
+serving over 85 destinations worldwide. Headquartered in Jeddah, it is renowned for its 
+commitment to passenger satisfaction, safety, and innovation. 
+Saudia operates in alignment with Vision 2030, promoting digital transformation and 
+technology-driven services. The airline’s Digital Products and Services department is 
+dedicated to modernizing passenger experience, improving digital offerings, and transforming 
+internal workflows through agile development practices and advanced UI/UX design. 
+My summer training was conducted within this department, where I participated in 
+structured tasks that simulated real-world development cycles—from user story planning and 
+design to implementation and testing. The experience provided me with valuable exposure to 
+professional software development and teamwork dynamics. 
+ 
+7. Training Plan 
+The training program was structured over six weeks with specific themes and deliverables each 
+week. The table below outlines the training schedule: 
+ 
+ 
+ 
+
+--- PAGE 6 ---
+Page | 6 
+ 
+Department  
+Date 
+Duration 
+Required Skills for the 
+Implementation to be 
+Done Start date End date 
+  
+Digital Products and 
+Services -Demand and 
+Delivery 
+22/06/2025 24/06/2025 3 Days 
+• Agile project 
+management. 
+• Writing user 
+stories. 
+• Writing user 
+acceptance criteria. 
+• Writing Test cases. 
+• API Analysis. 
+  
+ 
+Governance  25/06/2025 26/06/2025 2 Days   
+  
+Digital Products and 
+Services – Design 
+  
+29/06/2025 03/07/2025 1 Week 
+• Design Mobile 
+App Wireframes 
+and Prototypes by 
+Figma/ Adobe XD 
+  
+Digital Products and 
+Services – Development 
+06/07/2025 31/07/2025 4 Weeks 
+Develop Mobile App 
+Using: 
+• Html 
+• Css 
+• Js 
+• Angular  
+• Git  
+• Ionic  
+Total 22/06/2025 31/07/2025 6 Weeks   
+Table 1: Training Plan 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- PAGE 7 ---
+Page | 7 
+ 
+Date  Task 
+6/07/2025 Project setup 
+7/07/2025 User story #1 
+8/07/2025 User story #2 
+9/07/2025 User story #3 
+10/07/2025 User story #4 
+13/07/2025 User story #5 
+14/07/2025 User story #6 
+15/07/2025 User story #7 
+16/07/2025 User story #8 
+17-30/07/2025 Buffer for development issues + bonus tasks 
+31/07/2025 Final day (Project presentation and delivery)  
+Table 2: Implementation Plan 
+ 
+7.1 Preparatory Orientation and Self-Study Resources 
+ 
+Prior to on-site training, the Digital Products and Services team issued a welcome email 
+outlining technical prerequisites and recommending three self-study courses: 
+• Figma basics via official tutorials to master interface workflows 
+• Ionic practical guide on Udemy for app structure and deployment 
+• Complete Angular course on Udemy for fundamentals and architecture 
+Early completion of these modules ensured the on -site period focused on advanced 
+problem-solving. Any access issues were promptly addressed, which greatly accelerated 
+my readiness for the intensive design and development weeks. 
+ 
+ 
+
+--- PAGE 8 ---
+Page | 8 
+ 
+8. Part two 
+8.1  departments overview  
+• Digital Products & Services – Demand & Delivery 
+In this department, I learned to translate high-level business objectives into Agile 
+deliverables. I participated in sessions, crafted comprehensive user stories (with titles, 
+priorities, story points, acceptance criteria, and test cases), and facilitated daily stand-ups 
+and refinement workshops to ensure the team’s work aligned with user's needs. 
+• Governance 
+Here, I was introduced to Saudia’s risk-management and compliance frameworks. I 
+attended governance workshops, reviewed security and quality checklists, and applied 
+corporate QA gates—such as document audits and traceability matrices—to both 
+requirement artifacts and design prototypes. This experience taught me how to embed 
+quality assurance and regulatory compliance early in the product lifecycle. 
+• Digital Products & Services – Design 
+I shifted from text to visuals, translating approved user stories into low-fidelity 
+wireframes and high-fidelity interactive prototypes in Figma. I built a reusable 
+component library (buttons, cards, iconography, spacing, typography tokens), conducted 
+heuristic and color-contrast evaluations, and led formal design-review sessions. 
+• Digital Products & Services – Development 
+I established the Ionic–Angular codebase (enabling strict TypeScript and GitHub version 
+control), implemented static UIs for the user stories, and then integrated live data via the 
+Metropolitan Museum API. I also enhanced the native experience using Capacitor 
+plugins (splash screen, audio, push notifications) and added a “Departments” tab for 
+category-based browsing, gaining end-to-end mobile-web development expertise. 
+
+--- PAGE 9 ---
+Page | 9 
+ 
+8.2  Details of main tasks and duties  
+ 
+Regular afternoon progress meetings provided a forum to troubleshoot technical issues, 
+share updates, and align implementation strategies throughout the training. 
+ 
+Week 1: Agile Methodology & Project Planning  
+During the first week, the training sessions introduced Agile methodology and its 
+practical application within software development. Led by Ms. Renad Alzahrani, we explored 
+how to derive user needs from general business requirements and transform them into 
+structured, testable user stories. A major task of the week was crafting comprehensive user 
+stories for the Metropolitan Museum of Art mobile web application. These stories served as 
+the foundation for the entire project. Each user story included a title, priority, story points 
+estimate, acceptance criteria, and associated test cases. I successfully completed the full set of 
+stories, as follows: 
+1. Display Museum Header 
+The application should maintain a fixed header displaying the museum name on all 
+screens to ensure consistent branding and context. 
+• Acceptance Criteria: Header remains visible at the top. 
+• Test Cases: Validate presence and fixed positioning. 
+2. View List of Artworks 
+Users can browse a scrollable list of artworks, each displaying image, title, artist name, 
+likes, and interaction buttons. 
+• Acceptance Criteria: All cards load with complete data. 
+
+--- PAGE 10 ---
+Page | 10 
+ 
+• Test Cases: Confirm correct rendering and scroll behavior. 
+3. View Artwork Details (Popup) 
+Selecting an artwork opens a modal that reveals additional metadata and user comments. 
+• Acceptance Criteria: Modal displays full artwork details. 
+• Test Cases: Validate modal functionality and content accuracy. 
+4. Like an Artwork 
+Users can like artworks, with immediate visual feedback and like count updates. 
+• Acceptance Criteria: Single like per user, visual confirmation. 
+• Test Cases: Confirm toggle behavior and count updates. 
+5. Add a Comment 
+Users can submit comments which appear instantly, including their name and timestamp. 
+• Acceptance Criteria: Comments added and input resets. 
+• Test Cases: Validate input validation and comment list update. 
+6. View Comments on Artwork 
+Comments should display in chronological order, showing commenter name and date. 
+• Acceptance Criteria: Comments are properly ordered and formatted. 
+• Test Cases: Confirm content layout and accuracy. 
+7. View Total Number of Comments 
+Each artwork should indicate the total number of associated comments. 
+
+--- PAGE 11 ---
+Page | 11 
+ 
+• Acceptance Criteria: Count is visible and accurate. 
+• Test Cases: Verify badge display on cards and modal. 
+8. Search for Artworks 
+The application enables keyword-based search with real-time feedback and no-result 
+handling. 
+• Acceptance Criteria: Partial matches returned; empty state handled. 
+• Test Cases: Validate result accuracy and UI messaging. 
+9. View Artworks by Department 
+Users may filter artworks by department using a tab-based navigation. 
+• Acceptance Criteria: Selecting a department filters the list. 
+• Test Cases: Confirm correct filtering and rendering. 
+10. Splash Screen with Icon and Sound 
+At startup, a branded splash screen with audio provides a polished introduction. 
+• Acceptance Criteria: Splash and sound appear briefly, then navigate to homepage. 
+• Test Cases: Confirm timing, audio playback, and screen transition. 
+11. View Notifications from Notification Icon 
+Notifications are accessible via a bell icon in the header, listing all received messages. 
+• Acceptance Criteria: Clicking the icon displays a structured list of titles and messages. 
+• Test Cases: Validate icon visibility, badge count, and content rendering. 
+
+--- PAGE 12 ---
+Page | 12 
+ 
+ 
+  
+ 
+ 
+ 
+ 
+Throughout this week, peers collaborated in the critique and refinement of user stories. Each 
+story was meticulously structured to align with Agile best practices and validated through 
+realistic test case scenarios. By week’s end, all user stories had been finalized, approved, and 
+prepared for transition into the design and development phases. Workshops on Governance 
+and UI/UX were then delivered to introduce the theoretical and practical foundations for the 
+subsequent design phase. 
+Week 2 – User-Interface and Experience Design 
+ 
+During the second week, under the guidance of Ms. Ragdah Magboul, the emphasis shifted 
+from textual specification to visual realization. User stories were translated into Figma artefacts: 
+low-fidelity wireframes mapped navigation paths, card composition, and modal flow. Successive 
+iterations, informed by heuristic evaluation and color-contrast testing, evolved into high-fidelity 
+prototypes. A reusable component library—comprising buttons, iconography, spacing tokens, and 
+typographic styles—was curated to facilitate consistency and streamline developer hand-off. The 
+Table 3: Example Of  The User Story and Test Cases 
+ 
+ 
+ 
+ 
+
+--- PAGE 13 ---
+Page | 13 
+ 
+final prototype, complete with interactive links and device breakpoints, received formal design 
+approval and served as the canonical reference for implementation. 
+Week 3 – Project Initialization and Implementation of User Stories  
+ 
+During the third week, under the supervision of Mr. Mohammed Alshehri, the project 
+framework was established and the static structure for the first four user stories was delivered 
+before integrating live data from the Metropolitan Museum of Art API. A new Ionic–Angular 
+workspace was created via the Ionic CLI, strict TypeScript mode was enabled in 
+Visual Studio Code, and a GitHub repository was configured for version control. With the 
+foundation in place, the following features were implemented 
+• Display Museum Header: A persistent header that displays the museum name across all 
+screens. 
+• View List of Artworks: A scrollable gallery of artwork cards completes with placeholder 
+images, titles, and “like” and “comment” buttons. 
+• View Artwork Details (Modal): A modal dialog that opens when a card is tapped, showing 
+static metadata fields for date, dimensions, artist, and comments. 
+• Like an Artwork: A clickable heart icon that toggles its visual state and updates a local count. 
+Once the static components were verified against the Figma designs, I integrated into the 
+Metropolitan Museum of Art API to populate the app with real artwork data. Using Angular’s 
+HTTP utilities, I retrieved artwork lists and metadata, replacing the placeholder content with 
+dynamic images, titles, artists, dimensions, and live comment counts. This two-stage approach—
+static structure followed by API binding—ensured that the interface layout was correct before 
+layering in asynchronous data flows. Daily afternoon meetings provided a forum to troubleshoot 
+
+--- PAGE 14 ---
+Page | 14 
+ 
+data-binding errors, refine Angular service patterns, and confirm consistent rendering in 
+Android Studio emulators. 
+Week 4 – Implementation of User Stories and API Integration 
+During the fourth week, I finalized the last four user stories and deeply integrated into the 
+Metropolitan Museum of Art API. To begin, I examined each endpoint in Postman—confirming 
+JSON schemas, required parameters, and response times—before wiring them into Agular's 
+HttpClient. The “Add a Comment” feature was implemented with a reactive form that enforces 
+non-empty input and maximum length constraints; upon submission, the form validated the user’s 
+comment locally and then posted it to the API mock service, immediately reflecting the new 
+comment in the modal. For “View Comments on Artwork,” the application fetched the full 
+comment list from the API, sorted entries by timestamp, and rendered them in a scrollable modal 
+section. The “View Total Number of Comments” badge was populated from the artwork metadata 
+provided by the same API, updating dynamically both on the artwork cards and within the modal 
+header. Finally, the search field was enhanced to send debounced keyword queries to the API, 
+ensuring efficient network usage; search results appeared as the user typed, and a clear “No 
+artworks found” message was displayed when no matches were returned. 
+Each afternoon, our progress meetings addressed error-handling patterns—such as retry logic for 
+transient failures—and refined RxJS pipelines to coordinate parallel API calls without blocking 
+the UI thread. These sessions reinforced best practices for form validation, asynchronous state 
+management, and designing resilient Angular services that interface with live web APIs. 
+Week 5 – Splash Screen, Audio Integration, UI Polish, and Department Tab 
+Having completed the core user stories ahead of schedule, I dedicated Week 5 to several 
+bonus enhancements aimed at refining both the launch experience and navigation structure. First, 
+
+--- PAGE 15 ---
+Page | 15 
+ 
+I created a custom splash screen in Figma, exporting the artwork at all required resolutions. These 
+assets were then integrated via Capacitor’s asset generator so that the branded image displays 
+immediately on app startup. To complement this visual introdu ction, I incorporated a brief 
+welcome tone using the Capacitor NativeAudio plugin . Concurrently, I introduced a new 
+“Departments” tab: by fetching the list of museum departments from the API and caching it in an 
+Angular service, I enabled users to filter a rtworks categorically through an Ionic-segment 
+interface.  
+Week 6 – Firebase Push Notifications, Final Testing. 
+In the final week, the application’s architecture was augmented to deliver a complete in‐
+app notifications center. After registering the app in Firebase Console and integrating the Capacitor 
+Push Notification plugin, I implemented a NotificationService responsible for subscribing to FCM 
+payloads, stamping each message with a received timestamp, and persisting entries in Ionic 
+Storage for offline resilience. Within this service, an RxJS BehaviorSubject tracks the unread count 
+and streams updates to any subscribing components. I refactored the shared header component to 
+inject this service, overlaying an ion-badge on the bell icon that reflects the real‐time unread count. 
+Tapping the icon invokes a custom NotificationsModalComponent via Ionic’s ModalController, 
+which renders an ion-list of ion-item rows—each row displaying the notification title, a brief 
+message excerpt, and formatted receive date—and marks items as read upon selection. To ensure 
+reliability, I conducted comprehensive end‐to‐end testing on both Android emu lators and a 
+physical device: verifying message delivery in foreground and background contexts, correct 
+handling of denied permissions and token refreshments, and seamless operation during offline 
+scenarios. This work not only enhanced user engagement through timely updates but also 
+reinforced best practices in service abstraction, state management, and resilient UI design. 
+
+--- PAGE 16 ---
+Page | 16 
+ 
+8.3 Conclusions  
+ 
+The six-week training program at Saudia Airlines successfully guided me through the 
+entire lifecycle of hybrid -mobile development—from Agile requirements gathering to 
+production-ready feature delivery. 
+Key Achievements: 
+• Comprehensive Feature Set: All eleven core user stories were delivered and validated, 
+providing functionality for browsing, liking, commenting, and searching artworks. 
+• Enhanced User Experience: Bonus tasks enriched the application with a branded splash 
+screen, startup audio, departmental navigation, and push notifications, exceeding the 
+original scope. 
+• Technical Mastery: I gained hands-on experience with Ionic, Angular, Capacitor, 
+Firebase Cloud Messaging, and effective use of VS Code, Android Studio and Git/GitHub. 
+• Design-to-Deployment Workflow: The end-to-end pipeline—from Figma prototypes 
+through API integration to final GitHub release—demonstrated my ability to translate 
+user-centered design into stable, performant code. 
+Challenges and Resolutions: 
+• API Inconsistencies and Latency: Variable payloads and network delays were mitigated 
+by implementing skeleton loaders, error banners, and retry logic to preserve a smooth user 
+experience. 
+• Form Validation and State Management: Enforcing robust comment validation and 
+debounced search required careful orchestration of reactive forms, refined through 
+instructor-led code reviews. 
+
+--- PAGE 17 ---
+Page | 17 
+ 
+• Capacitor Plugin Quirks: Configuring native splash screens and audio playback revealed 
+permission and manifest complexities; iterative testing and manifest adjustments resolved 
+cross-platform discrepancies. 
+• Notification Reliability: Ensuring correct handling of Firebase notifications in both 
+foreground and background states demanded extensive end-to-end testing and fine-tuning 
+of notification handlers. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- PAGE 18 ---
+Page | 18 
+ 
+9. References 
+ 
+[1] M. Alharbi, “The-Metropolitan-Museum-of-Art,” GitHub, 2025. [Online]. Available: 
+https://github.com/ManarCSAlharbi/The-Metropolitan-Museum-of-Art 
+[2] M. Alharbi, “Metropolitan Museum of Art APP,” Figma, 2025. [Online]. Available: 
+https://www.figma.com/design/DSJ6M0wraipI7BIydd6IOW/Metropolitan-Museum-of-Art-
+APP?node-id=96-1041&t=2PznJ4aRypGlzsAt-1 
+[3] M. Alharbi, “User Stories Document,” Google Drive, 2025. [Online]. Available: 
+https://drive.google.com/drive/folders/1YR9rFgraT2xXKQdYaaCjTQwidRTmk6GG?usp=sh
+aring  
+[4] Figma Community, “Explore community resources,” Figma, 2025. [Online]. Available: 
+https://www.figma.com/community 
+[5] M. Van der Oord, “Ionic 2 – The Practical Guide to Building iOS & Android Apps,” 
+Udemy. [Online]. Available: https://www.udemy.com/course/ionic-2-the-practical-guide-to-
+building-ios-android-apps/?couponCode=MT240725G1 
+[6] M. Haris, “The Complete Guide to Angular 2,” Udemy. [Online]. Available: 
+https://www.udemy.com/course/the-complete-guide-to-angular-
+2/?couponCode=ST3MT72524 
+[7] Metropolitan Museum of Art, “Public Collection API,” MetMuseum, 2025. [Online]. 
+Availablehttps://metmuseum.github.io/ 
+ 
+ 
+ 
+ 
+
+--- PAGE 19 ---
+Page | 19 
+ 
+10.  Appendix 
+ 
+This appendix presents the design evolution of the Metropolitan Museum of Art mobile 
+application. It shows the progression from low-fidelity wireframes, through high-fidelity 
+prototypes, to the final UI implementation. 
+10.1 Low-Fidelity Wireframes 
+ 
+Figure  1: Figma low‑fidelity wirefraime 
+ 
+10.2 High-Fidelity Prototypes 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure  2: Figma high‑fidelity prototypes 
+
+--- PAGE 20 ---
+Page | 20 
+ 
+10.3 Final UI Implementation 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+10.4 Final UI Implementation (Firebase Push Notification) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure  3: Final UI Implmentaion 
+Figure  5: Firebase notification on device 
+Figure  4: Firebase campaign console view 
