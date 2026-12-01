@@ -1,0 +1,7 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "dependencies": {
+    "geist": "^1.9.2"
+  }
+}

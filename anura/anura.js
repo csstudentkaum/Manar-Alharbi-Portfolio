@@ -47,6 +47,7 @@
       name: "ANURA",
       title: "Discover Manar's Tech Journey",
       cta: "Chat with ANURA",
+      fabSubtitle: "Ask about Manar and her work.",
       welcome:
         "Hi! I’m Anura, Manar’s AI portfolio assistant. I’m here to help you explore her background, technical skills, projects, and experience. What would you like to know?",
       placeholder: "Ask about Manar, skills, or projects…",
@@ -198,10 +199,11 @@
     },
     ar: {
       name: "أنورا",
-      title: "اكتشف رحلة منار التقنية",
+      title: "اكتشف رحلة منار في عالم التقنية",
       cta: "تحدث مع أنورا",
+      fabSubtitle: "اكتشف رحلة منار التقنية",
       welcome:
-        "مرحبًا، أنا أنورا، المساعدة الذكية لمعرض أعمال منار. أقدر أساعدك تستكشف خلفيتها الأكاديمية ومهاراتها التقنية ومشاريعها وخبراتها. بماذا تحب أن تبدأ؟",
+        "مرحبًا، أنا أنورا، المساعدة الذكية لمنار. أقدر أساعدك تستكشف خلفيتها الأكاديمية ومهاراتها التقنية ومشاريعها وخبراتها. بماذا تحب أن تبدأ؟",
       placeholder: "اسأل عن منار أو المهارات أو المشاريع…",
       send: "إرسال",
       close: "إغلاق المحادثة",
@@ -391,6 +393,10 @@
   let lang = "en";
   let reduced = false;
   let greetingPlayed = false;
+  let greetingTimers = [];
+  let suggestIntroPlayed = false; // intro once per page session (survives soft dismiss)
+  let suggestIntroTimers = [];
+  let suggestCloseTimer = null;
   let suggestionsPaused = false; // disable suggestion picks while a reply is loading
   let lastSuggestionTopicIndex = null; // index into mode suggestions[] for follow-ups
   const askedSuggestionKeys = new Set();
@@ -403,6 +409,8 @@
   let feedbackThanksTimer = null;
   let chatMode = "default"; // "default" | "recruiter"
   let recruiterWelcomeOpen = false;
+  let savedMessagesScrollTop = null; // restore transcript scroll after soft dismiss
+  let outsideCloseBound = false;
   let els = {};
 
   function recruiterPack(replyLang) {
@@ -443,11 +451,12 @@
     const c = COPY[lang];
     if (els.name) els.name.textContent = c.name;
     if (els.title) {
-      // Header subtitle stays English in both UI languages (Recruiter Mode uses the badge only)
-      els.title.textContent = COPY.en.title;
+      els.title.textContent = c.title;
+      els.title.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+      els.title.setAttribute("lang", lang);
     }
-    // FAB title badge stays English-only ("Chat with ANURA")
-    if (els.fabTitle) els.fabTitle.textContent = COPY.en.cta;
+    if (els.fabTitle) els.fabTitle.textContent = c.cta;
+    if (els.fabSubtitle) els.fabSubtitle.textContent = c.fabSubtitle;
     if (els.input) {
       els.input.placeholder = c.placeholder;
       els.input.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
@@ -570,13 +579,17 @@
     syncConversationLanguage();
   }
 
-  // Frame map (1–9) from provided theme sprite animations.
-  // Dark = golden jelly, Light = burgundy jelly — same character identity.
+  // Frame map (1–9) shared by front + left-facing profile orb views.
+  // Light/dark atmosphere adapts via CSS glow/shadow only — never recolor the character.
   const FRAMES = {
     idle: 1,
     idleAlt: 7,
     blink: [1, 2, 3, 5, 6, 7],
-    blinkDelays: [55, 50, 60, 70, 65],
+    blinkDelays: [70, 65, 75, 80, 70],
+    thinkClose: [1, 2, 3, 5],
+    thinkCloseDelays: [70, 80, 90],
+    thinkOpen: [5, 6, 7],
+    thinkOpenDelays: [90, 100],
     closedHappy: 4,
     peaceful: 5,
     attention: 8,
@@ -585,39 +598,76 @@
     greetDelays: [160, 380],
   };
 
+  const ORB_VIEWS = ["profile", "front"];
+  const ORB_ASSET_VER = "orb6-front";
+
   let currentFrame = 1;
   let animToken = 0;
   let blinkTimer = null;
   let sequenceTimer = null;
+  let faceSeqActive = false;
+  let faceSeqKind = null; // "blink" | "greet" | "think" | "expr"
   let framesPreloaded = false;
+  let hoverResetTimer = null;
+  let pulseResetTimer = null;
 
-  function framePath(theme, n) {
+  function framePath(view, n) {
+    const orient = view === "front" ? "front" : "profile";
     const num = String(Math.max(1, Math.min(9, n | 0))).padStart(2, "0");
-    return asset(`assets/anura/${theme}/frame-${num}.png?v=sheet4`);
+    return asset(`assets/anura/orb/${orient}/frame-${num}.png?v=${ORB_ASSET_VER}`);
   }
 
   function preloadFrames() {
     if (framesPreloaded) return;
     framesPreloaded = true;
-    ["dark", "light"].forEach((theme) => {
+    ORB_VIEWS.forEach((view) => {
       for (let i = 1; i <= 9; i += 1) {
         const img = new Image();
         img.decoding = "async";
-        img.src = framePath(theme, i);
+        img.src = framePath(view, i);
       }
     });
   }
 
   function characterHTML(extraClass) {
-    const darkSrc = framePath("dark", FRAMES.idle);
-    const lightSrc = framePath("light", FRAMES.idle);
+    const profileSrc = framePath("profile", FRAMES.idle);
+    const frontSrc = framePath("front", FRAMES.idle);
+    // Layer contract (never share one transform across jobs):
+    //   .anura-bob     → CSS float only
+    //   .anura-track   → JS cursor tilt / shift (CSS vars)
+    //   .anura-express → mood / click animations
+    //   .anura-eyes    → full ivory oval pair that translates as a unit (no pupils)
+    //   .anura-lit     → FAB-only glass lighting (CSS vars; no face paint)
+    // Masks cover baked sprite eyes so only the moving luminous ovals show on FAB.
+    // decoding=sync avoids blank frames while blinking (async decode flickered eyes).
     return `
       <span class="anura-character ${extraClass || "is-idle"}" data-state="idle" data-frame="${FRAMES.idle}">
         <span class="anura-glow" aria-hidden="true"></span>
         <span class="anura-sparkle" aria-hidden="true"></span>
         <span class="anura-bob">
-          <img class="anura-sprite anura-sprite--dark" src="${darkSrc}" alt="" width="96" height="96" draggable="false" decoding="async" />
-          <img class="anura-sprite anura-sprite--light" src="${lightSrc}" alt="" width="96" height="96" draggable="false" decoding="async" />
+          <span class="anura-track">
+            <span class="anura-express">
+              <span class="anura-orient anura-orient--profile" aria-hidden="true">
+                <img class="anura-sprite" data-orient="profile" src="${profileSrc}" alt="" width="96" height="96" draggable="false" decoding="sync" />
+              </span>
+              <span class="anura-orient anura-orient--front" aria-hidden="true">
+                <img class="anura-sprite" data-orient="front" src="${frontSrc}" alt="" width="96" height="96" draggable="false" decoding="sync" />
+              </span>
+              <span class="anura-lit" aria-hidden="true">
+                <span class="anura-lit-gloss"></span>
+                <span class="anura-lit-bloom"></span>
+                <span class="anura-lit-rim"></span>
+              </span>
+              <span class="anura-eyes" aria-hidden="true">
+                <span class="anura-eye-mask anura-eye-mask--left"></span>
+                <span class="anura-eye-mask anura-eye-mask--right"></span>
+                <span class="anura-eye-pair">
+                  <span class="anura-eye anura-eye--left"></span>
+                  <span class="anura-eye anura-eye--right"></span>
+                </span>
+              </span>
+            </span>
+          </span>
         </span>
       </span>`;
   }
@@ -625,7 +675,6 @@
   function syncThemeSprites() {
     const theme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
     if (els.root) els.root.dataset.theme = theme;
-    // Both theme sprites stay mounted; CSS fades opacity. Frame index is shared.
   }
 
   function bindThemeWatcher() {
@@ -639,6 +688,8 @@
 
   function cancelFaceAnim() {
     animToken += 1;
+    faceSeqActive = false;
+    faceSeqKind = null;
     if (sequenceTimer) {
       window.clearTimeout(sequenceTimer);
       sequenceTimer = null;
@@ -652,23 +703,38 @@
     }
   }
 
+  function clearHoverTimers() {
+    if (hoverResetTimer) {
+      window.clearTimeout(hoverResetTimer);
+      hoverResetTimer = null;
+    }
+    if (pulseResetTimer) {
+      window.clearTimeout(pulseResetTimer);
+      pulseResetTimer = null;
+    }
+  }
+
   function setFaceFrame(n) {
     currentFrame = Math.max(1, Math.min(9, n | 0));
     if (!els.root) return;
-    const darkSrc = framePath("dark", currentFrame);
-    const lightSrc = framePath("light", currentFrame);
+    const profileSrc = framePath("profile", currentFrame);
+    const frontSrc = framePath("front", currentFrame);
     els.root.querySelectorAll(".anura-character").forEach((node) => {
       node.dataset.frame = String(currentFrame);
-      const dark = node.querySelector(".anura-sprite--dark");
-      const light = node.querySelector(".anura-sprite--light");
-      if (dark && dark.getAttribute("src") !== darkSrc) dark.src = darkSrc;
-      if (light && light.getAttribute("src") !== lightSrc) light.src = lightSrc;
+      const profile = node.querySelector('.anura-sprite[data-orient="profile"]');
+      const front = node.querySelector('.anura-sprite[data-orient="front"]');
+      // Only touch the active orientation's src when possible; keep the hidden twin in sync
+      // without forcing a second decode flash on the visible layer.
+      if (profile && profile.getAttribute("src") !== profileSrc) profile.src = profileSrc;
+      if (front && front.getAttribute("src") !== frontSrc) front.src = frontSrc;
     });
   }
 
-  function playFaceSequence(frames, delays, onDone) {
+  function playFaceSequence(frames, delays, onDone, kind) {
     cancelFaceAnim();
     const token = animToken;
+    faceSeqActive = true;
+    faceSeqKind = kind || "expr";
     let i = 0;
     const step = () => {
       if (token !== animToken) return;
@@ -676,8 +742,10 @@
       i += 1;
       if (i < frames.length) {
         sequenceTimer = window.setTimeout(step, delays[i - 1] || 70);
-      } else if (typeof onDone === "function") {
-        onDone();
+      } else {
+        faceSeqActive = false;
+        faceSeqKind = null;
+        if (typeof onDone === "function") onDone();
       }
     };
     step();
@@ -693,14 +761,22 @@
         return;
       }
       const state = els.root.querySelector(".anura-character")?.dataset.state;
-      if (state !== "idle" && state !== "hover") {
+      // Blink only while calmly idle — never during hover/expression (avoids eye snap)
+      if (state !== "idle" || faceSeqActive) {
         scheduleBlink();
         return;
       }
       playFaceSequence(FRAMES.blink, FRAMES.blinkDelays, () => {
-        setFaceFrame(FRAMES.idle);
-        scheduleBlink();
-      });
+        const after = els.root?.querySelector(".anura-character")?.dataset.state || "idle";
+        if (after === "idle") {
+          setFaceFrame(FRAMES.idle);
+          scheduleBlink();
+        } else if (after === "hover") {
+          setFaceFrame(FRAMES.attention);
+        } else {
+          applyStateFace(after);
+        }
+      }, "blink");
     }, wait);
   }
 
@@ -708,7 +784,8 @@
     if (reduced) {
       cancelFaceAnim();
       clearBlinkSchedule();
-      if (state === "sleeping" || state === "thinking") setFaceFrame(FRAMES.peaceful);
+      if (state === "sleeping") setFaceFrame(FRAMES.peaceful);
+      else if (state === "thinking") setFaceFrame(FRAMES.idle);
       else if (state === "happy" || state === "excited" || state === "greeting") setFaceFrame(FRAMES.happy);
       else if (state === "hover") setFaceFrame(FRAMES.attention);
       else setFaceFrame(FRAMES.idle);
@@ -716,6 +793,11 @@
     }
 
     if (state === "idle") {
+      // Don't yank mid-blink back to frame 1 — finish sequence, then resume schedule
+      if (faceSeqKind === "blink") {
+        clearBlinkSchedule();
+        return;
+      }
       cancelFaceAnim();
       setFaceFrame(FRAMES.idle);
       scheduleBlink();
@@ -727,11 +809,13 @@
     if (state === "greeting") {
       playFaceSequence(FRAMES.greet, FRAMES.greetDelays, () => {
         /* held on happy frame until state changes */
-      });
+      }, "greet");
       return;
     }
 
     if (state === "hover") {
+      // Let an in-flight blink finish so eyes don't jump from half-closed → attention
+      if (faceSeqKind === "blink") return;
       cancelFaceAnim();
       setFaceFrame(FRAMES.attention);
       return;
@@ -743,20 +827,339 @@
       return;
     }
 
-    if (state === "thinking" || state === "sleeping") {
+    if (state === "sleeping") {
       cancelFaceAnim();
       setFaceFrame(FRAMES.peaceful);
       return;
     }
 
+    // Thinking: close both eyes briefly, hold, then reopen while still thinking.
+    if (state === "thinking") {
+      playFaceSequence(FRAMES.thinkClose, FRAMES.thinkCloseDelays, () => {
+        const token = animToken;
+        faceSeqActive = true;
+        faceSeqKind = "think";
+        sequenceTimer = window.setTimeout(() => {
+          if (token !== animToken) return;
+          const current = els.root?.querySelector(".anura-character")?.dataset.state;
+          if (current !== "thinking") {
+            faceSeqActive = false;
+            faceSeqKind = null;
+            return;
+          }
+          playFaceSequence(FRAMES.thinkOpen, FRAMES.thinkOpenDelays, () => {
+            if (els.root?.querySelector(".anura-character")?.dataset.state === "thinking") {
+              setFaceFrame(FRAMES.idle);
+            }
+          }, "think");
+        }, 520);
+      }, "think");
+      return;
+    }
+
+    // Responding / listening: eyes open and attentive, body pulse via CSS.
     if (state === "responding") {
       cancelFaceAnim();
-      setFaceFrame(FRAMES.closedHappy);
+      setFaceFrame(FRAMES.attention);
       return;
     }
 
     cancelFaceAnim();
     setFaceFrame(FRAMES.idle);
+  }
+
+  /* ── Unified cursor / touch tracking + FAB glass lighting (float + blink independent) ── */
+  const TRACK = {
+    maxTx: 8,
+    maxTy: 7,
+    maxRx: 11,
+    maxRy: 15,
+    maxGx: 1.2,
+    maxGy: 1.0,
+    // Whole-eye pair travel (px) — both ovals translate together
+    maxEx: 7.5,
+    maxEy: 6.2,
+    eyeFloor: 0.35,
+    radius: 360,
+    lerp: 0.09,
+    eyeLerp: 0.13,
+    touchNudge: 0.55,
+    // Ambient glass light (top-left gloss) when idle — not zero
+    ambientLx: 34,
+    ambientLy: 26,
+    ambientLi: 0.38,
+    ambientWarm: 0.45,
+  };
+
+  const TRACK_KEYS = ["tx", "ty", "rx", "ry", "gx", "gy", "ex", "ey", "lx", "ly", "li", "warm"];
+  const EYE_KEYS = { ex: true, ey: true };
+
+  let trackRaf = 0;
+  let trackBound = false;
+  let trackFinePointer = false;
+  let trackPointerX = 0;
+  let trackPointerY = 0;
+  let trackPointerActive = false;
+  let trackTouchUntil = 0;
+  let trackCur = {
+    tx: 0, ty: 0, rx: 0, ry: 0,
+    gx: 0, gy: 0,
+    ex: 0, ey: 0,
+    lx: TRACK.ambientLx, ly: TRACK.ambientLy,
+    li: TRACK.ambientLi, warm: TRACK.ambientWarm,
+  };
+  let trackTarget = {
+    tx: 0, ty: 0, rx: 0, ry: 0,
+    gx: 0, gy: 0,
+    ex: 0, ey: 0,
+    lx: TRACK.ambientLx, ly: TRACK.ambientLy,
+    li: TRACK.ambientLi, warm: TRACK.ambientWarm,
+  };
+
+  function prefersFinePointer() {
+    try {
+      return window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    } catch (_) {
+      return !("ontouchstart" in window);
+    }
+  }
+
+  function getTrackAnchorEl() {
+    if (!els.root) return null;
+    if (els.root.classList.contains("is-open")) {
+      return els.headerAvatar?.querySelector(".anura-character") || els.headerAvatar || null;
+    }
+    if (!els.root.classList.contains("is-hero-visible")) return null;
+    return els.fab?.querySelector(".anura-character") || els.fab || null;
+  }
+
+  function trackingAllowed() {
+    if (reduced || !els.root || document.hidden) return false;
+    if (els.root.classList.contains("is-greeting")) return false;
+    const state = els.root.querySelector(".anura-character")?.dataset.state;
+    if (state === "sleeping") return false;
+    return !!getTrackAnchorEl();
+  }
+
+  function resetTrackTargets() {
+    trackTarget.tx = 0;
+    trackTarget.ty = 0;
+    trackTarget.rx = 0;
+    trackTarget.ry = 0;
+    trackTarget.gx = 0;
+    trackTarget.gy = 0;
+    trackTarget.ex = 0;
+    trackTarget.ey = 0;
+    trackTarget.lx = TRACK.ambientLx;
+    trackTarget.ly = TRACK.ambientLy;
+    trackTarget.li = TRACK.ambientLi;
+    trackTarget.warm = TRACK.ambientWarm;
+  }
+
+  function snapTrackNeutral() {
+    resetTrackTargets();
+    trackCur.tx = 0;
+    trackCur.ty = 0;
+    trackCur.rx = 0;
+    trackCur.ry = 0;
+    trackCur.gx = 0;
+    trackCur.gy = 0;
+    trackCur.ex = 0;
+    trackCur.ey = 0;
+    trackCur.lx = TRACK.ambientLx;
+    trackCur.ly = TRACK.ambientLy;
+    trackCur.li = TRACK.ambientLi;
+    trackCur.warm = TRACK.ambientWarm;
+    applyTrackCss();
+  }
+
+  function applyTrackCss() {
+    if (!els.root) return;
+    const r = els.root.style;
+    r.setProperty("--anura-tx", trackCur.tx.toFixed(3));
+    r.setProperty("--anura-ty", trackCur.ty.toFixed(3));
+    r.setProperty("--anura-rx", trackCur.rx.toFixed(3));
+    r.setProperty("--anura-ry", trackCur.ry.toFixed(3));
+    r.setProperty("--anura-gx", trackCur.gx.toFixed(3));
+    r.setProperty("--anura-gy", trackCur.gy.toFixed(3));
+    r.setProperty("--anura-ex", trackCur.ex.toFixed(3));
+    r.setProperty("--anura-ey", trackCur.ey.toFixed(3));
+    r.setProperty("--anura-lx", trackCur.lx.toFixed(2));
+    r.setProperty("--anura-ly", trackCur.ly.toFixed(2));
+    r.setProperty("--anura-li", trackCur.li.toFixed(3));
+    r.setProperty("--anura-warm", trackCur.warm.toFixed(3));
+  }
+
+  function computeTrackFromPoint(clientX, clientY, strengthScale) {
+    const anchor = getTrackAnchorEl();
+    if (!anchor) {
+      resetTrackTargets();
+      return;
+    }
+    const rect = anchor.getBoundingClientRect();
+    if (!rect.width || !rect.height) {
+      resetTrackTargets();
+      return;
+    }
+    const cx = rect.left + rect.width * 0.5;
+    const cy = rect.top + rect.height * 0.48;
+    const dx = clientX - cx;
+    const dy = clientY - cy;
+    const dist = Math.hypot(dx, dy);
+    const falloff = Math.max(0, 1 - dist / TRACK.radius);
+    const strength = falloff * falloff * (strengthScale == null ? 1 : strengthScale);
+    if (strength < 0.004) {
+      resetTrackTargets();
+      return;
+    }
+    const nx = Math.max(-1, Math.min(1, dx / (rect.width * 1.35)));
+    const ny = Math.max(-1, Math.min(1, dy / (rect.height * 1.35)));
+    // Subtle positional lean + 3D head turn (no scaleX flip / squash)
+    trackTarget.tx = nx * TRACK.maxTx * strength;
+    trackTarget.ty = ny * TRACK.maxTy * strength;
+    trackTarget.rx = -ny * TRACK.maxRx * strength;
+    trackTarget.ry = nx * TRACK.maxRy * strength;
+    // Tiny sprite parallax only (baked eyes masked on FAB; eye-pair does the gaze)
+    trackTarget.gx = nx * TRACK.maxGx * strength;
+    trackTarget.gy = ny * TRACK.maxGy * strength;
+    // Whole-eye pair: both ovals share the same offset toward the cursor
+    const eyeAmp = TRACK.eyeFloor + (1 - TRACK.eyeFloor) * strength;
+    trackTarget.ex = nx * TRACK.maxEx * eyeAmp;
+    trackTarget.ey = ny * TRACK.maxEy * eyeAmp;
+    // Glass lighting: gloss + purple/pink/peach bloom follow cursor
+    trackTarget.lx = TRACK.ambientLx + nx * 30 * strength;
+    trackTarget.ly = TRACK.ambientLy + ny * 26 * strength;
+    trackTarget.li = TRACK.ambientLi + strength * 0.42;
+    trackTarget.warm =
+      TRACK.ambientWarm +
+      Math.max(0, -nx) * 0.22 * strength +
+      Math.max(0, ny) * 0.18 * strength;
+  }
+
+  function updateTrackTargets() {
+    if (!trackingAllowed()) {
+      resetTrackTargets();
+      return;
+    }
+    if (trackFinePointer && trackPointerActive) {
+      computeTrackFromPoint(trackPointerX, trackPointerY, 1);
+      return;
+    }
+    if (!trackFinePointer && performance.now() < trackTouchUntil) {
+      computeTrackFromPoint(trackPointerX, trackPointerY, TRACK.touchNudge);
+      return;
+    }
+    resetTrackTargets();
+  }
+
+  function lerpTrack(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function trackNearlySettled() {
+    for (let i = 0; i < TRACK_KEYS.length; i += 1) {
+      const k = TRACK_KEYS[i];
+      const ambient = k === "lx" || k === "ly" || k === "li" || k === "warm";
+      const base = ambient ? trackTarget[k] : 0;
+      if (Math.abs(trackCur[k] - trackTarget[k]) > 0.025 || Math.abs(trackCur[k] - base) > 0.025) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function tickTrack() {
+    trackRaf = 0;
+    updateTrackTargets();
+    const t = TRACK.lerp;
+    const te = TRACK.eyeLerp;
+    for (let i = 0; i < TRACK_KEYS.length; i += 1) {
+      const k = TRACK_KEYS[i];
+      trackCur[k] = lerpTrack(trackCur[k], trackTarget[k], EYE_KEYS[k] ? te : t);
+    }
+    applyTrackCss();
+
+    const needsMore =
+      trackingAllowed() &&
+      (trackPointerActive ||
+        performance.now() < trackTouchUntil ||
+        !trackNearlySettled());
+    if (needsMore) {
+      trackRaf = window.requestAnimationFrame(tickTrack);
+    } else {
+      snapTrackNeutral();
+    }
+  }
+
+  function ensureTrackLoop() {
+    if (reduced || trackRaf) return;
+    trackRaf = window.requestAnimationFrame(tickTrack);
+  }
+
+  function onTrackPointerMove(e) {
+    if (!trackFinePointer || e.pointerType === "touch") return;
+    trackPointerX = e.clientX;
+    trackPointerY = e.clientY;
+    trackPointerActive = true;
+    ensureTrackLoop();
+  }
+
+  function onTrackPointerLeave() {
+    trackPointerActive = false;
+    ensureTrackLoop();
+  }
+
+  function onTrackTouch(e) {
+    if (trackFinePointer || reduced) return;
+    const t = e.changedTouches && e.changedTouches[0];
+    if (!t) return;
+    const anchor = getTrackAnchorEl();
+    if (!anchor) return;
+    const rect = anchor.getBoundingClientRect();
+    const cx = rect.left + rect.width * 0.5;
+    const cy = rect.top + rect.height * 0.5;
+    // Only react near the mascot so page scrolls/taps elsewhere stay unrelated
+    if (Math.hypot(t.clientX - cx, t.clientY - cy) > TRACK.radius * 0.7) return;
+    // Never steal FAB / control taps — passive listener, coordinates only
+    trackPointerX = t.clientX;
+    trackPointerY = t.clientY;
+    trackTouchUntil = performance.now() + 900;
+    ensureTrackLoop();
+  }
+
+  function onTrackVisibility() {
+    if (document.hidden) {
+      trackPointerActive = false;
+      resetTrackTargets();
+      ensureTrackLoop();
+    }
+  }
+
+  function unbindCursorTracking() {
+    if (!trackBound) return;
+    trackBound = false;
+    window.removeEventListener("pointermove", onTrackPointerMove);
+    document.removeEventListener("pointerleave", onTrackPointerLeave);
+    document.removeEventListener("visibilitychange", onTrackVisibility);
+    window.removeEventListener("touchstart", onTrackTouch);
+    window.removeEventListener("pagehide", unbindCursorTracking);
+    if (trackRaf) {
+      window.cancelAnimationFrame(trackRaf);
+      trackRaf = 0;
+    }
+    snapTrackNeutral();
+  }
+
+  function bindCursorTracking() {
+    if (trackBound || reduced) return;
+    trackBound = true;
+    trackFinePointer = prefersFinePointer();
+    window.addEventListener("pointermove", onTrackPointerMove, { passive: true });
+    document.addEventListener("pointerleave", onTrackPointerLeave);
+    document.addEventListener("visibilitychange", onTrackVisibility);
+    // Capture-free, passive: does not block FAB click / chat controls
+    window.addEventListener("touchstart", onTrackTouch, { passive: true });
+    window.addEventListener("pagehide", unbindCursorTracking);
   }
 
   function mount() {
@@ -765,9 +1168,10 @@
     root.className = "anura-root";
     root.dataset.lang = lang;
     root.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
-    // Avoid a flash: seed hero visibility before first paint of the FAB.
+    // Seed visibility from route + geometry before first paint — never flash on non-hero URLs.
     const heroEl = document.getElementById("hero");
-    if (!heroEl || isHeroInView(heroEl)) root.classList.add("is-hero-visible");
+    if (shouldShowFab(heroEl)) root.classList.add("is-hero-visible");
+    root.classList.add("is-hero-ready");
     root.innerHTML = `
       <button class="anura-fab" type="button" id="anuraFab" aria-expanded="false">
         <span class="anura-fab-figure">
@@ -775,6 +1179,7 @@
         </span>
         <span class="anura-fab-label">
           <span class="anura-fab-label-title" id="anuraFabTitle"></span>
+          <span class="anura-fab-subtitle" id="anuraFabSubtitle"></span>
         </span>
       </button>
       <section class="anura-panel" id="anuraPanel" role="dialog" aria-modal="true" aria-labelledby="anuraName" hidden>
@@ -817,7 +1222,7 @@
         <form class="anura-composer" id="anuraForm">
           <input class="anura-input" id="anuraInput" type="text" autocomplete="off" maxlength="800" />
           <button class="anura-send" id="anuraSend" type="submit">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
           </button>
         </form>
         <p class="anura-disclaimer" id="anuraDisclaimer" role="note"></p>
@@ -844,11 +1249,13 @@
       root,
       fab: document.getElementById("anuraFab"),
       fabTitle: document.getElementById("anuraFabTitle"),
+      fabSubtitle: document.getElementById("anuraFabSubtitle"),
       panel: document.getElementById("anuraPanel"),
       name: document.getElementById("anuraName"),
       title: document.getElementById("anuraTitle"),
       langBtn: document.getElementById("anuraLang"),
       close: document.getElementById("anuraClose"),
+      headerAvatar: root.querySelector(".anura-header-avatar"),
       stage: document.getElementById("anuraStage"),
       welcome: document.getElementById("anuraWelcome"),
       welcomeTitle: document.getElementById("anuraWelcomeTitle"),
@@ -885,15 +1292,41 @@
     preloadFrames();
     setFaceFrame(FRAMES.idle);
     if (!reduced) scheduleBlink();
+    bindCursorTracking();
   }
 
   let heroObserver = null;
   let fabA11yTimer = null;
 
+  function isHeroRoute() {
+    // Pretty project paths never show the Hero FAB
+    if (/\/projects\/[a-z0-9-]+\/?$/i.test(location.pathname || "")) return false;
+    try {
+      const q = new URLSearchParams(location.search || "");
+      if (q.get("project")) return false;
+    } catch (_) { /* ignore */ }
+
+    const raw = (location.hash || "").replace(/^#/, "");
+    if (!raw) return true; // bare homepage
+    const hash = decodeURIComponent(raw).toLowerCase();
+    if (!hash || hash === "hero") return true;
+    if (hash.startsWith("project-")) return false;
+
+    // Any other in-page section (about, projects, contact, …) is non-hero
+    const section = document.getElementById(raw) || document.getElementById(hash);
+    if (section && section.id !== "hero") return false;
+    return true;
+  }
+
   function isHeroInView(hero) {
+    if (!hero) return false;
     const rect = hero.getBoundingClientRect();
     const vh = window.innerHeight || document.documentElement.clientHeight || 0;
-    return rect.bottom > 0 && rect.top < vh;
+    return rect.bottom > vh * 0.12 && rect.top < vh * 0.88;
+  }
+
+  function shouldShowFab(hero) {
+    return isHeroRoute() && isHeroInView(hero);
   }
 
   function settleFabAnimation() {
@@ -917,6 +1350,7 @@
     const next = Boolean(visible);
     if (els.root.classList.contains("is-hero-visible") === next) return;
     els.root.classList.toggle("is-hero-visible", next);
+    if (next) els.root.classList.add("was-hero-visible");
     if (!els.fab) return;
     if (fabA11yTimer) {
       window.clearTimeout(fabA11yTimer);
@@ -944,18 +1378,37 @@
       heroObserver = null;
     }
     const hero = document.getElementById("hero");
-    if (!hero || !els.root) {
-      setFabHeroVisible(true);
+    if (!els.root) return;
+    if (!hero) {
+      setFabHeroVisible(false);
       settleFabAnimation();
       return;
     }
-    setFabHeroVisible(isHeroInView(hero));
+    const initiallyVisible = shouldShowFab(hero);
+    setFabHeroVisible(initiallyVisible);
+    if (!initiallyVisible && els.fab) {
+      els.fab.setAttribute("aria-hidden", "true");
+      els.fab.setAttribute("tabindex", "-1");
+    }
     settleFabAnimation();
+
+    const syncFromRouteAndGeometry = () => {
+      setFabHeroVisible(shouldShowFab(hero));
+    };
+
+    // Hash / project deep-links resolve before scroll settles — trust the route first
+    window.addEventListener("hashchange", syncFromRouteAndGeometry);
+    window.addEventListener("popstate", syncFromRouteAndGeometry);
+
     if (typeof IntersectionObserver !== "function") return;
     heroObserver = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
-        // Start fading once most of the hero has left the viewport
+        // Never override an explicit non-hero route with geometry alone
+        if (!isHeroRoute()) {
+          setFabHeroVisible(false);
+          return;
+        }
         const visible = Boolean(entry && entry.isIntersecting && entry.intersectionRatio > 0.08);
         setFabHeroVisible(visible);
       },
@@ -973,6 +1426,8 @@
           window.clearTimeout(fabA11yTimer);
           fabA11yTimer = null;
         }
+        window.removeEventListener("hashchange", syncFromRouteAndGeometry);
+        window.removeEventListener("popstate", syncFromRouteAndGeometry);
       },
       { once: true }
     );
@@ -1006,6 +1461,8 @@
     } else if (next !== "sleeping") {
       clearSleep();
     }
+    // Ease track pose when sleep / greeting / open state changes
+    ensureTrackLoop();
   }
 
   function clearSleep() {
@@ -1031,9 +1488,46 @@
     else if (nextState) setCharState(nextState);
   }
 
+  function isAnuraOutsideTarget(target) {
+    if (!target || !(target instanceof Node)) return true;
+    // Panel (chat UI, composer, suggestions, feedback) — never treat as outside
+    if (els.panel && els.panel.contains(target)) return false;
+    // FAB toggles on its own; exclude so outside-close does not race the toggle
+    if (els.fab && els.fab.contains(target)) return false;
+    // Site chrome: allow theme / language / nav while chat stays open
+    if (typeof target.closest === "function") {
+      if (target.closest("#themeToggle, .theme-toggle, #langToggle, .lang-toggle, #navbar, #hamburger, .hamburger")) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function onPointerOutsideClose(e) {
+    if (!els.root || !els.root.classList.contains("is-open")) return;
+    if (!isAnuraOutsideTarget(e.target)) return;
+    softCloseChat();
+  }
+
+  function bindOutsideClose() {
+    if (outsideCloseBound) return;
+    outsideCloseBound = true;
+    // pointerdown covers mouse + touch; capture so we see the event before stopPropagation
+    document.addEventListener("pointerdown", onPointerOutsideClose, true);
+  }
+
   function bind() {
     els.fab.addEventListener("click", () => {
       if (!els.root.classList.contains("is-hero-visible")) return;
+      els.root.classList.remove("is-click");
+      // Retrigger soft elastic bounce
+      void els.root.offsetWidth;
+      els.root.classList.add("is-click");
+      window.setTimeout(() => els.root.classList.remove("is-click"), reduced ? 120 : 520);
+      if (els.root.classList.contains("is-open")) {
+        softCloseChat();
+        return;
+      }
       openChat();
     });
     els.close.addEventListener("click", requestCloseChat);
@@ -1049,15 +1543,20 @@
     // Close ideas pop when tapping the transcript (keeps answers fully readable)
     if (els.messages) {
       els.messages.addEventListener("click", () => {
-        if (els.suggestDock && els.suggestDock.classList.contains("is-open")) setSuggestOpen(false);
+        if (els.suggestDock && els.suggestDock.classList.contains("is-open")) {
+          clearSuggestIntroTimers();
+          setSuggestOpen(false);
+        }
       });
     }
 
     els.fab.addEventListener("pointerenter", () => {
       if (reduced || els.root.classList.contains("is-open")) return;
       if (!els.root.classList.contains("is-hero-visible")) return;
+      clearHoverTimers();
       wakeFromSleep("hover");
-      window.setTimeout(() => {
+      hoverResetTimer = window.setTimeout(() => {
+        hoverResetTimer = null;
         if (!els.root.classList.contains("is-open") && els.root.classList.contains("is-hero-visible")) {
           setCharState("idle");
         }
@@ -1069,9 +1568,11 @@
       if (reduced || els.root.classList.contains("is-open") || document.hidden) return;
       if (!els.root.classList.contains("is-hero-visible")) return;
       const state = els.root.querySelector(".anura-character")?.dataset.state;
-      if (state === "sleeping" || Math.random() > 0.35) return;
+      if (state === "sleeping" || state === "hover" || Math.random() > 0.35) return;
+      clearHoverTimers();
       setCharState("hover");
-      window.setTimeout(() => {
+      pulseResetTimer = window.setTimeout(() => {
+        pulseResetTimer = null;
         if (!els.root.classList.contains("is-open") && els.root.classList.contains("is-hero-visible")) {
           setCharState("idle");
         }
@@ -1095,23 +1596,122 @@
       }
     });
 
+    bindOutsideClose();
     scheduleSleep();
   }
 
+  function clearGreetingTimers() {
+    greetingTimers.forEach((id) => window.clearTimeout(id));
+    greetingTimers = [];
+  }
+
+  function resetGreetingStageStyles() {
+    const stageChar = els.stage && els.stage.querySelector(".anura-character");
+    if (!stageChar) return;
+    stageChar.style.transition = "";
+    stageChar.style.transform = "";
+    stageChar.style.opacity = "";
+    stageChar.style.animation = "";
+  }
+
+  function clearGreetingClasses() {
+    els.root.classList.remove("is-greeting", "is-greeting-fly", "is-greeting-settle");
+    resetGreetingStageStyles();
+  }
+
+  function finishGreetingSettle() {
+    if (!els.root.classList.contains("is-open")) {
+      clearGreetingClasses();
+      return;
+    }
+    if (els.root.classList.contains("is-greeting-settle")) return;
+    els.root.classList.add("is-greeting-settle");
+    els.root.classList.remove("is-greeting-fly");
+    const handoff = reduced ? 40 : 280;
+    greetingTimers.push(window.setTimeout(() => {
+      clearGreetingClasses();
+      if (els.root.classList.contains("is-open")) setCharState("idle");
+    }, handoff));
+  }
+
+  function measureFlyToHeader() {
+    const stageChar = els.stage && els.stage.querySelector(".anura-character");
+    const headerSlot = els.headerAvatar;
+    if (!stageChar || !headerSlot) return null;
+
+    // Freeze any residual enter animation before measuring
+    stageChar.style.animation = "none";
+    stageChar.style.transition = "none";
+    stageChar.style.transform = "translate(0px, 0px) scale(1)";
+    void stageChar.offsetWidth;
+
+    const from = stageChar.getBoundingClientRect();
+    const to = headerSlot.getBoundingClientRect();
+    if (!from.width || !to.width) return null;
+
+    const dx = (to.left + to.width / 2) - (from.left + from.width / 2);
+    const dy = (to.top + to.height / 2) - (from.top + from.height / 2);
+    const scale = to.width / from.width;
+    return { stageChar, dx, dy, scale };
+  }
+
   function playGreeting() {
+    clearGreetingTimers();
+    clearGreetingClasses();
     els.root.classList.add("is-greeting");
     setCharState("greeting");
-    // Stage opens first, then welcome lands, then stage soft-closes
-    const welcomeAt = reduced ? 80 : 520;
-    const settle = reduced ? 220 : 1900;
-    window.setTimeout(() => {
+
+    // Enter → float to header → settle into avatar (once per session)
+    const welcomeAt = reduced ? 60 : 560;
+    const flyAt = reduced ? 90 : 820;
+    const settleAt = reduced ? 160 : 1980;
+
+    greetingTimers.push(window.setTimeout(() => {
+      if (!els.root.classList.contains("is-open")) return;
       if (!history.length) showWelcome();
       setCharState("happy");
-    }, welcomeAt);
-    window.setTimeout(() => {
-      els.root.classList.remove("is-greeting");
-      setCharState("idle");
-    }, settle);
+    }, welcomeAt));
+
+    greetingTimers.push(window.setTimeout(() => {
+      if (!els.root.classList.contains("is-open") || !els.root.classList.contains("is-greeting")) return;
+      if (reduced) {
+        finishGreetingSettle();
+        return;
+      }
+      const flight = measureFlyToHeader();
+      if (!flight) {
+        finishGreetingSettle();
+        return;
+      }
+      els.root.classList.add("is-greeting-fly");
+      // Double rAF so the freeze frame commits before the fly transition starts
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          if (!els.root.classList.contains("is-greeting-fly")) return;
+          flight.stageChar.style.transition =
+            "transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease";
+          flight.stageChar.style.transform =
+            `translate(${flight.dx}px, ${flight.dy}px) scale(${flight.scale})`;
+        });
+      });
+    }, flyAt));
+
+    greetingTimers.push(window.setTimeout(() => {
+      if (!els.root.classList.contains("is-open")) {
+        clearGreetingClasses();
+        return;
+      }
+      finishGreetingSettle();
+    }, settleAt));
+  }
+
+  function restoreMessagesScroll() {
+    if (savedMessagesScrollTop == null || !els.messages) return;
+    const top = savedMessagesScrollTop;
+    requestAnimationFrame(() => {
+      if (!els.messages) return;
+      els.messages.scrollTop = top;
+    });
   }
 
   function openChat(opts) {
@@ -1121,6 +1721,7 @@
     els.root.classList.add("is-open");
     els.fab.setAttribute("aria-expanded", "true");
     const skipGreeting = Boolean(opts && opts.skipGreeting);
+    const hasTranscript = Boolean(els.messages && els.messages.childElementCount > 0);
     if (!greetingPlayed && !skipGreeting) {
       greetingPlayed = true;
       playGreeting();
@@ -1129,10 +1730,17 @@
       window.setTimeout(() => {
         if (els.root.classList.contains("is-open")) setCharState("idle");
       }, reduced ? 200 : 900);
-      if (!history.length && chatMode !== "recruiter") showWelcome();
-      if (chatMode === "recruiter") showRecruiterWelcome();
+      // Soft-reopen: keep existing transcript / welcome / recruiter UI — never re-run intros
+      if (!hasTranscript && !history.length && chatMode !== "recruiter") showWelcome();
+      else if (chatMode === "recruiter" && recruiterWelcomeOpen) {
+        if (els.welcome) els.welcome.hidden = false;
+      } else if (chatMode === "recruiter" && !hasTranscript && !history.some((m) => m.role === "user")) {
+        showRecruiterWelcome();
+      }
+      restoreMessagesScroll();
     } else {
       greetingPlayed = true;
+      restoreMessagesScroll();
     }
     window.setTimeout(() => els.input && els.input.focus(), reduced ? 50 : 280);
   }
@@ -1153,26 +1761,41 @@
     finishCloseChat();
   }
 
-  function finishCloseChat() {
+  /**
+   * Soft dismiss: hide the panel only. Keeps conversation history, scroll,
+   * language, suggest open/intro flags, greetingPlayed, follow-ups, recruiter UI,
+   * and feedback eligibility counters alive for the browser session.
+   */
+  function softCloseChat() {
+    if (!els.root || !els.root.classList.contains("is-open")) return;
+    if (els.messages) savedMessagesScrollTop = els.messages.scrollTop;
     if (feedbackThanksTimer) {
       window.clearTimeout(feedbackThanksTimer);
       feedbackThanksTimer = null;
     }
     hideFeedbackPrompt({ resetForm: true });
-    setSuggestOpen(false);
-    hideRecruiterWelcome();
-    clearFollowUps();
-    els.root.classList.remove("is-open", "is-greeting");
+    clearSuggestIntroTimers();
+    // Drop mid-intro animation class; leave expanded/collapsed dock as-is
+    if (els.suggestDock) els.suggestDock.classList.remove("is-suggest-intro");
+    clearGreetingTimers();
+    clearGreetingClasses();
+    els.root.classList.remove("is-open");
     els.fab.setAttribute("aria-expanded", "false");
     setCharState("idle");
-    sessionUserMessages = 0;
-    sessionAssistantReplies = 0;
-    feedbackOfferedThisSession = false;
     window.setTimeout(() => {
       if (!els.root.classList.contains("is-open")) els.panel.hidden = true;
     }, 380);
     if (els.root.classList.contains("is-hero-visible")) els.fab.focus();
     else els.fab.blur();
+  }
+
+  function finishCloseChat() {
+    // Intentional close (X / Escape / after feedback): still soft-hide so history
+    // and intro flags survive reopen; only reset feedback session counters.
+    sessionUserMessages = 0;
+    sessionAssistantReplies = 0;
+    feedbackOfferedThisSession = false;
+    softCloseChat();
   }
 
   // Legacy alias used by older call sites
@@ -1190,7 +1813,7 @@
       btn.dataset.rating = String(i);
       btn.setAttribute("role", "radio");
       btn.setAttribute("aria-checked", "false");
-      btn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 16.9 6.6 19.6l1-6.1L3.2 9.2l6.1-.9L12 2.8z"/></svg>`;
+      btn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.15c.38 0 .72.22.87.57l1.92 4.72c.1.25.33.43.6.47l5.15.48c.8.07 1.13 1.06.52 1.58l-3.92 3.35c-.2.17-.29.44-.23.7l1.2 5.02c.19.78-.67 1.38-1.35.96l-4.4-2.72a.72.72 0 0 0-.76 0l-4.4 2.72c-.68.42-1.54-.18-1.35-.96l1.2-5.02a.72.72 0 0 0-.23-.7L3.94 10.97c-.61-.52-.28-1.51.52-1.58l5.15-.48c.27-.04.5-.22.6-.47l1.92-4.72c.15-.35.49-.57.87-.57z"/></svg>`;
       btn.addEventListener("click", () => setFeedbackRating(i));
       els.feedbackStars.appendChild(btn);
     }
@@ -1349,8 +1972,43 @@
     const bubble = addBubble(COPY[lang].welcome, "bot", { scroll: "end" });
     bubble.dataset.kind = "welcome";
     fillSuggestionPop();
-    // Soft open on first welcome so visitors discover the ideas button
-    setSuggestOpen(true);
+    playSuggestIntro();
+  }
+
+  function clearSuggestIntroTimers() {
+    suggestIntroTimers.forEach((id) => window.clearTimeout(id));
+    suggestIntroTimers = [];
+  }
+
+  function playSuggestIntro() {
+    clearSuggestIntroTimers();
+    fillSuggestionPop();
+    // After intro for this open-session: stay collapsed (toggle only via Ideas)
+    if (suggestIntroPlayed) {
+      setSuggestOpen(false, { instant: true });
+      return;
+    }
+    suggestIntroPlayed = true;
+
+    if (reduced || !els.suggestDock || !els.suggestPop) {
+      setSuggestOpen(false, { instant: true });
+      return;
+    }
+
+    // Brief open with staggered chip rise, then flow into Ideas button
+    setSuggestOpen(true, { intro: true });
+    const chipCount = els.suggestPop.querySelectorAll(".anura-chip").length || 4;
+    const staggerMs = Math.min(320, Math.max(160, (chipCount - 1) * 45));
+    const holdMs = 520 + staggerMs + 420;
+
+    suggestIntroTimers.push(window.setTimeout(() => {
+      if (!els.root || !els.root.classList.contains("is-open")) return;
+      if (!els.suggestDock || !els.suggestDock.classList.contains("is-open")) return;
+      if (els.suggestDock.classList.contains("is-suggest-intro")) {
+        els.suggestDock.classList.remove("is-suggest-intro");
+      }
+      setSuggestOpen(false, { collapseInto: true });
+    }, holdMs));
   }
 
   function refreshSuggestionVisibility() {
@@ -1532,17 +2190,69 @@
     else enterRecruiterMode();
   }
 
-  function setSuggestOpen(open) {
+  function setSuggestOpen(open, opts) {
     if (!els.suggestDock || !els.suggestFab || !els.suggestPop) return;
-    els.suggestDock.classList.toggle("is-open", Boolean(open));
-    els.suggestPop.hidden = !open;
+    const wantOpen = Boolean(open);
+    const instant = Boolean(opts && opts.instant);
+    const collapseInto = Boolean(opts && opts.collapseInto);
+    const asIntro = Boolean(opts && opts.intro);
+
+    if (suggestCloseTimer) {
+      window.clearTimeout(suggestCloseTimer);
+      suggestCloseTimer = null;
+    }
+
+    if (wantOpen) {
+      els.suggestDock.classList.remove("is-suggest-collapse");
+      if (els.suggestFab) els.suggestFab.classList.remove("is-catching");
+      els.suggestPop.hidden = false;
+      // Commit visible frame before opening so opacity/transform can animate
+      void els.suggestPop.offsetWidth;
+      els.suggestDock.classList.add("is-open");
+      if (asIntro) els.suggestDock.classList.add("is-suggest-intro");
+      else els.suggestDock.classList.remove("is-suggest-intro");
+    } else {
+      const wasOpen = els.suggestDock.classList.contains("is-open");
+      els.suggestDock.classList.remove("is-open", "is-suggest-intro");
+      const useCollapse = collapseInto && wasOpen && !instant && !reduced;
+      if (useCollapse) {
+        els.suggestDock.classList.add("is-suggest-collapse");
+        els.suggestFab.classList.add("is-catching");
+        // Keep pop visible (not [hidden]) so collapse transform can play
+        els.suggestPop.hidden = false;
+        suggestCloseTimer = window.setTimeout(() => {
+          els.suggestPop.hidden = true;
+          els.suggestDock.classList.remove("is-suggest-collapse");
+          els.suggestFab.classList.remove("is-catching");
+          suggestCloseTimer = null;
+        }, 400);
+      } else if (instant || reduced || !wasOpen) {
+        els.suggestDock.classList.remove("is-suggest-collapse");
+        els.suggestFab.classList.remove("is-catching");
+        els.suggestPop.hidden = true;
+      } else {
+        // Smooth fade/slide close (manual toggle)
+        els.suggestDock.classList.remove("is-suggest-collapse");
+        els.suggestFab.classList.remove("is-catching");
+        els.suggestPop.hidden = false;
+        suggestCloseTimer = window.setTimeout(() => {
+          if (!els.suggestDock.classList.contains("is-open")) {
+            els.suggestPop.hidden = true;
+          }
+          suggestCloseTimer = null;
+        }, 300);
+      }
+    }
+
     const c = COPY[lang];
-    els.suggestFab.setAttribute("aria-expanded", open ? "true" : "false");
-    els.suggestFab.setAttribute("aria-label", open ? c.suggestClose : c.suggestOpen);
+    const expanded = els.suggestDock.classList.contains("is-open");
+    els.suggestFab.setAttribute("aria-expanded", expanded ? "true" : "false");
+    els.suggestFab.setAttribute("aria-label", expanded ? c.suggestClose : c.suggestOpen);
   }
 
   function toggleSuggestPop() {
     if (suggestionsPaused) return;
+    clearSuggestIntroTimers();
     const open = !(els.suggestDock && els.suggestDock.classList.contains("is-open"));
     if (open) fillSuggestionPop();
     setSuggestOpen(open);
@@ -1555,7 +2265,7 @@
       .join("");
     els.suggestPop.querySelectorAll(".anura-chip").forEach((btn) => {
       btn.addEventListener("click", () => {
-        setSuggestOpen(false);
+        clearSuggestIntroTimers();
         sendMessage(btn.textContent);
       });
     });
@@ -1594,8 +2304,10 @@
     const replyLang = detectLang(text);
     suggestionsPaused = true;
     clearFollowUps();
+    clearSuggestIntroTimers();
     if (recruiterWelcomeOpen) hideRecruiterWelcome();
-    setSuggestOpen(false);
+    // Selecting a suggestion (or sending while open) collapses into Ideas
+    setSuggestOpen(false, { collapseInto: true });
     if (els.suggestFab) els.suggestFab.disabled = true;
     if (els.recruiterFab) els.recruiterFab.disabled = true;
     if (replyLang !== lang) setLang(replyLang);
@@ -2298,6 +3010,18 @@
       lang = "en";
     }
     mount();
+
+    // Keep FAB / ANURA chrome aligned with the portfolio language mode
+    if (window.PortfolioI18n && typeof window.PortfolioI18n.onChange === "function") {
+      const syncFromSite = (siteLang) => {
+        if (siteLang === "ar" || siteLang === "en") setLang(siteLang);
+      };
+      window.PortfolioI18n.onChange(syncFromSite);
+      if (typeof window.PortfolioI18n.getLang === "function") {
+        syncFromSite(window.PortfolioI18n.getLang());
+      }
+    }
+
     knowledgeReady = loadKnowledge();
     await knowledgeReady;
   }

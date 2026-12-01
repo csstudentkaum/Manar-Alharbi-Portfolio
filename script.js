@@ -16,92 +16,120 @@
 ───────────────────────────────────────────────────────── */
 const projects = [
   {
-    title: "KHOTAA — Diabetic Foot Shield",
+    slug: "khotaa",
+    title: "KHOTAA — Smart Diabetic Foot Monitoring Platform",
     categories: ["AI/ML", "Mobile"],
     badge: "Graduation Project",
     icon: "🩺",
     image: "assets/khotaa.png",
-    desc: "AI-powered healthcare system for diabetic foot risk detection using smart insole data, deep learning models, and rule-based clinical thresholds with mobile monitoring. Model achieved 84.04% accuracy.",
+    desc: "People with diabetes are at increased risk of foot complications due to nerve damage and reduced blood circulation. Nerve damage can reduce the ability to feel pain, heat, or injuries, making it difficult to notice wounds, repeated pressure, or early signs of tissue damage. Poor circulation can also delay wound healing, increasing the risk of ulcers and infections that may lead to serious complications.\n\nTo address this challenge, KHOTAA was developed as a smart system for continuous foot health monitoring and early identification of potential warning signs. It uses a smart insole concept equipped with sensors that measure foot pressure, temperature, and blood perfusion index using PPG. Pressure readings help identify areas exposed to repeated stress, temperature changes may indicate potential inflammation, and perfusion measurements provide insight into blood circulation. These readings are analyzed through a rule-based expert system to identify conditions that may require attention and generate alerts.\n\nKHOTAA also integrates AI-based foot image analysis to support diabetic foot ulcer classification and assessment, alongside health monitoring plans and remote medical consultation booking. By combining sensor-based monitoring, intelligent analysis, and access to medical follow-up, the platform aims to support more proactive diabetic foot care.",
     tags: ["Python", "Deep Learning", "Computer Vision", "Flutter", "Firebase", "REST API"],
     github: "",
     live: "",
     video: "assets/khotaa-demo.mp4",
     date: "Sep 2025 – May 2026",
     metrics: {
-      summary: "Six deep learning models were trained and evaluated for diabetic foot risk detection using smart insole sensor data. EfficientNetV2-S achieved the highest performance and was selected as the final model for deployment.",
+      layout: "khotaa",
+      summary: "Six deep learning models were trained and evaluated for diabetic foot image classification. EfficientNetV2-S achieved the highest performance and was selected as the final model.",
+      noteKey: "metrics.note.khotaa",
+      heroIndex: 1,
       stats: [
-        { value: "84.04%", label: "Accuracy",    sub: "Test set" },
-        { value: "82.93%", label: "Macro F1",    sub: "Balanced classes" },
-        { value: "81.64%", label: "Precision",   sub: "Macro average" },
-        { value: "86.53%", label: "Recall",      sub: "Macro average" },
-        { value: "95.91%", label: "AUC-ROC",     sub: "Excellent discrimination" },
+        { value: "84.04%", label: "Accuracy",        sub: "Test set",                 group: "eval" },
+        { value: "82.93%", label: "Macro F1",        sub: "Primary under imbalance",  group: "eval" },
+        { value: "81.64%", label: "Macro Precision", sub: "Macro average",            group: "eval" },
+        { value: "86.53%", label: "Macro Recall",    sub: "Macro average",            group: "eval" },
+        { value: "95.91%", label: "AUC-ROC",         sub: "Discrimination",           group: "discrimination" },
       ],
+      groups: [
+        { id: "eval", titleKey: "metrics.group.classification", metaKey: "metrics.group.classificationMeta" },
+        { id: "discrimination", titleKey: "metrics.group.discrimination", metaKey: "metrics.group.discriminationMeta" },
+      ],
+      perClassMetricKey: "metrics.aucPerClass",
       perClass: [
-        { label: "Ischaemia",  value: 99.84, best: true  },
-        { label: "Both",       value: 98.85, best: true  },
-        { label: "None",       value: 93.00, best: false },
-        { label: "Infection",  value: 91.94, best: false },
+        { label: "Ischaemia",  value: 99.84 },
+        { label: "Both",       value: 98.85 },
+        { label: "None",       value: 93.00 },
+        { label: "Infection",  value: 91.94 },
       ],
     },
   },
   {
-    title: "YOLO Emergency Detection in Hajj Crowds",
+    slug: "hajj-crowd-detection",
+    title: "AI-Based Collapse Detection in Hajj Crowds",
     category: "AI/ML",
     badge: "Computer Vision",
     icon: "🔍",
     image: "assets/yolo.png",
-    desc: "YOLO-based computer vision model to detect medical emergency cases in Hajj crowd scenes, achieving 93.35% detection performance on the test set.",
+    desc: "During Hajj, large numbers of pilgrims gather in crowded areas, making continuous safety monitoring and rapid emergency response challenging. Some pilgrims may faint or collapse within dense crowds, where identifying them and reaching them quickly can be difficult, particularly when visibility is limited.\n\nTo address this challenge, this project uses computer vision to analyze crowd footage and automatically detect potential collapse incidents. By examining video frames and recognizing visual patterns associated with people falling, the system aims to identify and highlight potential incidents for monitoring teams, supporting crowd surveillance and helping responders locate individuals who may need assistance.",
     tags: ["Python", "YOLO", "Computer Vision", "Deep Learning", "Object Detection"],
     github: "https://github.com/csstudentkaum/YOLOv26-Based-Deep-Learning-Approach-for-Detecting-Medical-Emergencies-in-Hajj-Crowd",
     live: "",
     video: "assets/yolo-demo.mp4",
     date: "Apr 2026 – Jun 2026",
     metrics: {
-      summary: "YOLOv8 model evaluated on a held-out test set for detecting medical emergencies in Hajj crowd scenes. Trained to distinguish between passed-out individuals and normal persons in dense crowd conditions.",
+      layout: "hajj",
+      summary: "YOLOv8 model evaluated on a held-out test set for detecting potential collapse incidents in Hajj crowd scenes. Trained to distinguish between passed-out individuals and normal persons in dense crowd conditions.",
+      noteKey: "metrics.note.hajj",
+      heroIndex: 0,
       stats: [
-        { value: "93.35%", label: "mAP@0.5",       sub: "Primary detection metric" },
-        { value: "76.44%", label: "mAP@0.5:0.95",  sub: "Strict IoU threshold" },
-        { value: "88.96%", label: "Precision",      sub: "Low false-positive rate" },
-        { value: "89.08%", label: "Recall",         sub: "Low false-negative rate" },
-        { value: "89.02%", label: "F1-Score",       sub: "Balanced performance" },
+        { value: "93.35%", label: "mAP@0.5",      sub: "Primary detection metric", group: "detection" },
+        { value: "76.44%", label: "mAP@0.5:0.95", sub: "Strict IoU threshold",     group: "detection" },
+        { value: "88.96%", label: "Precision",     sub: "Low false-positive rate",  group: "balance" },
+        { value: "89.08%", label: "Recall",        sub: "Low false-negative rate",  group: "balance" },
+        { value: "89.02%", label: "F1-Score",      sub: "Balanced performance",     group: "balance" },
       ],
+      groups: [
+        { id: "detection", titleKey: "metrics.group.detection", metaKey: "metrics.group.detectionMeta" },
+        { id: "balance", titleKey: "metrics.group.prf", metaKey: "metrics.group.prfMeta" },
+      ],
+      perClassMetricKey: "metrics.perClassScore",
       perClass: [
-        { label: "Passed Out",     value: 84.46, best: true  },
-        { label: "Normal Person",  value: 68.43, best: false },
+        { label: "Passed Out",     value: 84.46 },
+        { label: "Normal Person",  value: 68.43 },
       ],
     },
   },
   {
-    title: "Skin Lesion Classification",
+    slug: "skin-cancer-detection",
+    title: "AI-Powered Early Skin Cancer Detection Platform",
     category: "AI/ML",
     badge: "AI / Healthcare",
     icon: "🔬",
     image: "assets/skin.png",
-    desc: "Multi-task deep learning system for skin lesion analysis — classification, detection, and segmentation. Achieved 86.97% classification accuracy and 92.57% segmentation performance, deployed via Flask.",
+    desc: "Some forms of skin cancer appear as changes in the appearance of moles and skin lesions. Distinguishing normal skin changes from potentially concerning signs can be difficult, making early assessment and monitoring important for identifying cases that may require medical attention.\n\nThis platform uses artificial intelligence to analyze skin images, recognize visual patterns in skin lesions, and classify them according to the categories learned by the model. Users can upload an image and receive an initial analysis that may help identify cases requiring further medical evaluation. The platform also provides an interactive interface for presenting the analysis results in a clear and accessible way.",
     tags: ["Python", "Flask", "Deep Learning", "Computer Vision", "Segmentation"],
     github: "",
     live: "",
     video: "assets/skin-lesion-demo.mp4",
     date: "Oct 2025 – Dec 2025",
     metrics: {
+      layout: "skin",
       summary: "Multi-task deep learning system evaluated across three tasks: classification, segmentation, and detection. Best classification model (ResNet50) achieved 86.97% accuracy. SegFormer led segmentation with 92.57% Dice Score. YOLOv8 handled detection with 88.37% IoU.",
+      noteKey: "metrics.note.skin",
+      heroIndex: 1,
       stats: [
-        { value: "86.97%", label: "Classification",  sub: "ResNet50 accuracy" },
-        { value: "92.57%", label: "Dice Score",       sub: "SegFormer segmentation" },
-        { value: "95.97%", label: "Pixel Accuracy",   sub: "SegFormer" },
-        { value: "88.37%", label: "Detection IoU",    sub: "YOLOv8" },
-        { value: "60.76%", label: "Detection mAP",    sub: "YOLOv8" },
+        { value: "86.97%", label: "Classification", sub: "ResNet50 accuracy",      group: "classification" },
+        { value: "92.57%", label: "Dice Score",      sub: "SegFormer segmentation", group: "segmentation" },
+        { value: "95.97%", label: "Pixel Accuracy",  sub: "SegFormer",              group: "segmentation" },
+        { value: "88.37%", label: "Detection IoU",   sub: "YOLOv8",                 group: "detection" },
+        { value: "60.76%", label: "Detection mAP",   sub: "YOLOv8",                 group: "detection" },
+      ],
+      groups: [
+        { id: "classification", titleKey: "metrics.group.skinClass", metaKey: "metrics.group.skinClassMeta" },
+        { id: "segmentation", titleKey: "metrics.group.skinSeg", metaKey: "metrics.group.skinSegMeta" },
+        { id: "detection", titleKey: "metrics.group.skinDet", metaKey: "metrics.group.skinDetMeta" },
       ],
       perClass: [],
     },
   },
   {
-    title: "ShipSmart — Shipment Tracking Platform",
+    slug: "shipsmart",
+    title: "ShipSmart — Shipment Management and Tracking Platform",
     category: "Web",
     badge: "Web App",
     icon: "📦",
     image: "assets/shipsmart.png",
-    desc: "Full-stack shipment tracking platform using the TrackingMore API, featuring search filters, authentication, shipment management, document upload, and an admin dashboard.",
+    desc: "Tracking shipments can become difficult when delivery information is spread across different services and providers. Users may need to check shipment statuses, access delivery details, and manage related documents in one place, while administrators need an organized way to oversee shipments and manage operations.\n\nShipSmart addresses this challenge through a web platform that brings these tasks together. It allows users to track shipments through external tracking services, search and filter shipment records, and manage related documents. It also provides an administrative dashboard for organizing shipment data, users, and operations. My contribution covered frontend development, backend services, and API integration to connect the platform's functionality.",
     tags: ["JavaScript", "REST API", "TrackingMore API", "Authentication", "Full-Stack"],
     github: "",
     live: "",
@@ -109,11 +137,12 @@ const projects = [
     date: "Apr 2026 – Jun 2026",
   },
   {
-    title: "Metropolitan Museum App",
+    slug: "metropolitan-museum",
+    title: "The Metropolitan Museum of Art App",
     category: "Mobile",
     badge: "Mobile App",
     icon: "🏛️",
-    desc: "Mobile application built during the Saudia Digital Products & Services training program for exploring museum artworks, featuring REST API integration, Firebase services, and Figma-based mobile interfaces.",
+    desc: "Museums contain extensive collections of artworks, which can be difficult to explore without a digital experience that makes browsing and discovering information easier. Visitors may need to navigate through large collections to find specific artworks and learn more about their details.\n\nThis project provides an interactive application for exploring The Metropolitan Museum of Art's collection. It allows users to browse artworks, search for specific pieces, and access detailed information through an organized and user-friendly interface. The application is designed for mobile devices, making the museum's collection easier to explore and interact with.\n\nI developed this application during my training at SAUDIA Airlines using Angular, Ionic, and TypeScript, integrating APIs to retrieve and display artwork information.",
     tags: ["Angular", "Ionic", "Flutter", "Firebase", "REST APIs", "Figma"],
     github: "https://github.com/csstudentkaum/The-Metropolitan-Museum-of-Art",
     live: "",
@@ -121,6 +150,50 @@ const projects = [
     image: "assets/metroplotina.png",
     date: "Jun 2025 – Jul 2025",
   },
+  {
+    slug: "arainsights",
+    title: "AraInsights — Intelligent Arabic Review Analytics",
+    categories: ["AI/ML", "Web"],
+    badge: "AI Capstone",
+    icon: "💬",
+    image: "assets/arainsights.png?v=samsung1",
+    desc: "Businesses often struggle to understand customer feedback when reviews contain different Arabic dialects, informal expressions, and writing styles. Important opinions can easily get lost among large volumes of comments, making it difficult to identify recurring concerns and use feedback to improve services, especially when advanced language models require resources that smaller businesses may not have.\n\nAraInsights was developed to turn Arabic customer reviews into clear, useful business insights. Users can enter reviews manually or upload CSV files, then explore the results through an interactive dashboard featuring sentiment distribution, review filters, and individual feedback. The platform also supports Arabic and English, including RTL layout, and allows users to download their analysis results.\n\nAt its core, AraInsights uses a fine-tuned Arabic language model to classify reviews as positive or negative, alongside Gemini integration to generate summaries and deeper insights. Each insight is linked to its supporting Arabic quotes and review IDs, allowing users to trace conclusions back to the original feedback. By combining sentiment analysis, an interactive experience, and evidence-linked insights, AraInsights helps businesses better understand their customers and make more informed decisions.",
+    tags: ["Gemma-4-E2B-it", "SFT", "LoRA", "Gemini 3.5 Flash-Lite", "FastAPI", "Hugging Face Hub", "Arabic NLP", "CSV"],
+    github: "",
+    live: "https://huggingface.co/Manarbhhh/arainsights-gemma4-sentiment-lora",
+    video: "",
+    date: "2025 – 2026",
+    metrics: {
+      layout: "arainsights",
+      summary:
+        "Dataset of 5,000 final Arabic reviews across 12 companies. Best fine-tuned model: Gemma-4-E2B-it with SFT + LoRA. Test metrics below are held-out evaluation results.",
+      noteKey: "metrics.note.arainsights",
+      heroIndex: 0,
+      facts: [
+        { value: "5,000", label: "Final Arabic Reviews", sub: "Dataset" },
+        { value: "12", label: "Companies", sub: "Dataset" },
+      ],
+      distribution: [
+        { label: "Positive", value: 2500, share: "50%", tone: "positive" },
+        { label: "Negative", value: 2500, share: "50%", tone: "negative" },
+      ],
+      stats: [
+        { value: "93.40%", label: "Test Accuracy",  sub: "Gemma-4-E2B-it · SFT + LoRA", group: "model" },
+        { value: "93.40%", label: "Test Macro-F1",  sub: "Test set",                     group: "model" },
+      ],
+      groups: [
+        { id: "model", titleKey: "metrics.group.modelEval", metaKey: "metrics.group.modelEvalMeta" },
+      ],
+      comparison: [
+        { model: "Qwen 2.5 3B", stage: "Base", accuracy: "87.80%", f1: "87.70%" },
+        { model: "Qwen 2.5 3B", stage: "Fine-tuned", accuracy: "89.80%", f1: "89.73%" },
+        { model: "Gemma 4 E2B", stage: "Base", accuracy: "91.60%", f1: "91.58%" },
+        { model: "Gemma 4 E2B", stage: "Fine-tuned", accuracy: "93.40%", f1: "93.40%", best: true },
+      ],
+      perClass: [],
+    },
+  },
+
   /* ─────────────────────────────────────────────────────
      ➕  Add a new project by copying this block:
   {
@@ -150,30 +223,245 @@ const PROJECTS_INTERACTIVE =
   "a, button, input, textarea, select, label, summary, .card-action, .card-footer, .card-actions, [role='button'], [role='link']";
 
 let openMetricsModalFn = null;
+let closeMetricsModalFn = null;
 let openOverviewModalFn = null;
+let closeOverviewModalFn = null;
 let openVideoModalFn = null;
+let openCertModalFn = null;
 let resetProjectsDragState = null;
+let syncProjectRouteFn = null;
+let clearProjectRouteFn = null;
 
-function projectCardFooterHTML(p, i) {
+function tt(key, fallback, vars) {
+  if (window.PortfolioI18n && typeof window.PortfolioI18n.t === "function") {
+    const value = window.PortfolioI18n.t(key, vars);
+    if (value && value !== key) return value;
+  }
+  if (fallback && vars) {
+    return formatLocaleNumerals(
+      Object.keys(vars).reduce(
+        (s, k) => s.replace(new RegExp(`\\{${k}\\}`, "g"), String(vars[k])),
+        fallback
+      )
+    );
+  }
+  return fallback ? formatLocaleNumerals(fallback) : key;
+}
+
+function formatLocaleNumerals(value) {
+  if (window.PortfolioI18n && typeof window.PortfolioI18n.formatLocaleNumerals === "function") {
+    return window.PortfolioI18n.formatLocaleNumerals(value);
+  }
+  return String(value ?? "");
+}
+
+/** Site-wide date display — delegates to PortfolioI18n.formatDateDisplay */
+function formatPortfolioDate(dateStr) {
+  if (window.PortfolioI18n && typeof window.PortfolioI18n.formatDateDisplay === "function") {
+    return window.PortfolioI18n.formatDateDisplay(dateStr);
+  }
+  return String(dateStr ?? "");
+}
+
+function formatDatesInText(text) {
+  if (window.PortfolioI18n && typeof window.PortfolioI18n.formatDatesInText === "function") {
+    return window.PortfolioI18n.formatDatesInText(text);
+  }
+  return String(text ?? "");
+}
+
+const METRIC_SUB_KEYS = {
+  "Test set": "metrics.sub.testSet",
+  "Balanced classes": "metrics.sub.balancedClasses",
+  "Primary under imbalance": "metrics.sub.primaryUnderImbalance",
+  "Macro average": "metrics.sub.macroAverage",
+  "Excellent discrimination": "metrics.sub.excellentDiscrimination",
+  Discrimination: "metrics.sub.discrimination",
+  "Primary detection metric": "metrics.sub.primaryDetection",
+  "Strict IoU threshold": "metrics.sub.strictIou",
+  "Low false-positive rate": "metrics.sub.lowFp",
+  "Low false-negative rate": "metrics.sub.lowFn",
+  "Balanced performance": "metrics.sub.balancedPerf",
+  "ResNet50 accuracy": "metrics.sub.resnetAcc",
+  "SegFormer segmentation": "metrics.sub.segformerSeg",
+  SegFormer: "metrics.sub.segformer",
+  YOLOv8: "metrics.sub.yolov8",
+  Dataset: "metrics.sub.dataset",
+  "Train / Val / Test": "metrics.sub.trainValTest",
+  "Integration validation": "metrics.sub.integrationValidation",
+  "Gemma-4-E2B-it · SFT + LoRA": "metrics.sub.gemmaSftLora",
+  Base: "metrics.sub.base",
+  "Fine-tuned": "metrics.sub.fineTuned",
+};
+
+const METRIC_CLASS_KEYS = {
+  Ischaemia: "metrics.class.ischaemia",
+  Both: "metrics.class.both",
+  None: "metrics.class.none",
+  Infection: "metrics.class.infection",
+  "Passed Out": "metrics.class.passedOut",
+  "Normal Person": "metrics.class.normalPerson",
+  Positive: "metrics.class.positive",
+  Negative: "metrics.class.negative",
+};
+
+const METRIC_LABEL_KEYS = {
+  Accuracy: "metrics.label.accuracy",
+  "Macro F1": "metrics.label.macroF1",
+  Precision: "metrics.label.precision",
+  Recall: "metrics.label.recall",
+  "AUC-ROC": "metrics.label.aucRoc",
+  "mAP@0.5": "metrics.label.map05",
+  "mAP@0.5:0.95": "metrics.label.map5095",
+  "F1-Score": "metrics.label.f1Score",
+  Classification: "metrics.label.classification",
+  "Dice Score": "metrics.label.diceScore",
+  "Pixel Accuracy": "metrics.label.pixelAccuracy",
+  "Detection IoU": "metrics.label.detectionIou",
+  "Detection mAP": "metrics.label.detectionMap",
+  "Test Accuracy": "metrics.label.testAccuracy",
+  "Macro Precision": "metrics.label.macroPrecision",
+  "Macro Recall": "metrics.label.macroRecall",
+  "Macro-F1": "metrics.label.macroF1Hyphen",
+  "Test Macro-F1": "metrics.label.testMacroF1",
+  "Original Records": "metrics.fact.originalRecords",
+  "Final Reviews": "metrics.fact.finalReviews",
+  "Final Arabic Reviews": "metrics.fact.finalArabicReviews",
+  Companies: "metrics.fact.companies",
+  "Data Split": "metrics.fact.dataSplit",
+  "Reviews Processed": "metrics.fact.reviewsProcessed",
+  "Positive Predictions": "metrics.fact.positivePredictions",
+  "Negative Predictions": "metrics.fact.negativePredictions",
+};
+
+const METRIC_HINT_KEYS = {
+  Accuracy: "metrics.hint.accuracy",
+  "Macro F1": "metrics.hint.macroF1",
+  Precision: "metrics.hint.precision",
+  Recall: "metrics.hint.recall",
+  "Macro Precision": "metrics.hint.macroPrecision",
+  "Macro Recall": "metrics.hint.macroRecall",
+  "AUC-ROC": "metrics.hint.aucRoc",
+  "mAP@0.5": "metrics.hint.map05",
+  "mAP@0.5:0.95": "metrics.hint.map5095",
+  "F1-Score": "metrics.hint.f1Score",
+  Classification: "metrics.hint.classification",
+  "Dice Score": "metrics.hint.diceScore",
+  "Pixel Accuracy": "metrics.hint.pixelAccuracy",
+  "Detection IoU": "metrics.hint.detectionIou",
+  "Detection mAP": "metrics.hint.detectionMap",
+  "Test Accuracy": "metrics.hint.testAccuracy",
+  "Test Macro-F1": "metrics.hint.testMacroF1",
+};
+
+function localizeMetricSub(sub) {
+  if (!sub) return sub;
+  const key = METRIC_SUB_KEYS[sub];
+  return key ? tt(key, sub) : sub;
+}
+
+function localizeMetricClass(label) {
+  if (!label) return label;
+  const key = METRIC_CLASS_KEYS[label];
+  // Technical class names stay English when no translation key exists.
+  return key ? tt(key, label) : label;
+}
+
+function localizeMetricLabel(label) {
+  if (!label) return label;
+  const key = METRIC_LABEL_KEYS[label];
+  return key ? tt(key, label) : label;
+}
+
+function metricHint(label) {
+  if (!label) return "";
+  const key = METRIC_HINT_KEYS[label];
+  return key ? tt(key, "") : "";
+}
+
+function localizeMetricsDisplay(metrics, summaryOverride) {
+  if (!metrics) return metrics;
+  return {
+    ...metrics,
+    summary: summaryOverride || metrics.summary,
+    facts: (metrics.facts || []).map((f) => ({
+      ...f,
+      label: localizeMetricLabel(f.label),
+      sub: localizeMetricSub(f.sub),
+      _rawLabel: f.label,
+    })),
+    stats: (metrics.stats || []).map((s) => ({
+      ...s,
+      label: localizeMetricLabel(s.label),
+      sub: localizeMetricSub(s.sub),
+      hint: metricHint(s.label),
+      _rawLabel: s.label,
+    })),
+    distribution: (metrics.distribution || []).map((d) => ({
+      ...d,
+      label: localizeMetricClass(d.label),
+      _rawLabel: d.label,
+    })),
+    comparison: (metrics.comparison || []).map((row) => ({
+      ...row,
+      stage: localizeMetricSub(row.stage),
+      _rawStage: row.stage,
+    })),
+    perClass: (metrics.perClass || []).map((c) => ({
+      ...c,
+      label: localizeMetricClass(c.label),
+      _rawLabel: c.label,
+    })),
+  };
+}
+
+function localizedProject(p) {
+  const copy =
+    window.PortfolioI18n && typeof window.PortfolioI18n.projectCopy === "function"
+      ? window.PortfolioI18n.projectCopy(p.title)
+      : null;
+  if (!copy) {
+    return {
+      ...p,
+      metrics: localizeMetricsDisplay(p.metrics),
+    };
+  }
+  return {
+    ...p,
+    title: copy.title || p.title,
+    badge: copy.badge || p.badge,
+    desc: copy.desc || p.desc,
+    metrics: localizeMetricsDisplay(p.metrics, copy.metricsSummary || p.metrics?.summary),
+  };
+}
+
+function projectCardFooterHTML(p, i, display) {
   const textParts = [];
   const iconParts = [];
+  const overviewLabel = tt("projects.overview", "Overview");
+  const metricsLabel = tt("projects.metrics", "Metrics");
+  const githubLabel = tt("projects.github", "View on GitHub");
+  const demoLabel = tt("projects.demo", "Watch demo");
+  const liveLabel = tt("projects.live", "Live site");
+  const linksAria = tt("projects.linksAria", "Project links");
+  const displayTitle = display?.title || p.title;
 
   if (p.desc) {
-    textParts.push(`<button type="button" class="card-action card-action-btn card-overview-btn" data-idx="${i}">${overviewSVG}<span>Overview</span></button>`);
+    textParts.push(`<button type="button" class="card-action card-action-btn card-overview-btn" data-idx="${i}">${overviewSVG}<span>${overviewLabel}</span></button>`);
   }
   if (p.metrics) {
-    textParts.push(`<button type="button" class="card-action card-action-btn card-metrics-btn" data-idx="${i}">${metricsSVG}<span>Metrics</span></button>`);
+    textParts.push(`<button type="button" class="card-action card-action-btn card-metrics-btn" data-idx="${i}">${metricsSVG}<span>${metricsLabel}</span></button>`);
   }
   if (p.github) {
-    iconParts.push(`<a href="${p.github}" target="_blank" rel="noopener" class="card-action card-action-icon card-github" aria-label="View on GitHub" title="GitHub">${githubSVG}</a>`);
+    iconParts.push(`<a href="${p.github}" target="_blank" rel="noopener" class="card-action card-action-icon card-github" aria-label="${githubLabel}" title="GitHub">${githubSVG}</a>`);
   }
   if (p.live) {
-    iconParts.push(`<a href="${p.live}" target="_blank" rel="noopener" class="card-action card-action-icon" aria-label="Live site" title="Live site">${liveSVG}</a>`);
+    iconParts.push(`<a href="${p.live}" target="_blank" rel="noopener" class="card-action card-action-icon" aria-label="${liveLabel}" title="${liveLabel}">${liveSVG}</a>`);
   }
   if (p.video) {
-    iconParts.push(`<button type="button" class="card-action card-action-icon card-action-demo card-link-video" data-video="${p.video}" data-title="${p.title}" aria-label="Watch demo" title="Demo">${demoSVG}</button>`);
+    iconParts.push(`<button type="button" class="card-action card-action-icon card-action-demo card-link-video" data-video="${p.video}" data-title="${displayTitle.replace(/"/g, "&quot;")}" aria-label="${demoLabel}" title="Demo">${demoSVG}</button>`);
   } else if (p.demo) {
-    iconParts.push(`<a href="${p.demo}" target="_blank" rel="noopener" class="card-action card-action-icon card-action-demo" aria-label="Open demo" title="Demo">${demoSVG}</a>`);
+    iconParts.push(`<a href="${p.demo}" target="_blank" rel="noopener" class="card-action card-action-icon card-action-demo" aria-label="${demoLabel}" title="Demo">${demoSVG}</a>`);
   }
 
   const iconsHTML = iconParts.length
@@ -183,7 +471,7 @@ function projectCardFooterHTML(p, i) {
     ? `<div class="card-tags">${projectCardTagsHTML(p.tags)}</div>`
     : "";
   const actionsHTML = textParts.length || iconParts.length
-    ? `<div class="card-actions" role="group" aria-label="Project links">${textParts.join("")}${iconsHTML}</div>`
+    ? `<div class="card-actions" role="group" aria-label="${linksAria}">${textParts.join("")}${iconsHTML}</div>`
     : "";
 
   if (!tagsHTML && !actionsHTML) return { footerHTML: "" };
@@ -198,20 +486,23 @@ function projectCardTagsHTML(tags) {
 }
 
 function projectCardHTML(p, i) {
-  const { footerHTML } = projectCardFooterHTML(p, i);
+  const display = localizedProject(p);
+  const { footerHTML } = projectCardFooterHTML(p, i, display);
+  const slug = String(p.slug || `project-${i}`).toLowerCase();
+  const cardId = `project-${slug}`;
 
   return `
-    <article class="project-card reveal" data-idx="${i}" style="transition-delay:${i * 100}ms" role="article">
+    <article class="project-card reveal" id="${cardId}" data-idx="${i}" data-slug="${slug}" style="transition-delay:${i * 100}ms" role="article">
       <div class="card-visual">
         <div class="card-visual-bg${p.image ? '' : ' card-grad'}" ${p.image ? `style="background-image:url('${p.image}');background-size:cover;background-position:center;background-blend-mode:normal;"` : ''}></div>
         ${p.image ? '' : `<div class="card-visual-icon" aria-hidden="true">${p.icon}</div>`}
       </div>
       <div class="card-body">
         <div class="card-header">
-          <span class="card-date">${p.date || ""}</span>
-          ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ""}
+          <span class="card-date" dir="ltr">${formatPortfolioDate(p.date || "")}</span>
+          ${display.badge ? `<span class="card-badge">${display.badge}</span>` : ""}
         </div>
-        <h3 class="card-title">${p.title}</h3>
+        <h3 class="card-title">${display.title}</h3>
         ${footerHTML}
       </div>
     </article>
@@ -281,8 +572,19 @@ function applyTheme(theme) {
     toggle.setAttribute('aria-pressed', theme === 'light');
     toggle.setAttribute(
       'aria-label',
-      theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+      theme === 'dark'
+        ? tt('theme.toLight', 'Switch to light mode')
+        : tt('theme.toDark', 'Switch to dark mode')
     );
+  }
+
+  /* Re-render open metrics dashboard so chart colors pick up the new theme palette */
+  const metricsModal = document.getElementById('metricsModal');
+  if (metricsModal?.classList.contains('open') && typeof openMetricsModalFn === 'function') {
+    const idx = metricsModal.dataset.projectIdx;
+    if (idx != null && idx !== '') {
+      openMetricsModalFn(Number(idx), { preserveTab: true, updateRoute: false });
+    }
   }
 }
 
@@ -346,7 +648,10 @@ function initMobileMenu() {
     document.body.classList.toggle("menu-open", open);
     document.body.style.overflow = open ? "hidden" : "";
     hamburger.setAttribute("aria-expanded", open ? "true" : "false");
-    hamburger.setAttribute("aria-label", open ? "Close menu" : "Menu");
+    hamburger.setAttribute(
+      "aria-label",
+      open ? tt("nav.menuClose", "Close menu") : tt("nav.menu", "Menu")
+    );
   };
 
   hamburger.addEventListener("click", (e) => {
@@ -405,6 +710,9 @@ function initContactHeadline() {
   const particles = [];
   const MAX_PARTICLES = 36;
 
+  const isRtlScan = () =>
+    document.documentElement.getAttribute("data-lang") === "ar";
+
   const setScan = (progress) => {
     scan = Math.max(0, Math.min(1, progress));
     const width = stage.offsetWidth;
@@ -416,10 +724,14 @@ function initContactHeadline() {
   const spawnParticle = () => {
     if (particles.length >= MAX_PARTICLES) return;
     const height = stage.offsetHeight;
+    const width = stage.offsetWidth;
+    const rtl = isRtlScan();
+    const beamX = rtl ? (1 - scan) * width : scan * width;
+    const drift = 0.35 + Math.random() * 1.1;
     particles.push({
-      x: scan * stage.offsetWidth + (Math.random() - 0.5) * 6,
+      x: beamX + (Math.random() - 0.5) * 6,
       y: height * (0.12 + Math.random() * 0.76),
-      vx: 0.35 + Math.random() * 1.1,
+      vx: rtl ? -drift : drift,
       vy: (Math.random() - 0.5) * 0.35,
       life: 0.55 + Math.random() * 0.45,
       age: 0,
@@ -518,7 +830,8 @@ function initContactHeadline() {
   stage.addEventListener("mousemove", (e) => {
     if (!mouseActive) return;
     const rect = stage.getBoundingClientRect();
-    setScan((e.clientX - rect.left) / rect.width);
+    const xRatio = (e.clientX - rect.left) / rect.width;
+    setScan(isRtlScan() ? 1 - xRatio : xRatio);
   });
 
   window.addEventListener("resize", resizeCanvas, { passive: true });
@@ -570,24 +883,36 @@ function initReveal() {
 function initActiveNav() {
   const sections = document.querySelectorAll("section[id]");
   const navLinks = document.querySelectorAll(".nav-links a");
+  const visible = new Set();
+  // Document order matches page sections
+  const navOrder = ["hero", "about", "projects", "certs", "stack", "contact"];
+
+  const paintActive = () => {
+    let activeId = null;
+    navOrder.forEach((id) => {
+      if (visible.has(id)) activeId = id;
+    });
+    navLinks.forEach((a) => {
+      a.style.color = activeId && a.getAttribute("href") === `#${activeId}`
+        ? "var(--accent)"
+        : "";
+    });
+  };
 
   const sectionObserver = new IntersectionObserver(
     (entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const id = entry.target.id;
-          navLinks.forEach(a => {
-            a.style.color = a.getAttribute("href") === `#${id}`
-              ? "var(--accent)"
-              : "";
-          });
-        }
+      entries.forEach((entry) => {
+        const id = entry.target.id;
+        if (!id) return;
+        if (entry.isIntersecting) visible.add(id);
+        else visible.delete(id);
       });
+      paintActive();
     },
     { rootMargin: "-40% 0px -55% 0px" }
   );
 
-  sections.forEach(s => sectionObserver.observe(s));
+  sections.forEach((s) => sectionObserver.observe(s));
 }
 
 /* ─────────────────────────────────────────────────────────
@@ -602,67 +927,6 @@ function initHeroReveal() {
   });
 }
 
-/* ─────────────────────────────────────────────────────────
-   CURSOR GLASS — minimal frosted circle follows mouse
-   (desktop only, disabled if prefers-reduced-motion)
-───────────────────────────────────────────────────────── */
-function initHeroSmileEyes() {
-  const smile = document.querySelector(".hero-smile");
-  if (!smile) return null;
-  if (window.matchMedia("(max-width: 900px)").matches) return null;
-
-  const eyes = smile.querySelectorAll(".smile-eye");
-  const pupils = smile.querySelectorAll(".smile-pupil");
-  if (!pupils.length) return null;
-
-  const INFLUENCE = 140;
-  const LERP = 0.11;
-  const DEFAULT_OX = 1;
-  const DEFAULT_OY = 0;
-
-  const getMaxOffset = () => {
-    const eye = eyes[0];
-    const pupil = pupils[0];
-    if (!eye || !pupil) return 3;
-    const travel = (eye.offsetWidth - pupil.offsetWidth) / 2 - 0.5;
-    return Math.max(travel, 1.5);
-  };
-
-  let maxOffset = getMaxOffset();
-  let targetOx = DEFAULT_OX;
-  let targetOy = DEFAULT_OY;
-  let currentOx = DEFAULT_OX;
-  let currentOy = DEFAULT_OY;
-
-  const tick = () => {
-    currentOx += (targetOx - currentOx) * LERP;
-    currentOy += (targetOy - currentOy) * LERP;
-    const transform = `translate(${currentOx.toFixed(2)}px, ${currentOy.toFixed(2)}px)`;
-    pupils.forEach(pupil => {
-      pupil.style.transform = transform;
-    });
-    requestAnimationFrame(tick);
-  };
-
-  requestAnimationFrame(tick);
-
-  window.addEventListener("resize", () => {
-    maxOffset = getMaxOffset();
-  }, { passive: true });
-
-  return (clientX, clientY) => {
-    const rect = smile.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    const dx = clientX - cx;
-    const dy = clientY - cy;
-    const dist = Math.min(Math.hypot(dx, dy) / INFLUENCE, 1);
-    const angle = Math.atan2(dy, dx);
-    targetOx = DEFAULT_OX + Math.cos(angle) * maxOffset * dist;
-    targetOy = DEFAULT_OY + Math.sin(angle) * maxOffset * dist;
-  };
-}
-
 function initCursorGlow() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (window.matchMedia("(pointer: coarse)").matches) return; // no touch
@@ -675,16 +939,31 @@ function initCursorGlow() {
   cursor.setAttribute("aria-hidden", "true");
   document.body.appendChild(cursor);
 
-  const updateSmileEyes = initHeroSmileEyes();
+  let lastX = -9999;
+  let lastY = -9999;
 
   const move = (x, y) => {
-    cursor.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
-    if (updateSmileEyes) updateSmileEyes(x, y);
+    lastX = x;
+    lastY = y;
+    // Keep the glass cursor, but park it clear of label glyphs
+    const overLabel = document.documentElement.dataset.skillHover === "1";
+    cursor.classList.toggle("is-over-label", overLabel);
+    const oy = overLabel ? 34 : 0;
+    const ox = overLabel ? 18 : 0;
+    cursor.style.transform = `translate3d(${x + ox}px, ${y + oy}px, 0) translate(-50%, -50%)`;
   };
 
-  window.addEventListener("mousemove", e => {
+  window.addEventListener("pointermove", e => {
     move(e.clientX, e.clientY);
   }, { passive: true });
+
+  // Neural hero flips data-skill-hover after label hit-tests each frame
+  new MutationObserver(() => {
+    if (lastX > -9000) move(lastX, lastY);
+  }).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-skill-hover"],
+  });
 }
 
 /* ─────────────────────────────────────────────────────────
@@ -695,31 +974,307 @@ function initCursorGlow() {
 ───────────────────────────────────────────────────────── */
 function initMorphTicker() {
   const ticker = document.getElementById("morphTicker");
-  if (!ticker) return;
+  const clip = ticker?.closest(".morph-ticker-clip");
+  if (!ticker || !clip) return;
 
-  const words = Array.from(ticker.querySelectorAll("span"));
-  const total = words.length;
+  const HOLD_MS = 3000;
+  const FADE_OUT_MS = 280;
+  const FADE_IN_MS = 320;
+  const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+  const FADE_OUT = `opacity ${FADE_OUT_MS}ms ${EASE}, transform ${FADE_OUT_MS}ms ${EASE}`;
+  const FADE_IN = `opacity ${FADE_IN_MS}ms ${EASE}, transform ${FADE_IN_MS}ms ${EASE}`;
+
   let current = 0;
+  let holdTimer = null;
+  let transitionTimer = null;
+  let startTimer = null;
+  let gen = 0;
+  let reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let transitioning = false;
 
-  // Use the rendered height of one word (reliable after layout)
-  function wordH() {
-    return words[0] ? words[0].offsetHeight || 80 : 80;
+  function isArabic() {
+    return document.documentElement.getAttribute("data-lang") === "ar";
   }
 
-  function goTo(idx) {
-    ticker.style.transform = `translateY(-${idx * wordH()}px)`;
+  function langKey() {
+    return isArabic() ? "ar" : "en";
   }
 
-  function advance() {
-    current = (current + 1) % total;
-    goTo(current);
+  function allSpans() {
+    return Array.from(ticker.querySelectorAll(":scope > span"));
   }
 
-  // Wait two frames so fonts/layout are fully painted
-  requestAnimationFrame(() => requestAnimationFrame(() => goTo(0)));
-  window.addEventListener("resize", () => goTo(current));
+  function activeWords() {
+    return allSpans().filter((s) => s.textContent.trim().length > 0);
+  }
 
-  setInterval(advance, 2500); // one word every 2.5 s
+  function clearTimers() {
+    if (holdTimer) {
+      clearTimeout(holdTimer);
+      holdTimer = null;
+    }
+    if (transitionTimer) {
+      clearTimeout(transitionTimer);
+      transitionTimer = null;
+    }
+    if (startTimer) {
+      clearTimeout(startTimer);
+      startTimer = null;
+    }
+  }
+
+  function clearInlineMotion(el) {
+    if (!el) return;
+    el.style.transition = "";
+    el.style.opacity = "";
+    el.style.transform = "";
+    el.style.visibility = "";
+  }
+
+  function hideWord(el) {
+    if (!el) return;
+    el.classList.remove("is-active", "is-exit", "is-enter", "is-measure");
+    el.style.transition = "none";
+    el.style.opacity = "0";
+    el.style.visibility = "hidden";
+    el.style.transform = "translateY(0.12em)";
+  }
+
+  function resetWordClasses() {
+    allSpans().forEach((s) => {
+      hideWord(s);
+      clearInlineMotion(s);
+      s.classList.remove("is-active", "is-exit", "is-enter", "is-measure");
+    });
+  }
+
+  function measureMaxWidth(words) {
+    let maxW = 0;
+    words.forEach((s) => {
+      s.classList.add("is-measure");
+      s.style.visibility = "hidden";
+      maxW = Math.max(maxW, s.scrollWidth || s.getBoundingClientRect().width || 0);
+      s.classList.remove("is-measure");
+    });
+    return Math.ceil(Math.max(maxW, 1));
+  }
+
+  function syncLayout() {
+    const isAr = isArabic();
+    const spans = allSpans();
+
+    spans.forEach((s) => {
+      const on = s.textContent.trim().length > 0;
+      s.hidden = !on;
+      s.setAttribute("aria-hidden", on ? "false" : "true");
+      s.style.width = "";
+      s.style.minWidth = "";
+      clearInlineMotion(s);
+    });
+
+    ticker.style.transform = "";
+    ticker.style.transition = "";
+    ticker.classList.remove("is-spinning");
+
+    const words = activeWords();
+    if (!words.length) return;
+
+    const maxW = measureMaxWidth(words);
+    words.forEach((s) => {
+      s.style.width = `${maxW}px`;
+      s.style.minWidth = `${maxW}px`;
+    });
+    clip.style.width = `${maxW}px`;
+    clip.style.minWidth = `${maxW}px`;
+    clip.style.alignSelf = isAr ? "flex-end" : "flex-start";
+
+    current = ((current % words.length) + words.length) % words.length;
+  }
+
+  function showIndex(idx, { animate = false } = {}) {
+    const words = activeWords();
+    if (!words.length) return;
+    const safe = ((idx % words.length) + words.length) % words.length;
+
+    words.forEach((s, i) => {
+      clearInlineMotion(s);
+      s.classList.remove("is-exit", "is-enter", "is-measure");
+      if (i === safe) {
+        s.classList.add("is-active");
+        s.style.visibility = "visible";
+        s.style.opacity = "1";
+        s.style.transform = "translateY(0)";
+        if (!animate) s.style.transition = "none";
+      } else {
+        hideWord(s);
+      }
+    });
+
+    // Ensure empty / hidden spans never paint
+    allSpans().forEach((s) => {
+      if (s.hidden || !s.textContent.trim()) hideWord(s);
+    });
+
+    current = safe;
+    transitioning = false;
+  }
+
+  function scheduleHold(localGen, langAtStart) {
+    holdTimer = setTimeout(() => {
+      if (localGen !== gen || langKey() !== langAtStart) return;
+      advance(localGen, langAtStart);
+    }, HOLD_MS);
+  }
+
+  function advance(localGen, langAtStart) {
+    const words = activeWords();
+    if (words.length < 2) return;
+    if (localGen !== gen || langKey() !== langAtStart) return;
+    if (transitioning) return;
+
+    if (reducedMotion) {
+      const next = (current + 1) % words.length;
+      showIndex(next, { animate: false });
+      scheduleHold(localGen, langAtStart);
+      return;
+    }
+
+    const fromIdx = current;
+    const toIdx = (current + 1) % words.length;
+    const fromEl = words[fromIdx];
+    const toEl = words[toIdx];
+    if (!fromEl || !toEl) return;
+
+    transitioning = true;
+
+    // Only one word may paint at a time — sequential fade kills Arabic ghost layers
+    words.forEach((s, i) => {
+      if (i !== fromIdx) hideWord(s);
+    });
+
+    fromEl.classList.remove("is-enter");
+    fromEl.classList.add("is-active");
+    fromEl.style.visibility = "visible";
+    fromEl.style.opacity = "1";
+    fromEl.style.transform = "translateY(0)";
+    void fromEl.offsetWidth;
+
+    fromEl.style.transition = FADE_OUT;
+    fromEl.classList.remove("is-active");
+    fromEl.classList.add("is-exit");
+    fromEl.style.opacity = "0";
+    fromEl.style.transform = "translateY(-0.1em)";
+
+    transitionTimer = setTimeout(() => {
+      if (localGen !== gen || langKey() !== langAtStart) return;
+
+      hideWord(fromEl);
+
+      toEl.style.transition = "none";
+      toEl.classList.remove("is-exit", "is-active");
+      toEl.classList.add("is-enter");
+      toEl.style.visibility = "visible";
+      toEl.style.opacity = "0";
+      toEl.style.transform = "translateY(0.1em)";
+      void toEl.offsetWidth;
+
+      toEl.style.transition = FADE_IN;
+      toEl.classList.remove("is-enter");
+      toEl.classList.add("is-active");
+      toEl.style.opacity = "1";
+      toEl.style.transform = "translateY(0)";
+
+      current = toIdx;
+
+      transitionTimer = setTimeout(() => {
+        if (localGen !== gen || langKey() !== langAtStart) return;
+        words.forEach((s, i) => {
+          if (i === toIdx) {
+            s.classList.add("is-active");
+            s.classList.remove("is-exit", "is-enter");
+            s.style.visibility = "visible";
+            s.style.opacity = "1";
+            s.style.transform = "translateY(0)";
+            clearInlineMotion(s);
+          } else {
+            hideWord(s);
+          }
+        });
+        transitioning = false;
+        scheduleHold(localGen, langAtStart);
+      }, FADE_IN_MS + 32);
+    }, FADE_OUT_MS + 24);
+  }
+
+  function start() {
+    clearTimers();
+    const localGen = ++gen;
+    const langAtStart = langKey();
+    transitioning = false;
+
+    ticker.querySelectorAll("span[data-reel-clone]").forEach((el) => el.remove());
+    resetWordClasses();
+    syncLayout();
+
+    const words = activeWords();
+    if (!words.length) return;
+
+    showIndex(0, { animate: false });
+
+    if (words.length < 2) return;
+
+    // Brief beat so the first word is readable, then begin the cycle.
+    startTimer = setTimeout(() => {
+      if (localGen !== gen || langKey() !== langAtStart) return;
+      scheduleHold(localGen, langAtStart);
+    }, reducedMotion ? 0 : 700);
+  }
+
+  function boot() {
+    let booted = false;
+    const run = () => {
+      if (booted) return;
+      booted = true;
+      start();
+    };
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(run).catch(run);
+    }
+    setTimeout(run, 350);
+  }
+
+  boot();
+
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    if (transitioning) return;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      const words = activeWords();
+      if (!words.length) return;
+      syncLayout();
+      showIndex(current, { animate: false });
+    }, 120);
+  });
+
+  const motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const onMotion = () => {
+    reducedMotion = motionMq.matches;
+    current = 0;
+    start();
+  };
+  if (typeof motionMq.addEventListener === "function") {
+    motionMq.addEventListener("change", onMotion);
+  } else if (typeof motionMq.addListener === "function") {
+    motionMq.addListener(onMotion);
+  }
+
+  if (window.PortfolioI18n && typeof window.PortfolioI18n.onChange === "function") {
+    window.PortfolioI18n.onChange(() => {
+      current = 0;
+      start();
+    });
+  }
 }
 
 /* ─────────────────────────────────────────────────────────
@@ -759,7 +1314,8 @@ function metricColor(i) {
 }
 
 function vizRgba(hex, alpha) {
-  const h = hex.replace("#", "");
+  const h = String(hex || "").replace("#", "");
+  if (h.length < 6) return `rgba(133, 46, 78, ${alpha})`;
   const r = parseInt(h.slice(0, 2), 16);
   const g = parseInt(h.slice(2, 4), 16);
   const b = parseInt(h.slice(4, 6), 16);
@@ -767,35 +1323,13 @@ function vizRgba(hex, alpha) {
 }
 
 function metricTextColor() {
-  const root = getMetricPaletteRoot();
-  const text = getComputedStyle(root).getPropertyValue("--dash-text").trim();
-  return text || "#FFFFFF";
+  const text = getComputedStyle(getMetricPaletteRoot()).getPropertyValue("--dash-text").trim();
+  return text || "#F8F1E8";
 }
 
 function metricLabelColor() {
-  const root = getMetricPaletteRoot();
-  const label = getComputedStyle(root).getPropertyValue("--dash-label").trim();
-  return label || "rgba(255, 255, 255, 0.75)";
-}
-
-function vizCardBg(hex, strong = 0.10) {
-  if (isLightTheme()) {
-    return `linear-gradient(145deg, rgba(255, 248, 240, 0.98) 0%, rgba(255, 237, 220, 0.92) 55%, ${vizRgba(hex, strong * 0.55)} 100%)`;
-  }
-  return `linear-gradient(145deg, rgba(26, 10, 15, 0.92) 0%, rgba(26, 10, 15, 0.86) 65%, ${vizRgba(hex, strong)} 100%)`;
-}
-
-function vizPanelBg(hex, soft = 0.04) {
-  if (isLightTheme()) {
-    return `linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 245, 240, 0.94) 60%, ${vizRgba(hex, soft * 0.7)} 100%)`;
-  }
-  return `linear-gradient(160deg, rgba(26, 10, 15, 0.94) 0%, rgba(26, 10, 15, 0.90) 60%, ${vizRgba(hex, soft)} 100%)`;
-}
-
-function vizPanelShadow() {
-  return isLightTheme()
-    ? "0 4px 16px rgba(76, 29, 61, 0.08)"
-    : "0 4px 24px rgba(0,0,0,0.28)";
+  const label = getComputedStyle(getMetricPaletteRoot()).getPropertyValue("--dash-label").trim();
+  return label || "rgba(248, 241, 232, 0.84)";
 }
 
 function parseMetricValue(str) {
@@ -804,14 +1338,19 @@ function parseMetricValue(str) {
 }
 
 function formatAnimatedValue(num, original) {
-  const decimals = (String(original).match(/\.(\d+)/) || [, "2"])[1].length;
+  const originalStr = String(original);
+  const decimals = (originalStr.match(/\.(\d+)/) || [, "2"])[1].length;
   const formatted = num.toFixed(decimals);
-  return String(original).includes("%") ? `${formatted}%` : formatted;
+  const withUnit = /%|٪/.test(originalStr) ? `${formatted}%` : formatted;
+  return formatLocaleNumerals(withUnit);
 }
 
-function animateCount(el, endValue, originalStr, duration = 900) {
+let metricsAnimToken = 0;
+
+function animateCount(el, endValue, originalStr, duration = 900, token = metricsAnimToken) {
   const start = performance.now();
   function tick(now) {
+    if (token !== metricsAnimToken) return;
     const t = Math.min((now - start) / duration, 1);
     const ease = 1 - Math.pow(1 - t, 3);
     el.textContent = formatAnimatedValue(endValue * ease, originalStr);
@@ -820,101 +1359,409 @@ function animateCount(el, endValue, originalStr, duration = 900) {
   requestAnimationFrame(tick);
 }
 
+function sectionHdr(title, meta = "") {
+  return `<div class="metrics-section-hdr">
+    <div class="metrics-section-titles">
+      <span class="metrics-section-label">${title}</span>
+      ${meta ? `<span class="metrics-section-meta">${meta}</span>` : ""}
+    </div>
+  </div>`;
+}
+
+function buildHeroHTML(stat, idx) {
+  if (!stat) return "";
+  const hint = stat.hint || metricHint(stat._rawLabel || stat.label);
+  return `
+    <div id="modalHero" class="metrics-hero" data-idx="${idx}">
+      <span class="metrics-hero-kicker">${tt("metrics.primaryResult", "Primary result")}</span>
+      <div class="metrics-hero-row">
+        <span class="metrics-hero-value" data-raw="${stat.value}">${formatLocaleNumerals("0")}</span>
+        <div class="metrics-hero-copy">
+          <span class="metrics-hero-label">${stat.label}</span>
+          ${hint ? `<p class="metrics-hero-hint">${hint}</p>` : ""}
+          ${stat.sub ? `<span class="metrics-hero-sub">${stat.sub}</span>` : ""}
+        </div>
+      </div>
+    </div>`;
+}
+
+function buildKpiGridHTML(stats, skipIndex = -1) {
+  const items = stats
+    .map((s, i) => ({ s, i }))
+    .filter(({ i }) => i !== skipIndex);
+  if (!items.length) return "";
+  const cols = Math.min(Math.max(items.length, 1), 4);
+  return `
+    <section class="metrics-block metrics-kpi-block">
+      ${sectionHdr(
+        tt("metrics.evalSummary", "Evaluation summary"),
+        tt("metrics.evalSummaryMeta", "Supporting held-out test metrics")
+      )}
+      <div class="metrics-kpi-grid" role="list" style="--kpi-cols:${cols}">
+        ${items.map(({ s, i }) => {
+          const hint = s.hint || metricHint(s._rawLabel || s.label);
+          return `
+            <div class="metrics-kpi" data-idx="${i}" role="listitem" tabindex="0">
+              <span class="metrics-kpi-value" data-raw="${s.value}">${formatLocaleNumerals("0")}</span>
+              <span class="metrics-kpi-label">${s.label}</span>
+              ${hint ? `<span class="metrics-kpi-hint">${hint}</span>` : ""}
+            </div>`;
+        }).join("")}
+      </div>
+    </section>`;
+}
+
+function buildMetricsDetailTableHTML(stats) {
+  if (!stats.length) return "";
+  return `
+    <section class="metrics-block metrics-detail-block">
+      ${sectionHdr(
+        tt("metrics.detailTable", "Detailed evaluation metrics"),
+        tt("metrics.detailTableMeta", "Name, result, and plain-language meaning")
+      )}
+      <div class="metrics-detail-table-wrap">
+        <table class="metrics-detail-table">
+          <thead>
+            <tr>
+              <th scope="col">${tt("metrics.col.metric", "Metric")}</th>
+              <th scope="col">${tt("metrics.col.result", "Result")}</th>
+              <th scope="col">${tt("metrics.col.meaning", "Meaning")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${stats.map((s, i) => {
+              const hint = s.hint || metricHint(s._rawLabel || s.label) || s.sub || "";
+              return `
+                <tr data-idx="${i}">
+                  <td class="metrics-detail-name">${s.label}</td>
+                  <td class="metrics-detail-value">${formatLocaleNumerals(s.value)}</td>
+                  <td class="metrics-detail-meaning">${hint}</td>
+                </tr>`;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+    </section>`;
+}
+
+/** Editorial overview shared by all evaluation dashboards (KHOTAA design language). */
+function buildEditorialOverviewHTML(stats, heroIdx, perClass = [], perClassMetricKey = "") {
+  return `
+    ${buildKpiGridHTML(stats, heroIdx)}
+    ${buildPerClassHTML(perClass, perClassMetricKey, { showRanks: false, inline: true })}
+    ${buildMetricsDetailTableHTML(stats)}`;
+}
+
+function usesEditorialDashboard(layout) {
+  return layout === "khotaa" || layout === "hajj" || layout === "skin" || layout === "arainsights";
+}
+
+function buildFactsHTML(facts) {
+  if (!facts.length) return "";
+  return `
+    <div class="metrics-facts-inner">
+      ${sectionHdr(tt("metrics.context", "Context"), tt("metrics.contextMeta", "Dataset & scope"))}
+      <dl class="metrics-facts-list">
+        ${facts.map((f) => `
+          <div class="metrics-fact">
+            <dt>${f.label}</dt>
+            <dd>
+              <span class="metrics-fact-value">${formatLocaleNumerals(f.value)}</span>
+              ${f.sub ? `<span class="metrics-fact-sub">${f.sub}</span>` : ""}
+            </dd>
+          </div>`).join("")}
+      </dl>
+    </div>`;
+}
+
+function buildDistributionHTML(items) {
+  if (!items.length) return "";
+  const total = items.reduce((sum, d) => sum + (Number(d.value) || 0), 0) || 1;
+  return `
+    ${sectionHdr(
+      tt("metrics.sentimentDist", "Sentiment distribution"),
+      tt("metrics.sentimentDistMeta", "Balanced labeled reviews in the evaluation dataset")
+    )}
+    <div class="metrics-dist-stack" role="img" aria-label="${tt("metrics.sentimentDist", "Sentiment distribution")}">
+      ${items.map((d, i) => {
+        const pct = Math.round(((Number(d.value) || 0) / total) * 100);
+        const tone = d.tone || (i === 0 ? "positive" : "negative");
+        return `
+          <div class="metrics-dist-row" data-tone="${tone}">
+            <div class="metrics-dist-meta">
+              <span class="metrics-dist-swatch" aria-hidden="true"></span>
+              <span class="metrics-dist-label">${d.label}</span>
+              <span class="metrics-dist-count">${formatLocaleNumerals(Number(d.value).toLocaleString("en-US"))}</span>
+            </div>
+            <div class="metrics-hbar-track" aria-hidden="true">
+              <div class="metrics-hbar-fill" data-w="${pct}%" style="width:0"></div>
+            </div>
+            <span class="metrics-dist-share">${formatLocaleNumerals(d.share || `${pct}%`)}</span>
+          </div>`;
+      }).join("")}
+    </div>
+    <p class="metrics-inline-note">${tt("metrics.sentimentNote", "Shows labeled dataset balance — not live prediction volume.")}</p>`;
+}
+
+function buildHBarRows(stats, startIdx = 0) {
+  return stats.map((s, i) => {
+    const idx = startIdx + i;
+    const c = metricColor(idx);
+    const pct = Math.min(parseMetricValue(s.value), 100);
+    const hint = s.hint || metricHint(s._rawLabel || s.label);
+    return `
+      <div class="metrics-hbar-row" data-idx="${idx}" tabindex="0" style="--metric-tint:${c.fill}">
+        <div class="metrics-hbar-meta">
+          <span class="metrics-hbar-label">${s.label}</span>
+          ${hint ? `<span class="metrics-hbar-hint">${hint}</span>` : ""}
+        </div>
+        <div class="metrics-hbar-track" aria-hidden="true">
+          <div class="metrics-hbar-fill" data-w="${pct}%" data-color="${c.fill}"
+               style="width:0;background:${c.fill}"></div>
+        </div>
+        <span class="metrics-hbar-value" data-raw="${s.value}">${formatLocaleNumerals("0")}</span>
+      </div>`;
+  }).join("");
+}
+
+function buildGroupedStatsHTML(stats, groups, opts = {}) {
+  if (!stats.length) return "";
+  const skipIndex = Number.isInteger(opts.skipIndex) ? opts.skipIndex : -1;
+  if (!groups || !groups.length) {
+    const rows = stats
+      .map((s, i) => ({ s, i }))
+      .filter(({ i }) => i !== skipIndex)
+      .map(({ s, i }) => {
+        const c = metricColor(i);
+        const pct = Math.min(parseMetricValue(s.value), 100);
+        const hint = s.hint || metricHint(s._rawLabel || s.label);
+        return `
+          <div class="metrics-hbar-row" data-idx="${i}" tabindex="0" style="--metric-tint:${c.fill}">
+            <div class="metrics-hbar-meta">
+              <span class="metrics-hbar-label">${s.label}</span>
+              ${hint ? `<span class="metrics-hbar-hint">${hint}</span>` : ""}
+            </div>
+            <div class="metrics-hbar-track" aria-hidden="true">
+              <div class="metrics-hbar-fill" data-w="${pct}%" style="width:0;background:${c.fill}"></div>
+            </div>
+            <span class="metrics-hbar-value" data-raw="${s.value}">${formatLocaleNumerals("0")}</span>
+          </div>`;
+      }).join("");
+    return `
+      <section class="metrics-block">
+        ${sectionHdr(tt("projects.metricOverview", "Metric Overview"), tt("metrics.overviewMeta", "Held-out test evaluation"))}
+        <div class="metrics-hbar-list">${rows}</div>
+      </section>`;
+  }
+
+  return groups.map((g) => {
+    const indexed = stats
+      .map((s, i) => ({ s, i }))
+      .filter(({ s, i }) => s.group === g.id && i !== skipIndex);
+    if (!indexed.length) return "";
+    const rows = indexed.map(({ s, i }) => {
+      const c = metricColor(i);
+      const pct = Math.min(parseMetricValue(s.value), 100);
+      const hint = s.hint || metricHint(s._rawLabel || s.label);
+      return `
+        <div class="metrics-hbar-row" data-idx="${i}" tabindex="0" style="--metric-tint:${c.fill}">
+          <div class="metrics-hbar-meta">
+            <span class="metrics-hbar-label">${s.label}</span>
+            ${hint ? `<span class="metrics-hbar-hint">${hint}</span>` : ""}
+            ${s.sub ? `<span class="metrics-hbar-sub">${s.sub}</span>` : ""}
+          </div>
+          <div class="metrics-hbar-track" aria-hidden="true">
+            <div class="metrics-hbar-fill" data-w="${pct}%" style="width:0;background:${c.fill}"></div>
+          </div>
+          <span class="metrics-hbar-value" data-raw="${s.value}">${formatLocaleNumerals("0")}</span>
+        </div>`;
+    }).join("");
+    return `
+      <section class="metrics-block" data-group="${g.id}">
+        ${sectionHdr(tt(g.titleKey, g.id), g.metaKey ? tt(g.metaKey, "") : "")}
+        <div class="metrics-hbar-list">${rows}</div>
+      </section>`;
+  }).join("");
+}
+
 function buildRadarSVG(stats) {
   if (stats.length < 3) return "";
   const n = stats.length;
-  const cx = 120, cy = 120, maxR = 82;
+  const cx = 120, cy = 120, maxR = 78;
   const levels = 4;
+  const light = isLightTheme();
+  const ringStroke = getComputedStyle(getMetricPaletteRoot())
+    .getPropertyValue("--dash-radar-ring").trim()
+    || (light ? "rgba(92, 32, 64, 0.18)" : "rgba(232, 210, 218, 0.14)");
+  const accent = metricColor(0).fill;
 
   const rings = [];
   for (let l = levels; l >= 1; l--) {
     const r = (l / levels) * maxR;
-    const ringColor = metricColor(levels - l);
-    const opacity = 0.14 + (l / levels) * 0.12;
-    rings.push(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${ringColor.fill}" opacity="${opacity}" />`);
+    rings.push(
+      `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${ringStroke}" stroke-width="1" />`
+    );
   }
+
+  const spokes = stats.map((_, i) => {
+    const angle = (Math.PI * 2 * i / n) - Math.PI / 2;
+    const x2 = cx + maxR * Math.cos(angle);
+    const y2 = cy + maxR * Math.sin(angle);
+    return `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"
+                  stroke="${ringStroke}" stroke-width="1" />`;
+  }).join("");
 
   const points = stats.map((s, i) => {
     const angle = (Math.PI * 2 * i / n) - Math.PI / 2;
-    const val = Math.min(parseFloat(s.value) / 100, 1);
+    const val = Math.min(parseMetricValue(s.value) / 100, 1);
     const r = val * maxR;
-    const lx = cx + (maxR + 24) * Math.cos(angle);
-    const ly = cy + (maxR + 24) * Math.sin(angle);
-    const short = s.label.length > 12 ? s.label.split(/[\s@]/)[0] : s.label;
+    const lx = cx + (maxR + 22) * Math.cos(angle);
+    const ly = cy + (maxR + 22) * Math.sin(angle);
+    const short = (s._rawLabel || s.label).length > 12
+      ? String(s._rawLabel || s.label).split(/[\s@]/)[0]
+      : (s.label || "");
     return {
       x: cx + r * Math.cos(angle),
       y: cy + r * Math.sin(angle),
       lx, ly, short,
-      color: metricColor(i).fill,
-      textColor: metricLabelColor(),
+      color: accent,
+      textColor: light ? metricTextColor() : metricLabelColor(),
     };
   });
 
-  const polygon = points.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+  const polygon = points.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+  const fillOp = light ? 0.16 : 0.22;
 
   const dots = points.map((p, i) =>
     `<g class="radar-point" data-idx="${i}" tabindex="0" role="img"
-         aria-label="${stats[i].label}: ${stats[i].value}">
-       <circle class="radar-hit" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="10"
-               fill="${p.color}" opacity="0" />
-       <circle class="radar-glow" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="8"
-               fill="${p.color}" opacity="0.18" />
+         aria-label="${stats[i].label}: ${formatLocaleNumerals(stats[i].value)}">
+       <circle class="radar-hit" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="12" fill="${p.color}" opacity="0" />
        <circle class="radar-dot" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.5"
-               fill="${p.color}" />
+               fill="${p.color}" stroke="${light ? "#FFFAF7" : "#23141A"}" stroke-width="1.5" />
      </g>`
   ).join("");
 
-  const labels = points.map(p => {
+  const labels = points.map((p) => {
     const anchor = Math.abs(p.lx - cx) < 10 ? "middle" : (p.lx > cx ? "start" : "end");
     const dy = p.ly > cy ? 5 : -3;
     return `<text x="${p.lx.toFixed(1)}" y="${(p.ly + dy).toFixed(1)}" text-anchor="${anchor}" class="radar-label" fill="${p.textColor}">${p.short}</text>`;
   }).join("");
 
-  const light = isLightTheme();
-  const centerGlow = light
-    ? `<circle cx="${cx}" cy="${cy}" r="${maxR + 6}" fill="${metricColor(0).fill}" opacity="0.06" />`
-    : `<circle cx="${cx}" cy="${cy}" r="${maxR + 6}" fill="url(#radarCenterGlow)" />`;
-
   return `
-    <svg class="metrics-radar-svg" viewBox="0 0 240 240" aria-hidden="true">
-      <defs>
-        <radialGradient id="radarCenterGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="${metricColor(0).fill}" stop-opacity="${light ? 0.08 : 0.28}" />
-          <stop offset="55%" stop-color="${metricColor(2).fill}" stop-opacity="${light ? 0.04 : 0.14}" />
-          <stop offset="100%" stop-color="${light ? "rgba(255, 248, 240, 0)" : "rgba(26, 10, 15, 0)"}" />
-        </radialGradient>
-        <linearGradient id="radarPolyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="${metricColor(0).fill}" stop-opacity="0.42" />
-          <stop offset="45%" stop-color="${metricColor(2).fill}" stop-opacity="0.32" />
-          <stop offset="100%" stop-color="${metricColor(4).fill}" stop-opacity="0.26" />
-        </linearGradient>
-        <filter id="radarSoftGlow" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur"/>
-          <feMerge>
-            <feMergeNode in="blur"/>
-            <feMergeNode in="SourceGraphic"/>
-          </feMerge>
-        </filter>
-      </defs>
-      ${centerGlow}
+    <svg class="metrics-radar-svg" viewBox="0 0 240 240" role="img" aria-label="${tt("metrics.radar", "Performance profile")}">
       <g class="radar-rings">${rings.join("")}</g>
-      <polygon class="radar-polygon" points="${polygon}" fill="url(#radarPolyGrad)" filter="url(#radarSoftGlow)" />
+      <g class="radar-spokes">${spokes}</g>
+      <polygon class="radar-polygon" points="${polygon}"
+               fill="${vizRgba(accent, fillOp)}" stroke="${accent}" stroke-width="1.75" stroke-linejoin="round" />
       <g class="radar-dots">${dots}</g>
       <g class="radar-labels">${labels}</g>
     </svg>`;
 }
 
+function buildChartHTML(stats, layout) {
+  // Editorial dashboards use KPI grid + detail table (+ project-specific blocks).
+  // No redundant progress-bar / radar charts.
+  if (!stats.length || usesEditorialDashboard(layout)) return "";
+  return "";
+}
+
+function buildComparisonHTML(rows) {
+  if (!rows || !rows.length) return "";
+  return `
+    <section class="metrics-block">
+      ${sectionHdr(
+        tt("metrics.modelCompare", "Model comparison"),
+        tt("metrics.modelCompareMeta", "Held-out test accuracy & Macro-F1")
+      )}
+      <div class="metrics-compare-table-wrap">
+        <table class="metrics-compare-table">
+          <thead>
+            <tr>
+              <th scope="col">${tt("metrics.col.model", "Model")}</th>
+              <th scope="col">${tt("metrics.col.stage", "Stage")}</th>
+              <th scope="col">${tt("metrics.col.accuracy", "Accuracy")}</th>
+              <th scope="col">${tt("metrics.col.macroF1", "Macro-F1")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((row) => `
+              <tr class="${row.best ? "is-best" : ""}">
+                <td>${row.model}</td>
+                <td>${row.stage}</td>
+                <td class="metrics-num">${formatLocaleNumerals(row.accuracy)}</td>
+                <td class="metrics-num">${formatLocaleNumerals(row.f1)}${row.best ? ` <span class="metrics-inline-badge">${tt("metrics.best", "Best")}</span>` : ""}</td>
+              </tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+      <p class="metrics-inline-note">${tt("metrics.modelCompareNote", "Model evaluation only — not platform or business integration validation.")}</p>
+    </section>`;
+}
+
+function buildPerClassHTML(perClass, metricKey, opts = {}) {
+  if (!perClass.length) return "";
+  const showRanks = opts.showRanks !== false;
+  const title = opts.inline
+    ? tt("metrics.classPerformance", "Class-wise performance")
+    : tt("metrics.breakdown", "Class breakdown");
+  const meta = tt(metricKey || "metrics.perClassScore", "Per-class performance");
+  return `
+    <section class="metrics-block metrics-perclass-block">
+      ${sectionHdr(title, meta)}
+      <div class="metrics-hbar-list metrics-perclass-list" role="img" aria-label="${meta}">
+        ${(() => {
+          const values = perClass.map((c) => c.value);
+          const maxV = Math.max(...values);
+          const minV = Math.min(...values);
+          return perClass.map((c, i) => {
+            const col = metricColor(i);
+            let rank = "";
+            if (showRanks) {
+              if (c.best || c.value === maxV) {
+                rank = `<span class="metrics-rank best">${tt("metrics.best", "Best")}</span>`;
+              } else if (c.value === minV) {
+                rank = `<span class="metrics-rank low">${tt("metrics.lowest", "Lowest")}</span>`;
+              }
+            }
+            const pctLabel = `${Number(c.value).toFixed(2)}%`;
+            return `
+              <div class="metrics-hbar-row" style="--metric-tint:${col.fill}">
+                <div class="metrics-hbar-meta">
+                  <span class="metrics-hbar-label">${c.label}</span>
+                  ${rank}
+                </div>
+                <div class="metrics-hbar-track" aria-hidden="true">
+                  <div class="metrics-hbar-fill" data-w="${c.value}%" style="width:0;background:${col.fill}"></div>
+                </div>
+                <span class="metrics-hbar-value" data-raw="${pctLabel}">${formatLocaleNumerals("0.00%")}</span>
+              </div>`;
+          }).join("");
+        })()}
+      </div>
+      ${showRanks ? `
+      <div class="metrics-footer">
+        <span class="metrics-legend-item">
+          <span class="metrics-legend-dot dot-viz-best"></span>${tt("metrics.bestClass", "Best performing class")}
+        </span>
+        <span class="metrics-legend-item">
+          <span class="metrics-legend-dot dot-viz-worst"></span>${tt("metrics.lowestClass", "Lowest performing class")}
+        </span>
+      </div>` : ""}
+    </section>`;
+}
+
 function initMetricsModal() {
-  const modal       = document.getElementById("metricsModal");
-  const closeBtn    = document.getElementById("metricsClose");
-  const backdrop    = modal.querySelector(".metrics-backdrop");
-  const tooltip     = document.getElementById("metricsTooltip");
-  const tabsNav     = document.getElementById("metricsTabsNav");
-  const tabOverview = document.getElementById("metricsTabOverview");
+  const modal        = document.getElementById("metricsModal");
+  const closeBtn     = document.getElementById("metricsClose");
+  const backdrop     = modal.querySelector(".metrics-backdrop");
+  const tooltip      = document.getElementById("metricsTooltip");
+  const tabsNav      = document.getElementById("metricsTabsNav");
+  const tabOverview  = document.getElementById("metricsTabOverview");
   const tabBreakdown = document.getElementById("metricsTabBreakdown");
-  let activeFilter  = null;
-  let activeTab     = "overview";
+  let activeFilter   = null;
+  let activeTab      = "overview";
   let hasBreakdownTab = false;
+  let ignoreBackdropClick = false;
 
   function showTooltip(text, x, y) {
     if (!tooltip || !text) return;
@@ -938,8 +1785,7 @@ function initMetricsModal() {
   function setHighlight(idx) {
     const modalBody = modal.querySelector(".metrics-panel-body");
     if (!modalBody) return;
-    const allIdx = modalBody.querySelectorAll("[data-idx]");
-    allIdx.forEach(el => {
+    modalBody.querySelectorAll("[data-idx]").forEach((el) => {
       const match = el.dataset.idx === String(idx);
       el.classList.toggle("is-highlighted", idx !== null && match);
       el.classList.toggle("is-dimmed", idx !== null && !match);
@@ -948,12 +1794,6 @@ function initMetricsModal() {
 
   function setFilter(idx) {
     activeFilter = activeFilter === idx ? null : idx;
-    modal.querySelectorAll(".metrics-chart-legend-item").forEach(el => {
-      const i = el.dataset.idx;
-      el.classList.toggle("is-active", activeFilter !== null && i === String(activeFilter));
-      el.classList.toggle("is-dimmed", activeFilter !== null && i !== String(activeFilter));
-      el.setAttribute("aria-pressed", activeFilter !== null && i === String(activeFilter) ? "true" : "false");
-    });
     setHighlight(activeFilter);
   }
 
@@ -961,7 +1801,7 @@ function initMetricsModal() {
     activeTab = tab;
     if (!hasBreakdownTab) return;
 
-    tabsNav.querySelectorAll(".metrics-tab").forEach(btn => {
+    tabsNav.querySelectorAll(".metrics-tab").forEach((btn) => {
       const selected = btn.dataset.tab === tab;
       btn.classList.toggle("is-active", selected);
       btn.setAttribute("aria-selected", selected ? "true" : "false");
@@ -973,10 +1813,6 @@ function initMetricsModal() {
     tabBreakdown.hidden = tab !== "breakdown";
     activeFilter = null;
     setHighlight(null);
-    modal.querySelectorAll(".metrics-chart-legend-item").forEach(el => {
-      el.classList.remove("is-active", "is-dimmed");
-      el.setAttribute("aria-pressed", "false");
-    });
   }
 
   function wireDashboardInteractions(stats) {
@@ -984,98 +1820,149 @@ function initMetricsModal() {
     activeFilter = null;
 
     const bindHover = (el, text) => {
-      el.addEventListener("mouseenter", e => showTooltip(text, e.clientX, e.clientY));
-      el.addEventListener("mousemove", e => showTooltip(text, e.clientX, e.clientY));
+      el.addEventListener("mouseenter", (e) => showTooltip(text, e.clientX, e.clientY));
+      el.addEventListener("mousemove", (e) => showTooltip(text, e.clientX, e.clientY));
       el.addEventListener("mouseleave", hideTooltip);
-      el.addEventListener("focus", () => showTooltip(text, el.getBoundingClientRect().left + 20, el.getBoundingClientRect().top));
+      el.addEventListener("focus", () => {
+        const r = el.getBoundingClientRect();
+        showTooltip(text, r.left + 20, r.top);
+      });
       el.addEventListener("blur", hideTooltip);
     };
 
-    modal.querySelectorAll(".metrics-kpi-card[data-idx]").forEach(el => {
+    modal.querySelectorAll(".metrics-hbar-row[data-idx], .metrics-hero[data-idx], .metrics-kpi[data-idx], .radar-point[data-idx]").forEach((el) => {
       const i = Number(el.dataset.idx);
       const s = stats[i];
       if (!s) return;
-      bindHover(el, `${s.label}\n${s.value}${s.sub ? `\n${s.sub}` : ""}`);
+      const tip = `${s.label}\n${formatLocaleNumerals(s.value)}${s.hint ? `\n${s.hint}` : ""}${s.sub ? `\n${s.sub}` : ""}`;
+      bindHover(el, tip);
       el.addEventListener("mouseenter", () => setHighlight(i));
-      el.addEventListener("mouseleave", () => { if (activeFilter === null) setHighlight(null); else setHighlight(activeFilter); });
+      el.addEventListener("mouseleave", () => {
+        if (activeFilter === null) setHighlight(null);
+        else setHighlight(activeFilter);
+      });
       el.addEventListener("click", () => setFilter(i));
-    });
-
-    modal.querySelectorAll(".metrics-chart-col[data-idx]").forEach(el => {
-      const i = Number(el.dataset.idx);
-      const s = stats[i];
-      if (!s) return;
-      bindHover(el, `${s.label}: ${s.value}${s.sub ? ` · ${s.sub}` : ""}`);
-      el.addEventListener("mouseenter", () => setHighlight(i));
-      el.addEventListener("mouseleave", () => { if (activeFilter === null) setHighlight(null); else setHighlight(activeFilter); });
-      el.addEventListener("click", () => setFilter(i));
-    });
-
-    modal.querySelectorAll(".metrics-chart-legend-item[data-idx]").forEach(el => {
-      const i = Number(el.dataset.idx);
-      const s = stats[i];
-      if (!s) return;
-      el.setAttribute("role", "button");
-      el.setAttribute("tabindex", "0");
-      el.setAttribute("aria-pressed", "false");
-      bindHover(el, `Filter: ${s.label} (${s.value})`);
-      const toggle = () => setFilter(i);
-      el.addEventListener("click", toggle);
-      el.addEventListener("keydown", e => {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setFilter(i);
+        }
       });
     });
 
-    modal.querySelectorAll(".radar-point[data-idx]").forEach(el => {
-      const i = Number(el.dataset.idx);
-      const s = stats[i];
-      if (!s) return;
-      bindHover(el, `${s.label}: ${s.value}`);
-      el.addEventListener("mouseenter", () => setHighlight(i));
-      el.addEventListener("mouseleave", () => { if (activeFilter === null) setHighlight(null); else setHighlight(activeFilter); });
-      el.addEventListener("click", () => setFilter(i));
-      el.addEventListener("keydown", e => {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setFilter(i); }
-      });
-    });
-
-    tabsNav.querySelectorAll(".metrics-tab").forEach(btn => {
+    tabsNav.querySelectorAll(".metrics-tab").forEach((btn) => {
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-      btn.addEventListener("keydown", e => {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); switchTab(btn.dataset.tab); }
+      btn.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          switchTab(btn.dataset.tab);
+        }
       });
     });
   }
 
-  function openModal(idx) {
-    const p = projects[idx];
-    if (!p || !p.metrics) return;
+  function openModal(idx, opts = {}) {
+    const base = projects[idx];
+    if (!base || !base.metrics) return;
+    const p = localizedProject(base);
+    const keepTab = opts.preserveTab ? activeTab : "overview";
+    const m = p.metrics;
+    const layout = m.layout || "default";
+
+    closeOverviewModalFn?.({ updateRoute: false });
 
     activeFilter = null;
     activeTab = "overview";
     hideTooltip();
+    modal.dataset.projectIdx = String(idx);
+    modal.dataset.layout = layout;
+    // Keep chrome LTR for charts/tables; Arabic alignment is explicit CSS only.
+    modal.setAttribute("dir", "ltr");
+    if (opts.updateRoute !== false) {
+      syncProjectRouteFn?.(base.slug || String(idx), { mode: opts.routeMode || "push" });
+    }
 
-    document.getElementById("modalBadge").textContent   = p.badge || "";
-    document.getElementById("modalTitle").textContent   = p.title;
-    document.getElementById("modalSummary").textContent = p.metrics.summary || "";
+    document.getElementById("modalBadge").textContent = p.badge || "";
+    document.getElementById("modalTitle").textContent = p.title;
+    document.getElementById("modalTitle").setAttribute("dir", getSiteLang() === "ar" ? "rtl" : "ltr");
+    document.getElementById("modalSummary").textContent = formatLocaleNumerals(m.summary || "");
+    document.getElementById("modalSummary").setAttribute("dir", getSiteLang() === "ar" ? "rtl" : "ltr");
 
-    const statsEl     = document.getElementById("modalStats");
-    const chartEl     = document.getElementById("modalChart");
-    const perClassEl  = document.getElementById("modalPerClass");
+    const noteEl = document.getElementById("modalNote");
+    if (noteEl) {
+      if (m.noteKey) {
+        noteEl.textContent = tt(m.noteKey, "");
+        noteEl.hidden = !noteEl.textContent;
+      } else {
+        noteEl.textContent = "";
+        noteEl.hidden = true;
+      }
+    }
+
+    const heroEl = document.getElementById("modalHero");
+    const factsEl = document.getElementById("modalFacts");
+    const distEl = document.getElementById("modalDistribution");
+    const statsEl = document.getElementById("modalStats");
+    const chartEl = document.getElementById("modalChart");
+    const compareEl = document.getElementById("modalComparison");
+    const perClassEl = document.getElementById("modalPerClass");
     const placeholder = document.getElementById("modalPlaceholder");
-    const stats       = p.metrics.stats    || [];
-    const perClass    = p.metrics.perClass || [];
-    const hasBreakdown = perClass.length > 0;
+
+    const facts = m.facts || [];
+    const stats = m.stats || [];
+    const perClass = m.perClass || [];
+    const distribution = m.distribution || [];
+    const comparison = m.comparison || [];
+    const groups = m.groups || [];
+    const editorial = usesEditorialDashboard(layout);
+    // Editorial layouts fold class performance into the overview (no second tab).
+    const hasBreakdown = perClass.length > 0 && !editorial;
     hasBreakdownTab = hasBreakdown;
 
-    // ── Tabs ───────────────────────────────────────────────
+    const heroIdx = Number.isInteger(m.heroIndex) ? m.heroIndex : 0;
+    const heroStat = stats[heroIdx] || null;
+
+    {
+      const heroTarget = document.getElementById("modalHero");
+      if (heroTarget) {
+        if (heroStat) {
+          heroTarget.outerHTML = buildHeroHTML(heroStat, heroIdx).trim();
+          const heroNode = document.getElementById("modalHero");
+          if (heroNode) heroNode.hidden = false;
+        } else {
+          heroTarget.innerHTML = "";
+          heroTarget.hidden = true;
+        }
+      }
+    }
+
+    if (factsEl) {
+      if (facts.length) {
+        factsEl.innerHTML = buildFactsHTML(facts);
+        factsEl.hidden = false;
+      } else {
+        factsEl.innerHTML = "";
+        factsEl.hidden = true;
+      }
+    }
+
+    if (distEl) {
+      if (distribution.length) {
+        distEl.innerHTML = buildDistributionHTML(distribution);
+        distEl.hidden = false;
+      } else {
+        distEl.innerHTML = "";
+        distEl.hidden = true;
+      }
+    }
+
     if (hasBreakdown) {
       tabsNav.hidden = false;
       tabsNav.innerHTML = `
         <button type="button" class="metrics-tab is-active" role="tab" data-tab="overview"
-                aria-selected="true" aria-controls="metricsTabOverview">Overview</button>
+                aria-selected="true" aria-controls="metricsTabOverview">${tt("projects.tabOverview", "Overview")}</button>
         <button type="button" class="metrics-tab" role="tab" data-tab="breakdown"
-                aria-selected="false" aria-controls="metricsTabBreakdown">Class Breakdown</button>`;
+                aria-selected="false" aria-controls="metricsTabBreakdown">${tt("projects.tabBreakdown", "Breakdown")}</button>`;
       tabOverview.hidden = false;
       tabBreakdown.hidden = true;
       tabOverview.classList.add("is-active");
@@ -1088,194 +1975,128 @@ function initMetricsModal() {
       tabOverview.classList.add("is-active");
     }
 
-    // ── KPI cards ──────────────────────────────────────────
-    if (stats.length > 0) {
-      statsEl.innerHTML = stats.map((s, i) => {
-        const c = metricColor(i);
-        return `
-        <div class="metrics-kpi-card" data-idx="${i}" tabindex="0"
-             style="--metric-tint:${c.fill};background:${vizCardBg(c.fill)};box-shadow:inset 0 1px 0 ${vizRgba(c.fill, 0.14)}">
-          <div class="metrics-kpi-accent" style="background:${c.fill};box-shadow:0 0 10px ${c.glow}"></div>
-          <div class="metrics-kpi-body">
-            <span class="metrics-kpi-value" data-raw="${s.value}" style="color:${metricTextColor()}">0</span>
-            <span class="metrics-kpi-label">${s.label}</span>
-            ${s.sub ? `<span class="metrics-kpi-sub">${s.sub}</span>` : ""}
-          </div>
-        </div>`;
-      }).join("");
-      statsEl.style.display = "grid";
+    if (editorial && stats.length) {
+      statsEl.innerHTML = buildEditorialOverviewHTML(stats, heroIdx, perClass, m.perClassMetricKey);
+      statsEl.style.display = "flex";
       placeholder.style.display = "none";
-    } else {
-      statsEl.style.display = "none";
-      placeholder.style.display = "flex";
-    }
-
-    // ── Radar + bar charts ─────────────────────────────────
-    const CHART_H = 150;
-    if (stats.length > 0) {
-      const gridlines = [100, 75, 50, 25].map(pct =>
-        `<div class="metrics-gridline" style="top: ${100 - pct}%"></div>`
-      ).join("");
-
-      const bars = stats.map((s, i) => {
-        const c = metricColor(i);
-        const barH  = (parseFloat(s.value) / 100) * CHART_H;
-        const lblPx = barH + 6;
-        return `
-          <div class="metrics-chart-col" data-idx="${i}" tabindex="0"
-               style="background:${vizRgba(c.fill, 0.08)};box-shadow:inset 0 1px 0 ${vizRgba(c.fill, 0.12)}">
-            <span class="chart-val-label" style="bottom: ${lblPx}px;color:${metricTextColor()}">${s.value}</span>
-            <div class="chart-bar" data-h="${barH}" data-color="${c.fill}" data-idx="${i}"
-                 style="height:0;background:${c.fill};box-shadow:0 0 14px ${c.glow}"></div>
-          </div>`;
-      }).join("");
-
-      const xLabels = stats.map(s => `<span class="chart-x-label">${s.label}</span>`).join("");
-
-      const yLabels = ["100%", "75%", "50%", "25%"].map((lbl, i) =>
-        `<span style="top: ${i * 25}%">${lbl}</span>`
-      ).join("");
-
-      const legend = stats.map((s, i) => {
-        const c = metricColor(i);
-        return `<span class="metrics-chart-legend-item" data-idx="${i}">
-          <span class="metrics-chart-legend-swatch" style="background:${c.fill};box-shadow:0 0 6px ${c.glow}"></span>
-          ${s.label}
-        </span>`;
-      }).join("");
-
-      const radarTint = metricColor(2);
-      const barTint = metricColor(0);
-      const radarBlock = stats.length >= 3 ? `
-        <div class="metrics-glass-panel metrics-radar-panel" style="--metric-tint:${radarTint.fill};background:${vizPanelBg(radarTint.fill)};box-shadow:inset 0 1px 0 ${vizRgba(radarTint.fill, isLightTheme() ? 0.20 : 0.14)}, ${vizPanelShadow()}">
-          <div class="metrics-section-hdr">
-            <span class="metrics-section-label">Performance Radar</span>
-            <span class="metrics-section-meta">${stats.length} metrics · hover to inspect</span>
-          </div>
-          <div class="metrics-radar-wrap">${buildRadarSVG(stats)}</div>
-        </div>` : "";
-
-      chartEl.innerHTML = `
-        <div class="metrics-viz-grid${stats.length >= 3 ? "" : " metrics-viz-single"}">
-          ${radarBlock}
-          <div class="metrics-glass-panel metrics-bar-panel" style="--metric-tint:${barTint.fill};background:${vizPanelBg(barTint.fill)};box-shadow:inset 0 1px 0 ${vizRgba(barTint.fill, isLightTheme() ? 0.20 : 0.14)}, ${vizPanelShadow()}">
-            <div class="metrics-section-hdr">
-              <span class="metrics-section-label">Metric Overview</span>
-              <span class="metrics-section-meta">Test set · click legend to filter</span>
-            </div>
-            <div class="metrics-chart-outer">
-              <div class="metrics-chart-yaxis">${yLabels}</div>
-              <div class="metrics-chart-right">
-                <div class="metrics-chart-area">
-                  <div class="metrics-chart-grid">${gridlines}</div>
-                  <div class="metrics-chart-bars">${bars}</div>
-                </div>
-                <div class="metrics-chart-xaxis">${xLabels}</div>
-              </div>
-            </div>
-            <div class="metrics-chart-legend">${legend}</div>
-          </div>
-        </div>`;
-      chartEl.style.display = "block";
-    } else {
+      chartEl.innerHTML = "";
       chartEl.style.display = "none";
-    }
-
-    // ── Per-class breakdown ───────────────────────────────
-    if (hasBreakdown) {
-      const panelTint = metricColor(4);
-      perClassEl.innerHTML = `
-        <div class="metrics-glass-panel metrics-perclass-panel" style="--metric-tint:${panelTint.fill};background:${vizPanelBg(panelTint.fill)};box-shadow:inset 0 1px 0 ${vizRgba(panelTint.fill, isLightTheme() ? 0.20 : 0.14)}, ${vizPanelShadow()}">
-        <div class="metrics-section-hdr">
-          <span class="metrics-section-label">Performance Breakdown</span>
-          <span class="metrics-section-meta">AUC-ROC per class</span>
-        </div>
-        ${perClass.map((c, i) => {
-          const col = metricColor(i);
-          return `
-          <div class="metrics-perclass-row" style="--metric-tint:${col.fill};background:${vizCardBg(col.fill)};box-shadow:inset 0 1px 0 ${vizRgba(col.fill, 0.12)}">
-            <div class="metrics-perclass-top">
-              <span class="metrics-perclass-label">${c.label}</span>
-              <div class="metrics-perclass-right">
-                ${c.best
-                  ? `<span class="metrics-perclass-badge best">Best</span>`
-                  : `<span class="metrics-perclass-badge worst">Lowest</span>`}
-                <span class="metrics-perclass-value" data-raw="${c.value}">0.00%</span>
-              </div>
-            </div>
-            <div class="metrics-bar-track">
-              <div class="metrics-bar-fill"
-                   data-w="${c.value}%"
-                   style="width:0;background:${col.fill};--bar-glow:${col.glow}"></div>
-            </div>
-          </div>`;
-        }).join("")}
-        <div class="metrics-footer">
-          <span class="metrics-legend-item">
-            <span class="metrics-legend-dot dot-viz-best"></span>Best performing class
-          </span>
-          <span class="metrics-legend-item">
-            <span class="metrics-legend-dot dot-viz-worst"></span>Lowest performing class
-          </span>
-          <span class="metrics-legend-item">
-            <span class="metrics-legend-dot dot-viz-cycle"></span>Per-class color key
-          </span>
-        </div>
-        </div>`;
-      perClassEl.style.display = "block";
-    } else {
       perClassEl.style.display = "none";
       perClassEl.innerHTML = "";
+    } else if (stats.length) {
+      statsEl.innerHTML = buildGroupedStatsHTML(stats, groups, { skipIndex: heroIdx });
+      statsEl.style.display = "flex";
+      placeholder.style.display = "none";
+
+      const chartHTML = buildChartHTML(stats, layout);
+      if (chartHTML) {
+        chartEl.innerHTML = chartHTML;
+        chartEl.style.display = "block";
+      } else {
+        chartEl.innerHTML = "";
+        chartEl.style.display = "none";
+      }
+
+      if (hasBreakdown) {
+        perClassEl.innerHTML = buildPerClassHTML(perClass, m.perClassMetricKey);
+        perClassEl.style.display = "block";
+      } else {
+        perClassEl.style.display = "none";
+        perClassEl.innerHTML = "";
+      }
+    } else {
+      statsEl.innerHTML = "";
+      statsEl.style.display = "none";
+      chartEl.innerHTML = "";
+      chartEl.style.display = "none";
+      perClassEl.style.display = "none";
+      perClassEl.innerHTML = "";
+      placeholder.style.display = (facts.length || distribution.length || comparison.length) ? "none" : "flex";
+    }
+
+    if (compareEl) {
+      if (comparison.length) {
+        compareEl.innerHTML = buildComparisonHTML(comparison);
+        compareEl.hidden = false;
+      } else {
+        compareEl.innerHTML = "";
+        compareEl.hidden = true;
+      }
     }
 
     resetProjectsDragState?.();
+    ignoreBackdropClick = true;
     modal.classList.add("open");
     document.body.style.overflow = "hidden";
+    // Ignore the opening gesture so it cannot immediately dismiss via backdrop.
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        ignoreBackdropClick = false;
+      });
+    });
+
+    if (keepTab === "breakdown" && hasBreakdown) switchTab("breakdown");
 
     wireDashboardInteractions(stats);
 
-    // Animate after paint — bars grow, numbers count up
+    metricsAnimToken += 1;
+    const animToken = metricsAnimToken;
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        perClassEl.querySelectorAll(".metrics-bar-fill").forEach(bar => {
+        if (animToken !== metricsAnimToken) return;
+        modal.querySelectorAll(".metrics-hbar-fill").forEach((bar) => {
           bar.style.width = bar.dataset.w;
         });
-        chartEl.querySelectorAll(".chart-bar").forEach(bar => {
-          bar.style.height = bar.dataset.h + "px";
-        });
-        const poly = chartEl.querySelector(".radar-polygon");
+        const poly = modal.querySelector(".radar-polygon");
         if (poly) poly.classList.add("radar-polygon-visible");
 
-        statsEl.querySelectorAll(".metrics-kpi-value[data-raw]").forEach(el => {
-          const raw = el.dataset.raw;
-          animateCount(el, parseMetricValue(raw), raw);
+        const heroVal = modal.querySelector(".metrics-hero-value[data-raw]");
+        if (heroVal) animateCount(heroVal, parseMetricValue(heroVal.dataset.raw), heroVal.dataset.raw, 900, animToken);
+
+        modal.querySelectorAll(".metrics-kpi-value[data-raw]").forEach((el) => {
+          animateCount(el, parseMetricValue(el.dataset.raw), el.dataset.raw, 900, animToken);
         });
-        perClassEl.querySelectorAll(".metrics-perclass-value[data-raw]").forEach(el => {
-          const raw = parseFloat(el.dataset.raw);
-          animateCount(el, raw, `${raw.toFixed(2)}%`);
+
+        modal.querySelectorAll(".metrics-hbar-value[data-raw]").forEach((el) => {
+          const raw = el.dataset.raw;
+          if (String(raw).includes("%") || (/^[^\d.]*[\d.]+/.test(String(raw)) && String(raw).includes("."))) {
+            animateCount(el, parseMetricValue(raw), /%/.test(String(raw)) ? raw : `${parseFloat(raw).toFixed(2)}%`, 900, animToken);
+          } else {
+            animateCount(el, parseMetricValue(raw), raw, 900, animToken);
+          }
         });
       });
     });
   }
 
-  function closeModal() {
+  function closeModal(opts = {}) {
+    if (!modal.classList.contains("open")) return;
     modal.classList.remove("open");
+    delete modal.dataset.projectIdx;
+    delete modal.dataset.layout;
     document.body.style.overflow = "";
     hideTooltip();
     activeFilter = null;
+    ignoreBackdropClick = false;
+    metricsAnimToken += 1;
     resetProjectsDragState?.();
+    if (opts.updateRoute !== false) clearProjectRouteFn?.();
   }
 
-  closeBtn.addEventListener("click", e => {
+  closeBtn.addEventListener("click", (e) => {
     e.preventDefault();
     closeModal();
   });
-  backdrop.addEventListener("click", closeModal);
-  document.addEventListener("keydown", e => {
+  backdrop.addEventListener("click", () => {
+    if (ignoreBackdropClick) return;
+    closeModal();
+  });
+  document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
   });
 
   openMetricsModalFn = openModal;
+  closeMetricsModalFn = closeModal;
 }
 
 function initOverviewModal() {
@@ -1284,9 +2105,13 @@ function initOverviewModal() {
   const backdrop = modal?.querySelector(".overview-backdrop");
   if (!modal || !closeBtn || !backdrop) return;
 
-  function openOverview(idx) {
-    const p = projects[idx];
-    if (!p || !p.desc) return;
+  function openOverview(idx, opts = {}) {
+    const base = projects[idx];
+    if (!base || !base.desc) return;
+    const p = localizedProject(base);
+
+    // Prefer a single details surface at a time
+    closeMetricsModalFn?.({ updateRoute: false });
 
     const badgeEl = document.getElementById("overviewModalBadge");
     const titleEl = document.getElementById("overviewModalTitle");
@@ -1297,30 +2122,41 @@ function initOverviewModal() {
       badgeEl.hidden = !p.badge;
     }
     if (titleEl) titleEl.textContent = p.title;
-    if (descEl) descEl.textContent = p.desc;
+    if (descEl) {
+      descEl.textContent = formatLocaleNumerals(p.desc);
+      descEl.setAttribute("dir", getSiteLang() === "ar" ? "rtl" : "ltr");
+    }
 
+    modal.dataset.projectIdx = String(idx);
     resetProjectsDragState?.();
     modal.classList.add("open");
     document.body.style.overflow = "hidden";
     closeBtn.focus();
+    if (opts.updateRoute !== false) {
+      syncProjectRouteFn?.(base.slug || String(idx), { mode: opts.routeMode || "push" });
+    }
   }
 
-  function closeOverview() {
+  function closeOverview(opts = {}) {
+    if (!modal.classList.contains("open")) return;
     modal.classList.remove("open");
+    delete modal.dataset.projectIdx;
     document.body.style.overflow = "";
     resetProjectsDragState?.();
+    if (opts.updateRoute !== false) clearProjectRouteFn?.();
   }
 
   closeBtn.addEventListener("click", e => {
     e.preventDefault();
     closeOverview();
   });
-  backdrop.addEventListener("click", closeOverview);
+  backdrop.addEventListener("click", () => closeOverview());
   document.addEventListener("keydown", e => {
     if (e.key === "Escape" && modal.classList.contains("open")) closeOverview();
   });
 
   openOverviewModalFn = openOverview;
+  closeOverviewModalFn = closeOverview;
 }
 
 function initVideoModal() {
@@ -1415,13 +2251,331 @@ function initProjectCardClicks() {
       e.stopPropagation();
       e.preventDefault();
       openVideoModalFn?.(videoBtn.dataset.video, videoBtn.dataset.title);
+      return;
     }
+
+    // Card body click → open project details (overview) + shareable URL
+    if (e.target.closest(PROJECTS_INTERACTIVE)) return;
+    const card = e.target.closest(".project-card[data-idx]");
+    if (!card || !grid.contains(card)) return;
+    const idx = Number(card.dataset.idx);
+    if (!Number.isFinite(idx)) return;
+    openProjectDetails(idx, { routeMode: "push" });
   });
+}
+
+/* ─────────────────────────────────────────────────────────
+   PROJECT SHAREABLE URLS — #project-:slug (card deep-links)
+   Legacy /projects/:slug redirects to the matching card anchor.
+───────────────────────────────────────────────────────── */
+const PROJECT_ROUTE_RE = /(?:^|\/)projects\/([a-z0-9-]+)\/?$/i;
+const PROJECT_HASH_RE = /^#project-([a-z0-9-]+)\/?$/i;
+
+function normalizeSiteBasePath() {
+  const base = getSiteBasePath();
+  if (!base) return "";
+  return base.endsWith("/") ? base.slice(0, -1) : base;
+}
+
+function projectsSectionPath() {
+  const base = normalizeSiteBasePath();
+  return `${base}/#projects`;
+}
+
+function projectPathForSlug(slug) {
+  const base = normalizeSiteBasePath();
+  const key = encodeURIComponent(String(slug).toLowerCase());
+  // Hash anchors work on GitHub Pages without SPA path rewrites
+  return `${base}/#project-${key}`;
+}
+
+function findProjectIndexBySlug(slug) {
+  if (!slug) return -1;
+  const key = String(slug).toLowerCase();
+  return projects.findIndex((p) => String(p.slug || "").toLowerCase() === key);
+}
+
+function getProjectSlugFromHash(loc = window.location) {
+  const hash = loc.hash || "";
+  const match = hash.match(PROJECT_HASH_RE);
+  return match?.[1] ? match[1].toLowerCase() : null;
+}
+
+function getProjectSlugFromPath(loc = window.location) {
+  const path = loc.pathname || "";
+  const base = normalizeSiteBasePath();
+  const relative = base && path.startsWith(base) ? path.slice(base.length) : path;
+  const match = relative.match(PROJECT_ROUTE_RE) || path.match(PROJECT_ROUTE_RE);
+  return match?.[1] ? match[1].toLowerCase() : null;
+}
+
+function getProjectSlugFromLocation(loc = window.location) {
+  const fromHash = getProjectSlugFromHash(loc);
+  if (fromHash) return fromHash;
+
+  const fromPath = getProjectSlugFromPath(loc);
+  if (fromPath) return fromPath;
+
+  // Fallback: ?project=slug (useful for some local static servers)
+  try {
+    const q = new URLSearchParams(loc.search || "");
+    const fromQuery = q.get("project");
+    if (fromQuery) return fromQuery.toLowerCase();
+  } catch (_) { /* ignore */ }
+
+  return null;
+}
+
+function openProjectDetails(idx, opts = {}) {
+  const project = projects[idx];
+  if (!project) return false;
+  if (project.desc) {
+    openOverviewModalFn?.(idx, {
+      updateRoute: opts.updateRoute,
+      routeMode: opts.routeMode,
+    });
+    return true;
+  }
+  if (project.metrics) {
+    openMetricsModalFn?.(idx, {
+      updateRoute: opts.updateRoute,
+      routeMode: opts.routeMode,
+    });
+    return true;
+  }
+  return false;
+}
+
+function scrollToProjectsSection(behavior = "smooth") {
+  const target = document.getElementById("projects");
+  if (!target) return;
+  scrollToSection(target, behavior);
+}
+
+function scrollToProjectCard(slug, behavior = "smooth") {
+  const key = String(slug || "").toLowerCase();
+  if (!key) {
+    scrollToProjectsSection(behavior);
+    return null;
+  }
+  const card =
+    document.getElementById(`project-${key}`) ||
+    document.querySelector(`.project-card[data-slug="${key}"]`);
+  scrollToProjectsSection(behavior);
+  if (!card) return null;
+
+  const alignCard = () => {
+    const wrap = document.querySelector(".projects-scroll-wrap");
+    if (wrap) {
+      const wrapRect = wrap.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
+      const delta =
+        cardRect.left +
+        cardRect.width / 2 -
+        (wrapRect.left + wrapRect.width / 2);
+      const nextLeft = wrap.scrollLeft + delta;
+      if (typeof wrap.scrollTo === "function") {
+        wrap.scrollTo({ left: nextLeft, behavior });
+      } else {
+        wrap.scrollLeft = nextLeft;
+      }
+    } else if (typeof card.scrollIntoView === "function") {
+      card.scrollIntoView({ behavior, inline: "center", block: "nearest" });
+    }
+    card.classList.add("is-deep-linked");
+    window.setTimeout(() => card.classList.remove("is-deep-linked"), 1800);
+  };
+
+  if (behavior === "auto") alignCard();
+  else requestAnimationFrame(() => requestAnimationFrame(alignCard));
+  return card;
+}
+
+function syncProjectRoute(slug, { mode = "push" } = {}) {
+  if (!slug || mode === "none") return;
+  const normalized = String(slug).toLowerCase();
+  const url = projectPathForSlug(normalized);
+  const state = { portfolioProject: normalized };
+  const alreadyThere = getProjectSlugFromLocation() === normalized;
+  if (alreadyThere || mode === "replace") {
+    history.replaceState(state, "", url);
+    return;
+  }
+  history.pushState(state, "", url);
+}
+
+function clearProjectRoute() {
+  if (!getProjectSlugFromLocation()) return;
+  history.pushState({ portfolioProject: null }, "", projectsSectionPath());
+}
+
+function applyProjectRouteFromLocation({ scroll = true, openDetails = false, routeMode = "none" } = {}) {
+  // Migrate legacy /projects/:slug paths → #project-:slug card anchors
+  const pathSlug = getProjectSlugFromPath();
+  if (pathSlug && !getProjectSlugFromHash()) {
+    const url = projectPathForSlug(pathSlug);
+    history.replaceState({ portfolioProject: pathSlug }, "", url);
+  }
+
+  const slug = getProjectSlugFromLocation();
+  if (!slug) return false;
+
+  const idx = findProjectIndexBySlug(slug);
+  if (idx < 0) {
+    if (scroll) scrollToProjectsSection("auto");
+    history.replaceState({ portfolioProject: null }, "", projectsSectionPath());
+    return false;
+  }
+
+  if (scroll) scrollToProjectCard(slug, "auto");
+  // External / shared URLs land on the card. Detail modals stay available via card UI.
+  if (openDetails) openProjectDetails(idx, { updateRoute: true, routeMode });
+  return true;
+}
+
+function initProjectRouting() {
+  syncProjectRouteFn = syncProjectRoute;
+  clearProjectRouteFn = clearProjectRoute;
+
+  window.addEventListener("popstate", () => {
+    applyProjectRouteFromLocation({ scroll: true, openDetails: false, routeMode: "none" });
+  });
+
+  window.addEventListener("hashchange", () => {
+    if (!getProjectSlugFromHash() && (window.location.hash || "") !== "#projects") return;
+    applyProjectRouteFromLocation({ scroll: true, openDetails: false, routeMode: "none" });
+  });
+
+  // Deep link / restored pretty URL after GitHub Pages 404 fallback
+  requestAnimationFrame(() => {
+    applyProjectRouteFromLocation({
+      scroll: true,
+      openDetails: false,
+      routeMode: getProjectSlugFromLocation() ? "replace" : "none",
+    });
+  });
+}
+
+/* Projects scroller: LTR for EN, dir=rtl for AR (DOM order unchanged). */
+let projectsRtlScrollType = null;
+
+function detectRtlScrollType() {
+  if (projectsRtlScrollType) return projectsRtlScrollType;
+  if (typeof document === "undefined" || !document.body) {
+    projectsRtlScrollType = "negative";
+    return projectsRtlScrollType;
+  }
+  // Overflowing probe — tiny non-overflowing nodes mis-detect as "reverse" in Chromium.
+  const scroller = document.createElement("div");
+  const inner = document.createElement("div");
+  scroller.dir = "rtl";
+  scroller.style.cssText =
+    "position:absolute;top:-9999px;left:-9999px;width:100px;height:10px;overflow:scroll";
+  inner.style.cssText = "width:200px;height:10px";
+  scroller.appendChild(inner);
+  document.body.appendChild(scroller);
+
+  const atStart = scroller.scrollLeft;
+  scroller.scrollLeft = -1;
+  let type;
+  if (scroller.scrollLeft < 0) {
+    type = "negative"; // Chromium / WebKit / modern spec
+  } else {
+    scroller.scrollLeft = atStart > 0 ? 0 : scroller.scrollWidth;
+    const towardEnd = scroller.scrollLeft;
+    if (atStart > 0) type = "default"; // legacy: start at max, end at 0
+    else if (towardEnd > 0) type = "reverse"; // Firefox: start 0, end positive
+    else type = "negative";
+  }
+
+  document.body.removeChild(scroller);
+  projectsRtlScrollType = type;
+  return type;
+}
+
+function isProjectsScrollerRtl(wrap) {
+  if (wrap?.getAttribute("dir") === "rtl") return true;
+  if (wrap && getComputedStyle(wrap).direction === "rtl") return true;
+  return getSiteLang() === "ar";
+}
+
+/** Distance from inline-start (0) toward end (positive), both langs / engines. */
+function getProjectsScrollOffset(wrap) {
+  const max = Math.max(0, wrap.scrollWidth - wrap.clientWidth);
+  if (!isProjectsScrollerRtl(wrap)) return Math.max(0, wrap.scrollLeft);
+  const type = detectRtlScrollType();
+  const sl = wrap.scrollLeft;
+  if (type === "negative") return Math.max(0, -sl);
+  if (type === "default") return Math.max(0, max - sl);
+  return Math.max(0, sl); // reverse
+}
+
+function setProjectsScrollOffset(wrap, offset, { smooth = false } = {}) {
+  const max = Math.max(0, wrap.scrollWidth - wrap.clientWidth);
+  const clamped = Math.max(0, Math.min(offset, max));
+  let left = clamped;
+  if (isProjectsScrollerRtl(wrap)) {
+    const type = detectRtlScrollType();
+    if (type === "negative") left = -clamped;
+    else if (type === "default") left = max - clamped;
+    else left = clamped;
+  }
+  const prevBeh = wrap.style.scrollBehavior;
+  wrap.style.scrollBehavior = smooth ? "smooth" : "auto";
+  wrap.scrollLeft = left;
+  if (!smooth) wrap.style.scrollBehavior = prevBeh;
+  else {
+    // Restore after the smooth scroll settles enough for snap
+    clearTimeout(wrap._projectsScrollBehTimer);
+    wrap._projectsScrollBehTimer = setTimeout(() => {
+      wrap.style.scrollBehavior = prevBeh;
+    }, 450);
+  }
+}
+
+function scrollProjectsToStart(wrap) {
+  if (!wrap) return;
+  setProjectsScrollOffset(wrap, 0, { smooth: false });
+}
+
+/** Positive logicalDelta moves toward later projects (inline-end). */
+function scrollProjectsByLogical(wrap, logicalDelta, { smooth = true } = {}) {
+  if (!logicalDelta) return;
+  // Physical scrollBy is engine-stable: positive left moves content left.
+  // LTR end = +delta; RTL end (content sits to the left) = -delta.
+  const physical = isProjectsScrollerRtl(wrap) ? -logicalDelta : logicalDelta;
+  const prevBeh = wrap.style.scrollBehavior;
+  wrap.style.scrollBehavior = smooth ? "smooth" : "auto";
+  wrap.scrollBy({ left: physical, behavior: smooth ? "smooth" : "auto" });
+  if (!smooth) wrap.style.scrollBehavior = prevBeh;
+  else {
+    clearTimeout(wrap._projectsScrollBehTimer);
+    wrap._projectsScrollBehTimer = setTimeout(() => {
+      wrap.style.scrollBehavior = prevBeh;
+    }, 450);
+  }
+}
+
+function syncProjectsScrollDir(wrap = document.querySelector(".projects-scroll-wrap")) {
+  if (!wrap) return;
+  const rtl = getSiteLang() === "ar";
+  wrap.setAttribute("dir", rtl ? "rtl" : "ltr");
+  wrap.setAttribute("data-scroll-dir", rtl ? "rtl" : "ltr");
+  wrap.setAttribute("aria-label", tt("projects.title", "Selected Work"));
+  scrollProjectsToStart(wrap);
+}
+
+/** Physical delta: positive moves content left (same as Element.scrollBy left). */
+function scrollProjectsByPhysical(wrap, dx) {
+  if (!dx) return;
+  wrap.scrollBy({ left: dx, behavior: "auto" });
 }
 
 function initProjectsDrag() {
   const wrap = document.querySelector(".projects-scroll-wrap");
   if (!wrap) return;
+
+  syncProjectsScrollDir(wrap);
 
   const DRAG_THRESHOLD = 6;
   const FRICTION = 0.92;
@@ -1431,18 +2585,12 @@ function initProjectsDrag() {
   let pointerActive = false;
   let dragging = false;
   let startX = 0;
-  let scrollLeft = 0;
   let lastX = 0;
   let lastTime = 0;
   let velocity = 0;
   let momentumId = null;
 
   const isInteractive = target => target.closest(PROJECTS_INTERACTIVE);
-
-  const clampScroll = () => {
-    const max = Math.max(0, wrap.scrollWidth - wrap.clientWidth);
-    wrap.scrollLeft = Math.max(0, Math.min(wrap.scrollLeft, max));
-  };
 
   const stopMomentum = () => {
     if (momentumId) {
@@ -1456,9 +2604,9 @@ function initProjectsDrag() {
       momentumId = null;
       return;
     }
-    wrap.scrollLeft -= velocity;
+    // velocity > 0 when pointer moved right → content follows → physical scrollBy left negative
+    scrollProjectsByPhysical(wrap, -velocity);
     velocity *= FRICTION;
-    clampScroll();
     if (Math.abs(velocity) >= MIN_VELOCITY) {
       momentumId = requestAnimationFrame(runMomentum);
     } else {
@@ -1486,8 +2634,8 @@ function initProjectsDrag() {
   const onPointerMove = e => {
     if (!pointerActive) return;
 
-    const dx = e.clientX - startX;
-    if (!dragging && Math.abs(dx) > DRAG_THRESHOLD) {
+    const dxFromStart = e.clientX - startX;
+    if (!dragging && Math.abs(dxFromStart) > DRAG_THRESHOLD) {
       dragging = true;
       wrap.classList.add("is-dragging");
       lastX = e.clientX;
@@ -1500,14 +2648,15 @@ function initProjectsDrag() {
 
     const now = performance.now();
     const dt = now - lastTime;
+    const stepX = e.clientX - lastX;
     if (dt > 0) {
-      velocity = (e.clientX - lastX) / dt * 16;
-      lastX = e.clientX;
+      velocity = stepX / dt * 16;
       lastTime = now;
     }
+    lastX = e.clientX;
 
-    wrap.scrollLeft = scrollLeft - dx;
-    clampScroll();
+    // Finger-follow via physical scrollBy — correct for LTR and RTL scrollLeft modes
+    scrollProjectsByPhysical(wrap, -stepX);
   };
 
   const onPointerEnd = () => {
@@ -1530,7 +2679,6 @@ function initProjectsDrag() {
     pointerActive = true;
     dragging = false;
     startX = e.clientX;
-    scrollLeft = wrap.scrollLeft;
     lastX = e.clientX;
     lastTime = performance.now();
     velocity = 0;
@@ -1540,10 +2688,34 @@ function initProjectsDrag() {
     document.addEventListener("pointercancel", onPointerEnd);
   });
 
+  // Native wheel/trackpad respect dir=rtl; only cancel momentum on horizontal pans.
+  // Arrow keys: logical step — End / forward = toward later cards.
   wrap.addEventListener("wheel", e => {
     if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
     stopMomentum();
   }, { passive: true });
+
+  wrap.addEventListener("keydown", e => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    const rtl = isProjectsScrollerRtl(wrap);
+    const card = wrap.querySelector(".project-card");
+    const step = card ? card.getBoundingClientRect().width + 24 : Math.min(320, wrap.clientWidth * 0.8);
+    // Logical next (later project): EN → ArrowRight; AR → ArrowLeft (toward inline-end)
+    const goNext =
+      (e.key === "ArrowRight" && !rtl) ||
+      (e.key === "ArrowLeft" && rtl);
+    const goPrev =
+      (e.key === "ArrowLeft" && !rtl) ||
+      (e.key === "ArrowRight" && rtl);
+    if (!goNext && !goPrev) return;
+    e.preventDefault();
+    stopMomentum();
+    scrollProjectsByLogical(wrap, goNext ? step : -step, { smooth: true });
+  });
+
+  if (!wrap.hasAttribute("tabindex")) wrap.setAttribute("tabindex", "0");
+  wrap.setAttribute("role", "region");
+  wrap.setAttribute("aria-label", tt("projects.title", "Selected Work"));
 }
 
 function initProjectsScrollHint() {
@@ -1567,7 +2739,7 @@ function initProjectsScrollHint() {
   };
 
   const onScroll = () => {
-    if (wrap.scrollLeft > 6) dismiss();
+    if (getProjectsScrollOffset(wrap) > 6) dismiss();
   };
 
   const refresh = () => {
@@ -1599,6 +2771,9 @@ function initProjectsScrollHint() {
   refresh();
   mobileMq.addEventListener("change", refresh);
   window.addEventListener("resize", refresh, { passive: true });
+  if (window.PortfolioI18n && typeof window.PortfolioI18n.onChange === "function") {
+    window.PortfolioI18n.onChange(refresh);
+  }
 }
 
 /* ─────────────────────────────────────────────────────────
@@ -1612,6 +2787,7 @@ const VISITOR_ID_RE =
 const VISITOR_API_FALLBACK = "https://anura-portfolio.manar-anura.workers.dev";
 let visitorCountRequest = null;
 let visitorCountBootstrapped = false;
+let lastVisitorCount = null;
 
 function createAnonymousVisitorId() {
   if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
@@ -1658,8 +2834,64 @@ function getOrCreateVisitorId() {
   return id;
 }
 
+function getSiteLang() {
+  return document.documentElement.getAttribute("data-lang") === "ar" ? "ar" : "en";
+}
+
 function formatVisitorCount(n) {
-  return Number(n).toLocaleString("en-US");
+  const num = Math.round(Number(n));
+  if (!Number.isFinite(num)) return String(n ?? "");
+  if (getSiteLang() === "ar") return formatLocaleNumerals(String(num));
+  return num.toLocaleString("en-US");
+}
+
+function formatAboutStatValue(target, suffix = "") {
+  return formatLocaleNumerals(`${target}${suffix}`);
+}
+
+let aboutStatsPlayed = false;
+
+function refreshAboutStatsNumerals() {
+  const root = document.getElementById("aboutStats");
+  if (!root) return;
+  root.querySelectorAll(".stat-num[data-target]").forEach((el) => {
+    const target = Math.floor(Number(el.dataset.target));
+    const suffix = el.dataset.suffix || "";
+    if (!Number.isFinite(target)) return;
+    el.textContent = formatAboutStatValue(aboutStatsPlayed ? target : 0, suffix);
+  });
+}
+
+function visitorLabelFor(n) {
+  const count = Math.round(Number(n));
+  if (getSiteLang() === "ar") {
+    // 1–10: زوار · 11+: زائر
+    if (count >= 1 && count <= 10) return "زوار";
+    return "زائر";
+  }
+  return count === 1 ? tt("hero.visitor", "visitor") : tt("hero.visitors", "visitors");
+}
+
+function refreshHeroVisitorBadge({ animate = false } = {}) {
+  const el = document.getElementById("heroVisitorCount");
+  const cluster = document.getElementById("heroVisitorCluster");
+  const labelEl = document.getElementById("heroVisitorLabel");
+  if (lastVisitorCount == null || !el || !cluster) return;
+
+  const label = visitorLabelFor(lastVisitorCount);
+  const formatted = formatVisitorCount(lastVisitorCount);
+  if (labelEl) labelEl.textContent = label;
+  cluster.setAttribute(
+    "aria-label",
+    tt("hero.visitorsAria", "{n} {label}", { n: formatted, label })
+  );
+
+  if (cluster.hidden) return;
+  if (animate) {
+    animateVisitorCount(el, lastVisitorCount);
+  } else {
+    el.textContent = formatted;
+  }
 }
 
 function easeOutQuint(t) {
@@ -1672,8 +2904,6 @@ function animateVisitorCount(el, target) {
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const formatted = formatVisitorCount(target);
-  el.hidden = false;
-  el.removeAttribute("aria-hidden");
   el.textContent = formatted;
   // Measure after unhiding so min-width is real and the badge does not jump.
   el.style.minWidth = `${Math.max(el.offsetWidth, 1)}px`;
@@ -1683,7 +2913,7 @@ function animateVisitorCount(el, target) {
     return;
   }
 
-  el.textContent = "0";
+  el.textContent = formatVisitorCount(0);
   const duration = Math.min(1500, Math.max(1000, 850 + Math.log10(target + 1) * 220));
   const start = performance.now();
   let lastShown = -1;
@@ -1738,7 +2968,8 @@ async function fetchVisitorCount(visitorId) {
 function initHeroVisitorCount() {
   if (visitorCountBootstrapped) return;
   const el = document.getElementById("heroVisitorCount");
-  if (!el) return;
+  const cluster = document.getElementById("heroVisitorCluster");
+  if (!el || !cluster) return;
 
   const visitorId = getOrCreateVisitorId();
   if (!visitorId) return;
@@ -1750,19 +2981,402 @@ function initHeroVisitorCount() {
       visitorCountBootstrapped = false;
       return;
     }
-    el.setAttribute("aria-label", `${formatVisitorCount(count)} unique visitors`);
-    animateVisitorCount(el, count);
+    lastVisitorCount = Number(count);
+    cluster.hidden = false;
+    cluster.removeAttribute("aria-hidden");
+    refreshHeroVisitorBadge({ animate: true });
   });
 }
 
+/* ─────────────────────────────────────────────────────────
+   ABOUT STATS — viewport count-up for owner-provided totals
+   English-only labels (portfolio About section stays LTR).
+───────────────────────────────────────────────────────── */
+function animateAboutStat(el, target, suffix) {
+  const prefersReduced =
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const endLabel = formatAboutStatValue(target, suffix);
+
+  if (prefersReduced || target <= 0) {
+    el.textContent = endLabel;
+    return;
+  }
+
+  // Reserve width to avoid layout shift while digits change.
+  el.textContent = endLabel;
+  el.style.minWidth = `${el.offsetWidth}px`;
+  el.textContent = formatAboutStatValue(0, suffix);
+
+  const duration = Math.min(1500, Math.max(1000, 850 + Math.log10(target + 1) * 220));
+  const start = performance.now();
+  let lastShown = -1;
+
+  const tick = (now) => {
+    const t = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - t, 5);
+    const value = Math.round(eased * target);
+    if (value !== lastShown) {
+      lastShown = value;
+      el.textContent = formatAboutStatValue(value, suffix);
+    }
+    if (t < 1) requestAnimationFrame(tick);
+    else el.textContent = endLabel;
+  };
+
+  requestAnimationFrame(tick);
+}
+
+function initAboutStats() {
+  const root = document.getElementById("aboutStats");
+  if (!root) return;
+
+  const nums = Array.from(root.querySelectorAll(".stat-num[data-target]"));
+  if (!nums.length) return;
+
+  nums.forEach((el) => {
+    const suffix = el.dataset.suffix || "";
+    el.textContent = formatAboutStatValue(0, suffix);
+  });
+
+  const play = () => {
+    if (aboutStatsPlayed) return;
+    aboutStatsPlayed = true;
+    nums.forEach((el) => {
+      const target = Number(el.dataset.target);
+      const suffix = el.dataset.suffix || "";
+      if (!Number.isFinite(target)) return;
+      animateAboutStat(el, Math.floor(target), suffix);
+    });
+  };
+
+  if (typeof IntersectionObserver !== "function") {
+    play();
+  } else {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          play();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.35 }
+    );
+    observer.observe(root);
+  }
+}
+
+/* ─────────────────────────────────────────────────────────
+   ABOUT — Currently Exploring tags (from highlights-data)
+───────────────────────────────────────────────────────── */
+function renderHighlights() {
+  const data = window.PortfolioHighlights;
+  const tagsRoot = document.getElementById("highlightsTags");
+  if (!data || !tagsRoot) return;
+
+  tagsRoot.innerHTML = (data.exploring?.tags || [])
+    .map((tag) => {
+      const label = tt(tag.labelKey, tag.labelKey);
+      return `<li><span class="highlights-tag" data-i18n="${tag.labelKey}">${label}</span></li>`;
+    })
+    .join("");
+}
+
+/* ─────────────────────────────────────────────────────────
+   CERTIFICATIONS — compact cards + details modal
+───────────────────────────────────────────────────────── */
+const CERT_GROUP_ORDER = ["professional", "training", "courses"];
+const CERT_GROUP_FALLBACKS = {
+  professional: "Professional Certifications",
+  training: "Training Programs",
+  courses: "Individual Courses",
+};
+
+function certLocaleText(field, opts = {}) {
+  if (!field) return "";
+  let text;
+  if (typeof field === "string") {
+    text = field;
+  } else {
+    const lang = getSiteLang();
+    // Date fields always format from the English canonical value
+    if (opts.asDate) text = field.en || field[lang] || "";
+    else text = field[lang] || field.en || "";
+  }
+  if (opts.asDate) return formatPortfolioDate(text);
+  if (opts.datesInText) return formatDatesInText(text);
+  return text;
+}
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function getCertById(id) {
+  return (window.PortfolioCerts || []).find((c) => c.id === id) || null;
+}
+
+function renderCertCard(cert) {
+  const lang = getSiteLang();
+  const issuer = certLocaleText(cert.cardIssuer || cert.issuer);
+  const title = certLocaleText(cert.cardTitle || cert.title);
+  const hasLogo = Boolean(cert.logo);
+  const classes = [
+    "cert-item",
+    hasLogo ? "cert-item--badge" : "",
+    cert.logoWide ? "cert-item--wide-logo" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const aria = tt("certs.detailsAria", `View details: ${title}`, { title });
+  const size = cert.badgeSize || 80;
+  const logoClass = cert.logoWide ? "cert-badge-img cert-badge-img--wide" : "cert-badge-img";
+  const logo = hasLogo
+    ? `<img class="${logoClass}" src="${escapeHtml(cert.logo)}" alt="${escapeHtml(cert.logoAlt || issuer)}" width="${size}" height="${Math.round(size * (cert.logoWide ? 0.54 : 1))}" loading="lazy" decoding="async" />`
+    : "";
+
+  return `<button type="button" class="${classes}" data-cert-id="${escapeHtml(cert.id)}" dir="${lang === "ar" ? "rtl" : "ltr"}" aria-label="${escapeHtml(aria)}">
+    ${logo}
+    <span class="cert-issuer">${escapeHtml(issuer)}</span>
+    <span class="cert-name">${escapeHtml(title)}</span>
+  </button>`;
+}
+
+function renderCerts() {
+  const root = document.getElementById("certsRoot");
+  const row = document.querySelector(".certs-row");
+  const certs = window.PortfolioCerts;
+  if (!root || !Array.isArray(certs)) return;
+
+  const lang = getSiteLang();
+  const dir = lang === "ar" ? "rtl" : "ltr";
+  root.setAttribute("dir", dir);
+  if (row) row.setAttribute("dir", dir);
+
+  const groups = CERT_GROUP_ORDER.map((group) => {
+    const items = certs.filter((c) => c.group === group);
+    if (!items.length) return "";
+    const heading = tt(`certs.group.${group}`, CERT_GROUP_FALLBACKS[group] || group);
+    return `<div class="certs-group" data-group="${group}" dir="${dir}">
+      <h4 class="certs-group-title">${escapeHtml(heading)}</h4>
+      <div class="certs-list">
+        ${items.map(renderCertCard).join("")}
+      </div>
+    </div>`;
+  }).join("");
+
+  root.innerHTML = groups;
+}
+
+function buildCertModalMeta(cert) {
+  const fields = [
+    ["collaboration", cert.collaboration],
+    ["cohort", cert.cohort],
+    ["period", cert.period, { asDate: true }],
+    ["hours", cert.hours],
+    ["duration", cert.duration],
+    ["format", cert.format],
+    ["language", cert.language],
+    ["platform", cert.platform],
+    ["level", cert.level],
+    ["structure", cert.structure],
+    ["estimated", cert.estimated],
+    ["prerequisites", cert.prerequisites],
+  ];
+  const rows = fields
+    .map(([key, value, opts]) => {
+      const text = certLocaleText(value, opts);
+      if (!text) return "";
+      const label = tt(`certs.field.${key}`, key);
+      const ddAttrs = opts?.asDate ? ' dir="ltr" class="cert-date"' : "";
+      return `<div class="cert-modal-meta-item">
+        <dt>${escapeHtml(label)}</dt>
+        <dd${ddAttrs}>${escapeHtml(text)}</dd>
+      </div>`;
+    })
+    .filter(Boolean)
+    .join("");
+  return rows ? `<dl class="cert-modal-meta">${rows}</dl>` : "";
+}
+
+function buildCertModalList(titleKey, fallback, items, customTitle, opts = {}) {
+  if (!Array.isArray(items) || !items.length) return "";
+  const title = customTitle ? certLocaleText(customTitle) : tt(titleKey, fallback);
+  if (!title) return "";
+  const lis = items
+    .map((item) => {
+      const text = certLocaleText(item, opts);
+      return text ? `<li>${escapeHtml(text)}</li>` : "";
+    })
+    .filter(Boolean)
+    .join("");
+  if (!lis) return "";
+  return `<div class="cert-modal-section">
+    <h3 class="cert-modal-section-title">${escapeHtml(title)}</h3>
+    <ul class="cert-modal-list">${lis}</ul>
+  </div>`;
+}
+
+function buildCertModalBody(cert) {
+  const type = certLocaleText(cert.type);
+  const status = certLocaleText(cert.status);
+  const description = certLocaleText(cert.description);
+  const outcome = certLocaleText(cert.outcome);
+
+  const chips = [
+    type ? `<span class="cert-modal-chip">${escapeHtml(type)}</span>` : "",
+    status ? `<span class="cert-modal-chip is-status">${escapeHtml(status)}</span>` : "",
+  ]
+    .filter(Boolean)
+    .join("");
+
+  const actions = [];
+  if (cert.link?.url) {
+    actions.push(
+      `<a class="cert-modal-link" href="${escapeHtml(cert.link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(certLocaleText(cert.link.label))}</a>`
+    );
+  }
+  if (cert.official?.url) {
+    actions.push(
+      `<a class="cert-modal-link cert-modal-link--ghost" href="${escapeHtml(cert.official.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(certLocaleText(cert.official.label))}</a>`
+    );
+  }
+
+  return [
+    chips ? `<div class="cert-modal-chips">${chips}</div>` : "",
+    description ? `<p class="cert-modal-desc">${escapeHtml(description)}</p>` : "",
+    buildCertModalMeta(cert),
+    buildCertModalList("certs.section.modules", "Training Modules", cert.modules, null, { datesInText: true }),
+    buildCertModalList("certs.section.topics", "Key Topics", cert.topics, cert.topicsTitle),
+    buildCertModalList("certs.section.learned", "What I Learned", cert.learned),
+    outcome
+      ? `<div class="cert-modal-section">
+          <h3 class="cert-modal-section-title">${escapeHtml(tt("certs.field.outcome", "Outcome"))}</h3>
+          <p class="cert-modal-desc">${escapeHtml(outcome)}</p>
+        </div>`
+      : "",
+    actions.length ? `<div class="cert-modal-actions">${actions.join("")}</div>` : "",
+  ]
+    .filter(Boolean)
+    .join("");
+}
+
+function initCertModal() {
+  const modal = document.getElementById("certModal");
+  const closeBtn = document.getElementById("certModalClose");
+  const backdrop = document.getElementById("certModalBackdrop");
+  const body = document.getElementById("certModalBody");
+  const logoEl = document.getElementById("certModalLogo");
+  const issuerEl = document.getElementById("certModalIssuer");
+  const titleEl = document.getElementById("certModalTitle");
+  const root = document.getElementById("certsRoot");
+  if (!modal || !closeBtn || !backdrop || !body || !root) return;
+
+  function openCert(id) {
+    const cert = getCertById(id);
+    if (!cert) return;
+    const lang = getSiteLang();
+    const issuer = certLocaleText(cert.issuer);
+    const title = certLocaleText(cert.title);
+
+    modal.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+    modal.dataset.certId = cert.id;
+
+    if (issuerEl) issuerEl.textContent = issuer;
+    if (titleEl) titleEl.textContent = title;
+
+    if (logoEl) {
+      if (cert.logo) {
+        logoEl.src = cert.logo;
+        logoEl.alt = cert.logoAlt || issuer;
+        logoEl.hidden = false;
+        logoEl.classList.toggle("cert-modal-logo--wide", Boolean(cert.logoWide));
+      } else {
+        logoEl.removeAttribute("src");
+        logoEl.alt = "";
+        logoEl.hidden = true;
+        logoEl.classList.remove("cert-modal-logo--wide");
+      }
+    }
+
+    body.innerHTML = buildCertModalBody(cert);
+    body.scrollTop = 0;
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    closeBtn.focus();
+  }
+
+  function closeCert() {
+    if (!modal.classList.contains("open")) return;
+    modal.classList.remove("open");
+    delete modal.dataset.certId;
+    document.body.style.overflow = "";
+  }
+
+  root.addEventListener("click", (e) => {
+    const card = e.target.closest("[data-cert-id]");
+    if (!card || !root.contains(card)) return;
+    e.preventDefault();
+    openCert(card.dataset.certId);
+  });
+
+  closeBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    closeCert();
+  });
+  backdrop.addEventListener("click", closeCert);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal.classList.contains("open")) closeCert();
+  });
+
+  openCertModalFn = openCert;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  if (window.PortfolioI18n) {
+    window.PortfolioI18n.init();
+    window.PortfolioI18n.onChange(() => {
+      renderProjects();
+      renderCerts();
+      syncProjectsScrollDir();
+      // Refresh visitor numerals + plural label without re-counting
+      refreshHeroVisitorBadge({ animate: false });
+      refreshAboutStatsNumerals();
+
+      const metricsModal = document.getElementById("metricsModal");
+      if (metricsModal?.classList.contains("open") && metricsModal.dataset.projectIdx != null) {
+        openMetricsModalFn?.(Number(metricsModal.dataset.projectIdx), {
+          preserveTab: true,
+          updateRoute: false,
+        });
+      }
+      const overviewModal = document.getElementById("overviewModal");
+      if (overviewModal?.classList.contains("open") && overviewModal.dataset.projectIdx != null) {
+        openOverviewModalFn?.(Number(overviewModal.dataset.projectIdx), { updateRoute: false });
+      }
+      const certModal = document.getElementById("certModal");
+      if (certModal?.classList.contains("open") && certModal.dataset.certId) {
+        openCertModalFn?.(certModal.dataset.certId);
+      }
+    });
+  }
+
+  renderHighlights();
   initThemeToggle();
   renderProjects();
+  renderCerts();
+  initCertModal();
   initNavbar();
   initMobileMenu();
   initMorphTicker();
   initHeroReveal();
   initHeroVisitorCount();
+  initAboutStats();
   initContactHeadline();
   initProjectsDrag();
   initProjectsScrollHint();
@@ -1770,6 +3384,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initOverviewModal();
   initVideoModal();
   initProjectCardClicks();
+  initProjectRouting();
   fixProjectsHashScroll();
 
   requestAnimationFrame(() => {

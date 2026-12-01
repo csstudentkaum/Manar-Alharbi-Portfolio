@@ -1,16 +1,49 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <script>
     (function () {
+      /* Root-relative <base> so /projects/:slug deep links still load CSS/JS/assets */
+      try {
+        var baseMatch = location.pathname.match(/^(.*?\/Manar-Alharbi-Portfolio)(?=\/|$)/);
+        var baseHref = baseMatch
+          ? location.origin + baseMatch[1] + '/'
+          : location.origin + '/';
+        var baseEl = document.createElement('base');
+        baseEl.href = baseHref;
+        document.head.insertBefore(baseEl, document.head.firstChild);
+      } catch (e) { /* ignore */ }
+
       try {
         var theme = localStorage.getItem('theme');
         document.documentElement.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'dark');
       }
+      try {
+        var lang = localStorage.getItem('portfolio-lang');
+        lang = lang === 'ar' ? 'ar' : 'en';
+        document.documentElement.setAttribute('lang', lang);
+        document.documentElement.setAttribute('data-lang', lang);
+        document.documentElement.setAttribute('dir', 'ltr');
+      } catch (e) {
+        document.documentElement.setAttribute('lang', 'en');
+        document.documentElement.setAttribute('data-lang', 'en');
+        document.documentElement.setAttribute('dir', 'ltr');
+      }
+      /* GitHub Pages SPA fallback: restore /projects/:slug after 404.html redirect */
+      try {
+        var redir = sessionStorage.getItem('portfolio:redirect');
+        if (redir) {
+          sessionStorage.removeItem('portfolio:redirect');
+          var pathBaseMatch = location.pathname.match(/^(.*?\/Manar-Alharbi-Portfolio)(?=\/|$)/);
+          var pathBase = pathBaseMatch ? pathBaseMatch[1] : '';
+          if (redir.charAt(0) !== '/') redir = '/' + redir;
+          history.replaceState(null, '', pathBase + redir);
+        }
+      } catch (e) { /* private browsing */ }
     })();
   </script>
   <title>Manar Alharbi — Portfolio</title>
@@ -50,34 +83,50 @@
       });
     })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=visitor2" />
-  <link rel="stylesheet" href="anura/anura.css?v=hybrid57" />
+  <link rel="preload" href="fonts/geist/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/geist/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/thmanyah/sans/thmanyahsans-Regular.woff2?v=thmanyah-ot1" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/thmanyah/sans/thmanyahsans-Medium.woff2?v=thmanyah-ot1" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/thmanyah/serif-display/thmanyahserifdisplay-Light.woff2?v=thmanyah-hero2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/thmanyah/serif-display/thmanyahserifdisplay-Regular.woff2?v=thmanyah-hero2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/thmanyah/serif-display/thmanyahserifdisplay-Medium.woff2?v=thmanyah-hero2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/thmanyah/serif-display/thmanyahserifdisplay-Bold.woff2?v=thmanyah-hero2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/thmanyah/serif-display/thmanyahserifdisplay-Black.woff2?v=thmanyah-hero2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/thmanyah/serif-text/thmanyahseriftext-Light.woff2?v=thmanyah-ot1" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/thmanyah/serif-text/thmanyahseriftext-Regular.woff2?v=thmanyah-ot1" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/thmanyah/serif-text/thmanyahseriftext-Medium.woff2?v=thmanyah-ot1" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css?v=date-format1" />
+  <link rel="stylesheet" href="anura/anura.css?v=anura-no-flash1" />
 </head>
 <body>
+  <div id="site">
 
   <!-- ═══════════════════════════ NAV ═══════════════════════════ -->
   <nav id="navbar">
     <div class="nav-inner">
-      <a href="#hero" class="nav-logo" aria-label="Manar Alharbi — Home">
+      <a href="#hero" class="nav-logo" data-i18n-aria="nav.home" aria-label="Manar Alharbi — Home">
         <img class="logo-mark logo-img logo-img--dark" src="assets/logo-dark.png" alt="Manar Alharbi" width="43" height="26" decoding="async" />
         <img class="logo-mark logo-img logo-img--light" src="assets/logo-light.png" alt="" width="43" height="26" decoding="async" aria-hidden="true" />
       </a>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#stack">Skills</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#certs" data-i18n="nav.certs">Certifications</a></li>
+        <li><a href="#stack" data-i18n="nav.skills">Skills</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
       </ul>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
-        <svg class="theme-icon theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="theme-icon theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-      </button>
-      <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileDrawer">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="nav-controls">
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch to Arabic" aria-pressed="false">
+          <span class="lang-toggle-label">ع</span>
+        </button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
+          <svg class="theme-icon theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="theme-icon theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <button class="hamburger" id="hamburger" type="button" data-i18n-aria="nav.menu" aria-label="Menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </nav>
 
@@ -93,110 +142,116 @@
       <div class="hero-float hero-float-2"></div>
     </div>
 
+    <!-- Neural network sphere (Canvas 2D) — behind content, pointer-events none -->
+    <canvas id="neuralHeroCanvas" class="neural-hero-canvas" aria-hidden="true"></canvas>
+
     <div class="hero-inner">
       <p class="hero-greeting reveal">
         <span class="hero-greeting-pill">
-          <span class="hero-visitor-count" id="heroVisitorCount" hidden aria-hidden="true">0</span>
-          <span class="hero-smile" aria-hidden="true">
-            <span class="smile-eye smile-eye-left"><span class="smile-pupil"></span></span>
-            <span class="smile-eye smile-eye-right"><span class="smile-pupil"></span></span>
+          <span class="hero-visitor-cluster" id="heroVisitorCluster" hidden>
+            <span class="hero-visitor" aria-hidden="true">
+              <span class="hero-visitor-count" id="heroVisitorCount">0</span>
+              <span class="hero-visitor-label" id="heroVisitorLabel" data-i18n="hero.visitors">visitors</span>
+            </span>
+            <span class="hero-greeting-divider" aria-hidden="true"></span>
           </span>
-          Hi, I'm <span class="hero-name">Manar Alharbi</span>
+          <span class="hero-greeting-text" data-i18n="hero.greetingHtml" data-i18n-html>Hi, I'm <span class="hero-name">Manar Alharbi</span></span>
         </span>
       </p>
 
-      <div class="morph-wrap reveal">
-        <span class="morph-static">Building software that</span>
-        <div class="morph-ticker-clip">
-          <div class="morph-ticker" id="morphTicker">
-            <span>solves.</span>
-            <span>learns.</span>
-            <span>delivers.</span>
-            <span>scales.</span>
-            <span>matters.</span>
-          </div>
-        </div>
-      </div>
-
-      <p class="hero-descriptor reveal">I design and develop intelligent systems, AI-powered solutions, and production-ready applications that solve real-world problems.</p>
-
       <div class="hero-actions reveal">
         <a href="#projects" class="btn btn-primary">
-          View Work
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          <span data-i18n="hero.viewWork">View my work</span>
         </a>
-        <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+        <a href="#contact" class="btn btn-ghost" data-i18n="hero.getInTouch">Get in Touch</a>
       </div>
     </div>
 
     <!-- Scroll indicator -->
     <div class="hero-scroll-indicator">
       <div class="scroll-line" aria-hidden="true"></div>
-      <span>scroll</span>
+      <span data-i18n="hero.scroll">SCROLL</span>
     </div>
   </section>
 
   <!-- ═══════════════════════════ ABOUT ═══════════════════════════ -->
   <section id="about" class="section">
     <div class="container">
-      <div class="section-label reveal">01 — About</div>
       <div class="about-grid">
         <div class="about-text reveal">
-          <h2 class="section-title">About Me</h2>
-          <p class="about-intro">
-            I'm a Computer Science graduate from King Abdulaziz University
-            with a focus on Artificial Intelligence.
-          </p>
-          <p>
-            I enjoy building intelligent systems and modern applications that solve real-world
-            problems. My experience spans AI, computer vision, mobile development, and web applications.
-          </p>
-          <p>
-            Through academic projects and industry training at Saudia Air Transport Company,
-            I've worked on developing AI solutions, mobile apps, and production-ready software
-            using modern technologies.
-          </p>
-          <p>
-            I'm particularly interested in applying AI and software engineering to create
-            practical solutions in healthcare, accessibility, and everyday life.
+          <div class="section-label" data-i18n="about.label">01 — About</div>
+          <h2 class="section-title" data-i18n="about.title">About Me</h2>
+          <p class="about-intro" data-i18n="about.p1">A Computer Science graduate from King Abdulaziz University, specializing in Artificial Intelligence, with interests spanning Artificial Intelligence, Data Science, and Software Engineering.</p>
+          <p data-i18n="about.p2">My technical interests include Machine Learning, Deep Learning, Computer Vision, Natural Language Processing, and Large Language Models, alongside web and mobile application development. I am interested in the full software development lifecycle, from requirements analysis and system design to implementation, testing, and evaluation.</p>
+          <p data-i18n="about.p3">Through my training at SAUDIA Airlines and academic projects, I gained experience in software development, as well as developing and evaluating Machine Learning and Deep Learning models for various tasks, including medical image classification, emergency incident detection, and Arabic sentiment analysis.</p>
+          <p data-i18n="about.p4">I aspire to further develop my expertise in Artificial Intelligence, Data Science, and Software Engineering, applying my technical knowledge to build innovative, practical solutions with meaningful impact.</p>
+
+          <div class="about-exploring" id="aboutExploring">
+            <h3 class="about-exploring-title highlights-exploring-title" data-i18n="highlights.exploringTitle">Currently Exploring</h3>
+            <ul
+              class="highlights-tags"
+              id="highlightsTags"
+              data-i18n-aria="highlights.exploringAria"
+              aria-label="Topics currently being explored"
+            >
+              <!-- Tags injected by script.js -->
+            </ul>
+          </div>
+
+          <div class="about-stats" id="aboutStats" data-i18n-aria="about.statsAria" aria-label="Professional statistics">
+            <div class="stat">
+              <span class="stat-num" data-target="11" data-suffix="+">0+</span>
+              <span class="stat-label" data-i18n="about.stat.projects">Projects</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num" data-target="21" data-suffix="+">0+</span>
+              <span class="stat-label" data-i18n="about.stat.certs">Certifications</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num" data-target="4" data-suffix="+">0+</span>
+              <span class="stat-label" data-i18n="about.stat.volunteer">Volunteer Experiences</span>
+            </div>
+          </div>
+          <p class="about-stats-note" data-i18n="about.statsNoteHtml" data-i18n-html>
+            Selected highlights only —
+            <a href="https://www.linkedin.com/in/manar-alharbiii" target="_blank" rel="noopener noreferrer">view the full profile on LinkedIn</a>.
           </p>
         </div>
         <div class="about-aside reveal">
           <div class="about-card-stack">
             <div class="about-info-card">
               <img
-              class="education-logo"
-              src="assets/kau.png"
-              alt="King Abdulaziz University"
-              width="60"
-              height="60"
-              loading="lazy"
-              decoding="async"
-            />
-          
-              <span class="info-label">Education</span>
-              <span class="info-date">Jan 2021 — Jun 2026</span>
-              <span class="info-value">B.Sc. Computer Science</span>
-              <span class="info-sub">King Abdulaziz University</span>
+                class="education-logo"
+                src="assets/kau.png"
+                alt="King Abdulaziz University"
+                width="60"
+                height="60"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="about-info-body">
+                <span class="info-label" data-i18n="about.education">Education</span>
+                <span class="info-date" data-i18n="about.eduDate" dir="ltr">January 2021 – June 2026</span>
+                <span class="info-value" data-i18n="about.eduDegree">B.Sc. Computer Science</span>
+                <span class="info-sub" data-i18n="about.eduSchool">King Abdulaziz University</span>
+              </div>
             </div>
             <div class="about-info-card">
               <img
-  class="logog"
-  src="assets/saudia.png"
-  alt="SAUDIA"
-  width="75"
-  height="75"
-  loading="lazy"
-  decoding="async"
-/>
-              <span class="info-label">Experience</span>
-              <span class="info-date">Jun 2025 — Jul 2025</span>
-              <span class="info-value">Cooperative Trainee </span>
-              <span class="info-sub">Digital Products &amp; Services<br>Saudia Air Transport Company</span>
-            </div>
-            <div class="about-info-card">
-              <span class="info-value">Focus Areas</span>
-              <span class="info-sub">Computer Vision · Software Engineering · Mobile Development</span>
+                class="logog"
+                src="assets/saudia.png"
+                alt="SAUDIA"
+                width="75"
+                height="75"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="about-info-body">
+                <span class="info-label" data-i18n="about.experience">EXPERIENCE · CO-OP TRAINING</span>
+                <span class="info-date" data-i18n="about.expDate" dir="ltr">June 2025 – July 2025</span>
+                <span class="info-value" data-i18n="about.expRole">Software Developer</span>
+                <span class="info-sub" data-i18n="about.expSubHtml" data-i18n-html>Digital Products &amp; Services<br>Saudia Air Transport Company</span>
+              </div>
             </div>
           </div>
         </div>
@@ -207,15 +262,15 @@
   <!-- ═══════════════════════════ PROJECTS ═══════════════════════════ -->
   <section id="projects" class="section section-dark">
     <div class="container">
-      <div class="section-label reveal">02 — Projects</div>
+      <div class="section-label reveal" data-i18n="projects.label">02 — Projects</div>
       <div class="projects-header reveal">
-        <h2 class="section-title">Selected Work</h2>
+        <h2 class="section-title" data-i18n="projects.title">Selected Work</h2>
       </div>
       <div class="projects-scroll-outer">
         <div class="projects-scroll-hint" id="projectsScrollHint" aria-hidden="true">
           <div class="projects-scroll-hint-inner">
             <div class="scroll-line" aria-hidden="true"></div>
-            <span class="projects-scroll-hint-label">Swipe</span>
+            <span class="projects-scroll-hint-label" data-i18n="projects.swipe">Swipe</span>
           </div>
         </div>
         <div class="projects-scroll-wrap">
@@ -227,13 +282,27 @@
     </div>
   </section>
 
+  <!-- ═══════════════════════════ CERTIFICATIONS ═══════════════════════════ -->
+  <section id="certs" class="section">
+    <div class="container certs-row">
+      <div class="section-label reveal" data-i18n="certs.label">03 — Certifications</div>
+      <h2 class="section-title reveal" data-i18n="certs.heading">Certifications</h2>
+      <div id="certsRoot" class="certs-root reveal">
+        <!-- Groups + compact cards injected by script.js -->
+      </div>
+      <p class="section-more-link reveal">
+        <a href="https://www.linkedin.com/in/manar-alharbiii" target="_blank" rel="noopener noreferrer" data-i18n="certs.linkedin">View full profile on LinkedIn ↗</a>
+      </p>
+    </div>
+  </section>
+
   <!-- ═══════════════════════════ TOOLKIT ═══════════════════════════ -->
   <section id="stack" class="section">
     <div class="section-blob blob-cream"></div>
     <div class="section-blob blob-burgundy"></div>
     <div class="container">
-      <div class="section-label reveal">03 — Skills</div>
-      <h2 class="section-title reveal">What I Work With</h2>
+      <div class="section-label reveal" data-i18n="skills.label">04 — Skills</div>
+      <h2 class="section-title reveal" data-i18n="skills.title">What I Work With</h2>
 
       <div class="toolkit-grid">
 
@@ -244,8 +313,8 @@
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
             </span>
             <div>
-              <h3 class="toolkit-cat-name">Languages</h3>
-              <p class="toolkit-cat-desc">Core syntax I think in</p>
+              <h3 class="toolkit-cat-name" data-i18n="skills.langName">Languages</h3>
+              <p class="toolkit-cat-desc" data-i18n="skills.langDesc">Core syntax I think in</p>
             </div>
           </div>
           <div class="toolkit-pills">
@@ -268,8 +337,8 @@
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
             </span>
             <div>
-              <h3 class="toolkit-cat-name">Frameworks &amp; Tools</h3>
-              <p class="toolkit-cat-desc">What I build and ship with</p>
+              <h3 class="toolkit-cat-name" data-i18n="skills.fwName">Frameworks &amp; Tools</h3>
+              <p class="toolkit-cat-desc" data-i18n="skills.fwDesc">What I build and ship with</p>
             </div>
           </div>
           <div class="toolkit-pills">
@@ -292,17 +361,19 @@
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 21 12 12 22 3 12z"/><path d="M12 7l4.5 5L12 17l-4.5-5z"/></svg>
             </span>
             <div>
-              <h3 class="toolkit-cat-name">AI &amp; Data</h3>
-              <p class="toolkit-cat-desc">Where I specialise most</p>
+              <h3 class="toolkit-cat-name" data-i18n="skills.aiName">AI &amp; Data</h3>
+              <p class="toolkit-cat-desc" data-i18n="skills.aiDesc">Where I specialise most</p>
             </div>
           </div>
           <div class="toolkit-pills">
-            <span class="tk-pill">Deep Learning</span>
-            <span class="tk-pill">Computer Vision</span>
-            <span class="tk-pill">Model Evaluation</span>
-            <span class="tk-pill">Data Analysis</span>
-            <span class="tk-pill">Data Visualization</span>
-            <span class="tk-pill">Data Preprocessing</span>
+            <span class="tk-pill" data-i18n="skills.ai.0">Deep Learning</span>
+            <span class="tk-pill" data-i18n="skills.ai.1">Computer Vision</span>
+            <span class="tk-pill" data-i18n="skills.ai.2">Model Evaluation</span>
+            <span class="tk-pill" data-i18n="skills.ai.3">Data Analysis</span>
+            <span class="tk-pill" data-i18n="skills.ai.4">Data Visualization</span>
+            <span class="tk-pill" data-i18n="skills.ai.5">Data Preprocessing</span>
+            <span class="tk-pill" data-i18n="skills.ai.6">Large Language Models</span>
+            <span class="tk-pill" data-i18n="skills.ai.7">Natural Language Processing</span>
           </div>
         </div>
 
@@ -313,94 +384,21 @@
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
             </span>
             <div>
-              <h3 class="toolkit-cat-name">Soft Skills</h3>
-              <p class="toolkit-cat-desc">How I work with people</p>
+              <h3 class="toolkit-cat-name" data-i18n="skills.softName">Soft Skills</h3>
+              <p class="toolkit-cat-desc" data-i18n="skills.softDesc">How I work with people</p>
             </div>
           </div>
           <div class="toolkit-pills">
-            <span class="tk-pill">Analytical Thinking</span>
-            <span class="tk-pill">Problem Solving</span>
-            <span class="tk-pill">Team Collaboration</span>
-            <span class="tk-pill">Communication</span>
-            <span class="tk-pill">Adaptability</span>
-            <span class="tk-pill">Attention to Detail</span>
+            <span class="tk-pill" data-i18n="skills.soft.0">Analytical Thinking</span>
+            <span class="tk-pill" data-i18n="skills.soft.1">Problem Solving</span>
+            <span class="tk-pill" data-i18n="skills.soft.2">Team Collaboration</span>
+            <span class="tk-pill" data-i18n="skills.soft.3">Communication</span>
+            <span class="tk-pill" data-i18n="skills.soft.4">Adaptability</span>
+            <span class="tk-pill" data-i18n="skills.soft.5">Attention to Detail</span>
+            <span class="tk-pill" data-i18n="skills.soft.6">Leadership</span>
           </div>
         </div>
 
-      </div>
-
-      <!-- Certifications -->
-      <div class="certs-row reveal">
-        <div class="certs-header">
-          <h3 class="certs-title">Certifications</h3>
-        </div>
-        <div class="certs-list">
-          <a class="cert-item cert-item--badge" href="https://www.credly.com/badges/a54298cf-d8b7-4120-8a33-09445f338bd3/public_url" target="_blank" rel="noopener noreferrer" aria-label="View NVIDIA Certified Associate: Generative AI LLMs on Credly">
-            <img
-              class="cert-badge-img"
-              src="assets/badge.png"
-              alt="NVIDIA Certified Associate: Generative AI LLMs"
-              width="80"
-              height="80"
-              loading="lazy"
-              decoding="async"
-            />
-            <span class="cert-issuer">NVIDIA</span>
-            <span class="cert-name">Certified Associate: Generative AI LLMs</span>
-          </a>
-          <div class="cert-item cert-item--badge">
-            <img
-              class="cert-badge-img"
-              src="assets/Sdaia.png"
-              alt="SDAIA"
-              width="80"
-              height="80"
-              loading="lazy"
-              decoding="async"
-            />
-            <span class="cert-issuer">SDAIA</span>
-            <span class="cert-name">Computer Vision for Developers</span>
-          </div>
-          <div class="cert-item">
-            <img
-    class="cert-badge-img"
-    src="assets/deep.png"
-    alt="deep learning.ai"
-    width="60"
-    height="60"
-    loading="lazy"
-    decoding="async"
-  />
-            <span class="cert-issuer">DeepLearning.AI</span>
-            <span class="cert-name">Neural Networks and Deep Learning</span>
-          </div>
-          <div class="cert-item">
-            <img
-            class="cert-badge-img"
-            src="assets/ibm.png"
-            alt="ibm"
-            width="60"
-            height="60"
-            loading="lazy"
-            decoding="async"
-          />
-            <span class="cert-issuer">IBM</span>
-            <span class="cert-name">Exploratory Data Analysis for Machine Learning</span>
-          </div>
-          <div class="cert-item">
-            <img
-            class="cert-badge-img"
-            src="assets/datacampp.png"
-            alt="DataCamp"
-            width="80"
-            height="80"
-            loading="lazy"
-            decoding="async"
-          />
-            <span class="cert-issuer">DataCamp</span>
-            <span class="cert-name">Introduction to Power BI</span>
-          </div>
-        </div>
       </div>
 
     </div>
@@ -416,17 +414,17 @@
 
       <!-- LEFT: Headline -->
       <div class="contact-left reveal">
-        <div class="section-label" style="margin-bottom:32px">04 — Contact</div>
-        <h2 class="contact-title contact-headline" aria-label="Let's build something meaningful.">
+        <div class="section-label" style="margin-bottom:32px" data-i18n="contact.label">05 — Contact</div>
+        <h2 class="contact-title contact-headline" data-i18n-aria="contact.headlineAria" aria-label="Let's build something meaningful.">
           <span class="flashlight" aria-hidden="true">
             <span class="flashlight-stage">
               <span class="flashlight-copy flashlight-copy--dim">
-                <span class="flashlight-row">Let's build something</span>
-                <span class="flashlight-row"><em class="flashlight-accent">meaningful.</em></span>
+                <span class="flashlight-row" data-i18n="contact.headlineLine1">Let's build something</span>
+                <span class="flashlight-row" data-i18n="contact.headlineLine2Html" data-i18n-html><em class="flashlight-accent">meaningful.</em></span>
               </span>
               <span class="flashlight-copy flashlight-copy--lit">
-                <span class="flashlight-row">Let's build something</span>
-                <span class="flashlight-row"><em class="flashlight-accent">meaningful.</em></span>
+                <span class="flashlight-row" data-i18n="contact.headlineLine1">Let's build something</span>
+                <span class="flashlight-row" data-i18n="contact.headlineLine2Html" data-i18n-html><em class="flashlight-accent">meaningful.</em></span>
               </span>
               <span class="flashlight-beam">
                 <i class="flashlight-bar"></i>
@@ -436,7 +434,7 @@
             </span>
           </span>
         </h2>
-        <p class="contact-sub">
+        <p class="contact-sub" data-i18n="contact.sub">
           Open to full-time opportunities, internships, and collaborations. References and recommendation letters are available upon request.
         </p>
       </div>
@@ -448,28 +446,29 @@
           <div class="contact-card-top">
             <div class="contact-avail contact-avail-sm">
               <span class="avail-dot"></span>
-              Available for opportunities
+              <span data-i18n="contact.available">Available for opportunities</span>
             </div>
           </div>
 
           <div class="contact-links">
-            <div class="clr clr-static">
+            <a href="mailto:alharbiii.manar@gmail.com" class="clr" aria-label="Email alharbiii.manar@gmail.com">
               <span class="clr-icon clr-email">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
               </span>
               <span class="clr-body">
-                <span class="clr-platform">Email</span>
-                <span class="clr-handle">alharbiii.manar@gmail.com</span>
+                <span class="clr-platform" data-i18n="contact.email">Email</span>
+                <span class="clr-handle" dir="ltr">alharbiii.manar@gmail.com</span>
               </span>
-            </div>
+              <svg class="clr-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
 
             <a href="https://www.linkedin.com/in/manar-alharbiii" target="_blank" rel="noopener" class="clr">
               <span class="clr-icon clr-li">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
               </span>
               <span class="clr-body">
-                <span class="clr-platform">LinkedIn</span>
-                <span class="clr-handle">manar-alharbiii</span>
+                <span class="clr-platform" data-i18n="contact.linkedin">LinkedIn</span>
+                <span class="clr-handle" dir="ltr">manar-alharbiii</span>
               </span>
               <svg class="clr-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
             </a>
@@ -479,8 +478,8 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
               </span>
               <span class="clr-body">
-                <span class="clr-platform">GitHub</span>
-                <span class="clr-handle">csstudentkaum</span>
+                <span class="clr-platform" data-i18n="contact.github">GitHub</span>
+                <span class="clr-handle" dir="ltr">csstudentkaum</span>
               </span>
               <svg class="clr-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
             </a>
@@ -501,14 +500,13 @@
           <img class="logo-mark logo-mark--sm logo-img logo-img--dark" src="assets/logo-dark.png" alt="Manar Alharbi" width="40" height="24" decoding="async" />
           <img class="logo-mark logo-mark--sm logo-img logo-img--light" src="assets/logo-light.png" alt="" width="40" height="24" decoding="async" aria-hidden="true" />
         </span>
-        <span class="footer-copy">&copy; 2026 Manar Alharbi</span>
+        <span class="footer-tagline" lang="en" dir="ltr" translate="no">Designed &amp; Developed by Manar Alharbi</span>
       </div>
-      <span class="footer-tagline">Crafted pixel by pixel, with intention.</span>
     </div>
   </footer>
 
   <!-- ═══════════════════════════ METRICS MODAL ═══════════════════════════ -->
-  <div id="metricsModal" class="metrics-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div id="metricsModal" class="metrics-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" dir="ltr">
     <div class="metrics-backdrop"></div>
     <div class="metrics-panel">
       <div class="metrics-panel-header">
@@ -516,34 +514,58 @@
           <span id="modalBadge" class="metrics-badge"></span>
           <h2 id="modalTitle" class="metrics-title"></h2>
         </div>
-        <button class="metrics-close" id="metricsClose" aria-label="Close">
+        <button class="metrics-close" id="metricsClose" data-i18n-aria="projects.close" aria-label="Close">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
 
       <div class="metrics-panel-body">
         <p id="modalSummary" class="metrics-summary"></p>
+        <div id="modalHero" class="metrics-hero" hidden></div>
+        <div id="modalFacts" class="metrics-facts" hidden></div>
+        <div id="modalDistribution" class="metrics-distribution" hidden></div>
         <div id="metricsTabsNav" class="metrics-tabs" role="tablist" hidden></div>
         <div id="metricsTabContent" class="metrics-tab-content">
           <div id="metricsTabOverview" class="metrics-tab-panel is-active" role="tabpanel">
-            <div id="modalStats" class="metrics-stats-grid"></div>
+            <div id="modalStats" class="metrics-stats"></div>
             <div id="modalChart" class="metrics-chart-section"></div>
+            <div id="modalComparison" class="metrics-comparison" hidden></div>
           </div>
           <div id="metricsTabBreakdown" class="metrics-tab-panel" role="tabpanel" hidden>
             <div id="modalPerClass" class="metrics-perclass"></div>
           </div>
         </div>
         <div id="modalPlaceholder" class="metrics-placeholder">
-          <div class="metrics-placeholder-icon">📊</div>
-          <p class="metrics-placeholder-text">Detailed evaluation metrics will appear here shortly.</p>
+          <p class="metrics-placeholder-text" data-i18n="projects.metricsPlaceholder">Detailed evaluation metrics will appear here shortly.</p>
         </div>
+        <p id="modalNote" class="metrics-note" hidden></p>
       </div>
     </div>
     <div id="metricsTooltip" class="metrics-tooltip" role="tooltip" aria-hidden="true"></div>
   </div>
 
+  <!-- ═══════════════════════════ CERT DETAILS MODAL ═══════════════════════════ -->
+  <div id="certModal" class="cert-modal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+    <div class="cert-modal-backdrop" id="certModalBackdrop"></div>
+    <div class="cert-modal-panel">
+      <div class="cert-modal-header">
+        <div class="cert-modal-brand">
+          <img id="certModalLogo" class="cert-modal-logo" alt="" width="56" height="56" hidden />
+          <div class="cert-modal-heading">
+            <span id="certModalIssuer" class="cert-modal-issuer"></span>
+            <h2 id="certModalTitle" class="cert-modal-title"></h2>
+          </div>
+        </div>
+        <button class="cert-modal-close" id="certModalClose" type="button" data-i18n-aria="projects.close" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="cert-modal-body" id="certModalBody"></div>
+    </div>
+  </div>
+
   <!-- ═══════════════════════════ OVERVIEW MODAL ═══════════════════════════ -->
-  <div id="overviewModal" class="overview-modal" role="dialog" aria-modal="true" aria-labelledby="overviewModalTitle">
+  <div id="overviewModal" class="overview-modal" role="dialog" aria-modal="true" aria-labelledby="overviewModalTitle" dir="ltr">
     <div class="overview-backdrop"></div>
     <div class="overview-panel">
       <div class="overview-panel-header">
@@ -551,7 +573,7 @@
           <span id="overviewModalBadge" class="overview-badge"></span>
           <h2 id="overviewModalTitle" class="overview-title"></h2>
         </div>
-        <button class="overview-close" id="overviewClose" type="button" aria-label="Close">
+        <button class="overview-close" id="overviewClose" type="button" data-i18n-aria="projects.close" aria-label="Close">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
@@ -567,7 +589,7 @@
     <div class="video-panel">
       <div class="video-panel-header">
         <span id="videoModalTitle" class="video-modal-title"></span>
-        <button class="video-close" id="videoClose" aria-label="Close">
+        <button class="video-close" id="videoClose" data-i18n-aria="projects.close" aria-label="Close">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
@@ -582,17 +604,24 @@
   <!-- Mobile drawer (end of body so it stacks above page content) -->
   <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
     <ul>
-      <li><a href="#about"    class="drawer-link">About</a></li>
-      <li><a href="#projects" class="drawer-link">Projects</a></li>
-      <li><a href="#stack"    class="drawer-link">Skills</a></li>
-      <li><a href="#contact"  class="drawer-link">Contact</a></li>
+      <li><a href="#about"      class="drawer-link" data-i18n="drawer.about">About me</a></li>
+      <li><a href="#projects"   class="drawer-link" data-i18n="drawer.projects">Projects</a></li>
+      <li><a href="#certs"      class="drawer-link" data-i18n="drawer.certs">Certifications</a></li>
+      <li><a href="#stack"      class="drawer-link" data-i18n="drawer.skills">Skills</a></li>
+      <li><a href="#contact"    class="drawer-link" data-i18n="drawer.contact">Contact</a></li>
     </ul>
   </div>
   <div class="drawer-overlay" id="drawerOverlay" aria-hidden="true"></div>
 
-  <script src="script.js?v=visitor2"></script>
+  </div><!-- /#site — portfolio shell; ANURA mounts outside for independent lang/dir -->
+
+  <script src="i18n.js?v=date-format2"></script>
+  <script src="highlights-data.js?v=explore-tags1"></script>
+  <script src="certs-data.js?v=certs-order1"></script>
+  <script src="script.js?v=date-format1"></script>
+  <script src="neural-hero.js?v=sphere-light-dust1"></script>
   <script src="anura/config.js"></script>
   <script src="anura/recruiter-data.js?v=r9"></script>
-  <script src="anura/anura.js?v=hybrid57"></script>
+  <script src="anura/anura.js?v=anura-no-flash1"></script>
 </body>
 </html>
