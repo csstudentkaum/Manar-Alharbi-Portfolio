@@ -207,8 +207,15 @@
   const ROTATE_SPEED = 0.038;
   const FOCAL = 2.85;
   const SIZE = 1.15;
-  const MAX_IDLE_LABELS = 6;
-  const LABEL_FRONT = 0.48;
+  /* Three quiet labels at a time, drawn from this set only. */
+  const CURATED_IDS = ["ai", "ml", "cv", "genai", "datasci"];
+  const LABEL_HOLD = 5.6;
+  const LABEL_FADE = 1.15;
+  const LABEL_ANCHORS = [
+    { ax: -1.06, ay: -0.22 },
+    { ax: 0.1, ay: -1.0 },
+    { ax: 1.04, ay: 0.2 },
+  ];
   const INTRO_MS = 2800;
   const INTRO_HOLD = 480; // Stage 1 visible hold before attraction
   const INTRO_ASSEMBLE_END = 1550;
@@ -256,7 +263,7 @@
     }
   }
 
-  function isDark() {
+function isDark() {
     const t = (document.documentElement.getAttribute("data-theme") || "").toLowerCase();
     if (t === "light") return false;
     if (t === "dark") return true;
@@ -278,7 +285,7 @@
     );
   }
 
-  /* ---------- canvas ---------- */
+/* ---------- canvas ---------- */
   let canvas = document.getElementById("neuralHeroCanvas");
   if (!canvas) {
     canvas = document.createElement("canvas");
@@ -294,21 +301,21 @@
   let W = 1;
   let H = 1;
   let mobile = false;
-  function resize() {
+function resize() {
     W = HERO.clientWidth;
     H = HERO.clientHeight || innerHeight;
     mobile = W < 720;
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+  const dpr = Math.min(devicePixelRatio || 1, 2);
     canvas.width = Math.max(1, W * dpr);
     canvas.height = Math.max(1, H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
   const ro = new ResizeObserver(resize);
   ro.observe(HERO);
-  resize();
+resize();
 
   /* ---------- math ---------- */
-  function mulberry32(a) {
+function mulberry32(a) {
     return () => {
       a |= 0;
       a = (a + 0x6d2b79f5) | 0;
@@ -502,7 +509,7 @@
     });
   });
 
-  const adj = nodes.map(() => []);
+const adj = nodes.map(() => []);
   filaments.forEach((f, i) => {
     if (f.from >= 0) adj[f.from].push(i);
     if (f.to >= 0) adj[f.to].push(i);
@@ -729,33 +736,34 @@
     else snapDispersed();
   }
 
-  /* ---------- palette (light = deeper dusty plum for cream contrast; dark = warm ivory) ---------- */
-  const PAL = {
-    /* Light: slightly deeper plum/mauve for cream visibility — same fine character as dark. */
-    particle: { l: [52, 14, 42], d: [255, 248, 238] },
-    particleSoft: { l: [70, 24, 56], d: [232, 214, 202] },
-    particleEdge: { l: [92, 34, 74], d: [255, 254, 250] },
-    fiber: { l: [108, 58, 92], d: [240, 226, 214] },
-    fiberCore: { l: [88, 42, 74], d: [255, 250, 240] },
-    fiberSoft: { l: [128, 78, 110], d: [200, 176, 184] },
-    mauve: { l: [86, 36, 70], d: [188, 154, 168] },
-    lavender: { l: [104, 52, 88], d: [216, 196, 210] },
-    cream: { l: [158, 112, 134], d: [255, 252, 246] },
-    glass: { l: [248, 240, 244], d: [48, 22, 40] },
-    glassEdge: { l: [68, 26, 54], d: [28, 12, 24] },
-    junction: { l: [64, 20, 50], d: [255, 252, 244] },
-    pill: { l: [255, 252, 250], d: [44, 22, 36] },
-    text: { l: [36, 10, 28], d: [255, 252, 248] },
-    accent: { l: [84, 32, 66], d: [220, 196, 208] },
+  /* ---------- palette ----------
+     Light: dusty plum for cream contrast.
+     Dark: cream filaments on aubergine — wine-dust accents, no lilac wash. */
+const PAL = {
+    particle: { l: [36, 18, 29], d: [234, 223, 213] },
+    particleSoft: { l: [72, 32, 47], d: [216, 191, 198] },
+    particleEdge: { l: [72, 32, 47], d: [243, 235, 227] },
+    fiber: { l: [100, 43, 64], d: [234, 223, 213] },
+    fiberCore: { l: [72, 32, 47], d: [247, 241, 234] },
+    fiberSoft: { l: [138, 90, 102], d: [185, 154, 130] },
+    mauve: { l: [100, 43, 64], d: [185, 154, 130] },
+    lavender: { l: [72, 32, 47], d: [138, 90, 102] },
+    cream: { l: [100, 43, 64], d: [234, 223, 213] },
+    glass: { l: [243, 235, 227], d: [36, 18, 29] },
+    glassEdge: { l: [72, 32, 47], d: [26, 14, 22] },
+    junction: { l: [36, 18, 29], d: [234, 223, 213] },
+    pill: { l: [247, 241, 234], d: [36, 18, 29] },
+    text: { l: [36, 18, 29], d: [234, 223, 213] },
+    accent: { l: [72, 32, 47], d: [185, 154, 130] },
   };
 
   /* ---------- interaction / intro state ---------- */
-  const pointer = { x: -999, y: -999 };
+const pointer = { x: -999, y: -999 };
   const mouse = { x: 0, y: 0 };
   const mouseS = { x: 0, y: 0 };
 
   function onPointer(e) {
-    const r = canvas.getBoundingClientRect();
+  const r = canvas.getBoundingClientRect();
     pointer.x = e.clientX - r.left;
     pointer.y = e.clientY - r.top;
     mouse.x = (e.clientX / innerWidth) * 2 - 1;
@@ -763,7 +771,7 @@
   }
   addEventListener("pointermove", onPointer, { passive: true });
 
-  let visible = true;
+let visible = true;
   const io = new IntersectionObserver(([e]) => {
     visible = Boolean(e && e.isIntersecting);
   });
@@ -783,14 +791,182 @@
   });
 
   let fontFam = readLabelFont();
-  const pulses = [];
+const pulses = [];
   let spawnTimer = 0;
   let hoverTimer = 0;
   let t = 0;
   let last = performance.now();
   let cx = null;
+  let sphereCy = 0;
+  let sphereR = 0;
   let hover = -1;
   let pinned = -1;
+
+  /* Contextual focus hint — desktop hover, mobile tap */
+  const FOCUS_HINT_LEAVE_MS = 120;
+  const FOCUS_HINT_HOLD_MS = 2500;
+  const focusHint =
+    document.getElementById("neuralFocusHint") ||
+    (() => {
+      const el = document.createElement("p");
+      el.className = "neural-focus-hint";
+      el.id = "neuralFocusHint";
+      el.setAttribute("lang", "en");
+      el.setAttribute("aria-hidden", "true");
+      el.textContent = "My Technical Focus";
+      HERO.appendChild(el);
+      return el;
+    })();
+  const fineHoverMq = matchMedia("(hover: hover) and (pointer: fine)");
+  let focusHintVisible = false;
+  let focusHintLeaveTimer = 0;
+  let focusHintHoldTimer = 0;
+  let focusHintPosKey = "";
+
+  /* Floating skill labels: hidden until sphere hover (desktop) / tap (touch) */
+  let labelsWanted = false;
+  let labelsPinned = false; // touch: stay visible until outside tap
+  let labelsRevealT = 0; // 0..1 animated gate (staggered per slot when drawing)
+  let heroKeyboardFocus = false;
+  let labelsLeaveTimer = 0;
+  const LABEL_LEAVE_MS = 140;
+  const LABEL_STAGGER = 0.14; // progress offset between the three anchors
+  const LABEL_DRIFT_PX = 10;
+
+  function usesFineHover() {
+    return fineHoverMq.matches;
+  }
+
+  function clearLabelsLeaveTimer() {
+    if (labelsLeaveTimer) {
+      clearTimeout(labelsLeaveTimer);
+      labelsLeaveTimer = 0;
+    }
+  }
+
+  function setLabelsWanted(show) {
+    const next = Boolean(show);
+    if (next) clearLabelsLeaveTimer();
+    labelsWanted = next;
+  }
+
+  function syncLabelsInteraction(overSphere) {
+    if (usesFineHover()) {
+      const want = Boolean(overSphere) || heroKeyboardFocus;
+      if (want) {
+        setLabelsWanted(true);
+        return;
+      }
+      if (!labelsWanted || labelsLeaveTimer || heroKeyboardFocus) return;
+      labelsLeaveTimer = window.setTimeout(() => {
+        labelsLeaveTimer = 0;
+        if (!heroKeyboardFocus) labelsWanted = false;
+      }, LABEL_LEAVE_MS);
+      return;
+    }
+    // Touch: pinned open after a sphere tap; closed by outside / other UI taps
+    setLabelsWanted(labelsPinned);
+  }
+
+  function positionFocusHint() {
+    if (!focusHint || !sphereR) return;
+    const key = `${sphereR | 0}:${cx | 0}:${sphereCy | 0}:${mobile ? 1 : 0}:v2`;
+    if (key === focusHintPosKey) return;
+    focusHintPosKey = key;
+    // Sit under the visible particle mass (projection radius reads larger than the lit core)
+    const y = sphereCy + sphereR * (mobile ? 0.58 : 0.62) + (mobile ? 8 : 10);
+    focusHint.style.left = `${cx}px`;
+    focusHint.style.top = `${y}px`;
+  }
+
+  function setFocusHintVisible(show) {
+    if (!focusHint) return;
+    // Always English — never follow site language
+    if (focusHint.textContent !== "My Technical Focus") {
+      focusHint.textContent = "My Technical Focus";
+    }
+    focusHint.setAttribute("lang", "en");
+    const next = Boolean(show);
+    if (focusHintVisible === next) return;
+    focusHintVisible = next;
+    focusHint.classList.toggle("is-visible", next);
+    focusHint.setAttribute("aria-hidden", next ? "false" : "true");
+  }
+
+  function clearFocusHintLeaveTimer() {
+    if (focusHintLeaveTimer) {
+      clearTimeout(focusHintLeaveTimer);
+      focusHintLeaveTimer = 0;
+    }
+  }
+
+  function clearFocusHintHoldTimer() {
+    if (focusHintHoldTimer) {
+      clearTimeout(focusHintHoldTimer);
+      focusHintHoldTimer = 0;
+    }
+  }
+
+  function hideFocusHintImmediate() {
+    clearFocusHintLeaveTimer();
+    clearFocusHintHoldTimer();
+    setFocusHintVisible(false);
+  }
+
+  function showMobileFocusHint() {
+    if (usesFineHover()) return;
+    positionFocusHint();
+    clearFocusHintLeaveTimer();
+    clearFocusHintHoldTimer();
+    setFocusHintVisible(true);
+    focusHintHoldTimer = window.setTimeout(() => {
+      focusHintHoldTimer = 0;
+      setFocusHintVisible(false);
+    }, FOCUS_HINT_HOLD_MS);
+  }
+
+  function syncDesktopFocusHint(over) {
+    if (!usesFineHover()) return;
+    if (over) {
+      clearFocusHintLeaveTimer();
+      clearFocusHintHoldTimer();
+      positionFocusHint();
+      setFocusHintVisible(true);
+      return;
+    }
+    if (!focusHintVisible || focusHintLeaveTimer) return;
+    focusHintLeaveTimer = window.setTimeout(() => {
+      focusHintLeaveTimer = 0;
+      setFocusHintVisible(false);
+    }, FOCUS_HINT_LEAVE_MS);
+  }
+
+  function hitTestLabels(x, y) {
+    for (let i = 0; i < NODES.length; i++) {
+      const rect = nodes[i].rect;
+      if (!rect) continue;
+      if (x >= rect.x && x <= rect.x + rect.w && y >= rect.y && y <= rect.y + rect.h) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function hitTestSphereBody(x, y) {
+    if (!sphereR || cx == null) return false;
+    return Math.hypot(x - cx, y - sphereCy) <= sphereR * 1.12;
+  }
+
+  function pointerOverSphereOrLabels(x, y) {
+    return hitTestLabels(x, y) || hitTestSphereBody(x, y);
+  }
+  const labelSlots = [
+    { idx: 0, incoming: -1, fade: 1 },
+    { idx: 1, incoming: -1, fade: 1 },
+    { idx: 2, incoming: -1, fade: 1 },
+  ];
+  let labelElapsed = 0;
+  let labelSwapSlot = 0;
   let raf = 0;
   let disposed = false;
   let settlePulse = 0;
@@ -871,13 +1047,13 @@
       sp: 0.26 + rand() * 0.48,
       bright: 0.45 + rand() * 0.4,
     });
-  }
+}
 
-  function roundRect(x, y, w, h, r) {
-    ctx.beginPath();
-    if (ctx.roundRect) ctx.roundRect(x, y, w, h, r);
-    else ctx.rect(x, y, w, h);
-  }
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(x, y, w, h, r);
+  else ctx.rect(x, y, w, h);
+}
 
   function rectsOverlap(a, b, pad) {
     return !(
@@ -918,16 +1094,16 @@
   }
 
   function drawAtmosphere(ox, oy, R, c, globalOp) {
-    // Edge veil only — keep the core dark/transparent (no bright center fill)
+    // Edge veil only — dark: tight wine pocket, no lilac bloom
     const light = dark < 0.5;
-    const halo = ctx.createRadialGradient(ox, oy, R * 0.58, ox, oy, R * 1.22);
+    const halo = ctx.createRadialGradient(ox, oy, R * 0.62, ox, oy, R * (light ? 1.22 : 1.12));
     halo.addColorStop(0, rgba(c.mauve, 0));
-    halo.addColorStop(0.48, rgba(c.mauve, (light ? 0.07 : 0.02 + 0.02 * dark) * globalOp));
-    halo.addColorStop(0.78, rgba(c.lavender, (light ? 0.14 : 0.055 + 0.04 * dark) * globalOp));
+    halo.addColorStop(0.52, rgba(c.mauve, (light ? 0.05 : 0.006) * globalOp));
+    halo.addColorStop(0.82, rgba(c.lavender, (light ? 0.08 : 0.01) * globalOp));
     halo.addColorStop(1, rgba(c.glassEdge, 0));
     ctx.fillStyle = halo;
     ctx.beginPath();
-    ctx.arc(ox, oy, R * 1.22, 0, Math.PI * 2);
+    ctx.arc(ox, oy, R * (light ? 1.22 : 1.12), 0, Math.PI * 2);
     ctx.fill();
   }
 
@@ -935,7 +1111,7 @@
     if (proj.length < 2 || alpha < 0.006) return;
     const light = dark < 0.5;
     const w =
-      (hot ? f.w * 1.1 : f.w) * (0.35 + 0.65 * midF) * (light ? 0.28 : 0.4);
+      (hot ? f.w * 1.1 : f.w) * (0.35 + 0.65 * midF) * (light ? 0.95 : 0.4);
 
     const drawPath = () => {
       ctx.beginPath();
@@ -950,10 +1126,10 @@
       // Single dusty-mauve hairline only — no ribbon glow
       drawPath();
       ctx.strokeStyle = rgba(
-        hot ? c.fiberCore : c.fiberSoft,
-        Math.min(hot ? 0.22 : 0.11, alpha * (hot ? 0.7 : 0.32))
+        hot ? c.fiberCore : c.fiber,
+        Math.min(hot ? 0.72 : 0.5, alpha * (hot ? 1.05 : 0.85))
       );
-      ctx.lineWidth = Math.max(0.2, w);
+      ctx.lineWidth = Math.max(0.45, w);
       ctx.stroke();
       return;
     }
@@ -973,12 +1149,11 @@
     ctx.stroke();
   }
 
-  function labelMetrics(n) {
+  function labelMetrics(n, lead) {
     const txt = n.en;
-    const scale = mobile ? 0.84 : 1;
-    // Stable type size — hover never enlarges the label
-    const px = 12.5 * scale * Math.min(1.05, Math.max(0.9, 0.88 + n.s * 0.14));
-    ctx.font = `500 ${px}px ${fontFam}`;
+    const scale = mobile ? 0.86 : 1;
+    const px = (lead ? 12.5 : 11.5) * scale;
+  ctx.font = `500 ${px}px ${fontFam}`;
     const tw = ctx.measureText(txt).width;
     // Generous hit pad only — no visual container
     const padX = Math.max(6, px * 0.35);
@@ -986,6 +1161,15 @@
     const w = tw + padX * 2;
     const h = px + padY * 2;
     return { txt, px, tw, w, h, padX, padY };
+  }
+
+  function placeAnchoredRect(center, w, h) {
+    const padX = mobile ? 14 : 24;
+    const padTop = mobile ? Math.max(56, H * 0.1) : Math.max(64, H * 0.1);
+    const padBottom = mobile ? Math.max(148, H * 0.3) : Math.max(108, H * 0.2);
+    const x = clamp(center.x - w / 2, padX, Math.max(padX, W - padX - w));
+    const y = clamp(center.y - h * 0.5, padTop, Math.max(padTop, H - padBottom - h));
+    return { x, y, w, h };
   }
 
   function placeLabelRect(n, w, h) {
@@ -1031,10 +1215,14 @@
     return mute;
   }
 
-  function drawLabel(n, alpha, lineT, c) {
-    const { txt, px, tw, w, h } = labelMetrics(n);
-    const { x, y } = placeLabelRect(n, w, h);
-    n.rect = { x, y, w, h };
+  function drawLabel(n, alpha, lineT, c, layout) {
+    const lead = !!(layout && layout.lead);
+    const { txt, px, tw, w, h } = labelMetrics(n, lead);
+    const { x, y } = layout && layout.center
+      ? placeAnchoredRect(layout.center, w, h)
+      : placeLabelRect(n, w, h);
+    if (!layout || layout.hit !== false) n.rect = { x, y, w, h };
+    else n.rect = null;
     const light = dark < 0.5;
     const cxL = x + w / 2;
     const ty = y + h / 2 + 0.2;
@@ -1060,7 +1248,7 @@
       // Soft luminous veil around the hairline
       const veil = ctx.createLinearGradient(cxL - half - 6, ly, cxL + half + 6, ly);
       veil.addColorStop(0, rgba(softCol, 0));
-      veil.addColorStop(0.5, rgba(softCol, (light ? 0.14 : 0.12) * ease * alpha));
+      veil.addColorStop(0.5, rgba(softCol, (light ? 0.14 : 0.06) * ease * alpha));
       veil.addColorStop(1, rgba(softCol, 0));
       ctx.strokeStyle = veil;
       ctx.lineWidth = light ? 2.2 : 2.4;
@@ -1068,7 +1256,7 @@
       ctx.beginPath();
       ctx.moveTo(cxL - half, ly);
       ctx.lineTo(cxL + half, ly);
-      ctx.stroke();
+  ctx.stroke();
 
       // Precise thin accent line
       ctx.strokeStyle = rgba(lineCol, (light ? 0.78 : 0.7) * ease * alpha);
@@ -1117,19 +1305,33 @@
       const opts = adj[pinned];
       if (opts.length) spawnOnFilament(opts[(rand() * opts.length) | 0], "from");
     }
-    return hit;
+    return { hit, x, y, over: hit >= 0 || hitTestSphereBody(x, y) };
   }
 
   /* Touch: tap selects skills; drag/scroll does not. Suppress the follow-up click. */
   let touchTap = null;
   let touchHandled = false;
+  function applyTouchSphereTap(result) {
+    if (usesFineHover()) return;
+    if (result.over) {
+      labelsPinned = true;
+      setLabelsWanted(true);
+      showMobileFocusHint();
+    } else {
+      labelsPinned = false;
+      setLabelsWanted(false);
+      hideFocusHintImmediate();
+    }
+  }
+
   function onClick(e) {
     if (touchHandled) {
       touchHandled = false;
       return;
     }
     if (isInteractiveTarget(e.target)) return;
-    selectSkillAt(e.clientX, e.clientY);
+    const result = selectSkillAt(e.clientX, e.clientY);
+    applyTouchSphereTap(result);
   }
   HERO.addEventListener("click", onClick);
 
@@ -1148,8 +1350,9 @@
     touchTap = null;
     if (Math.hypot(dx, dy) > 14) return;
     if (isInteractiveTarget(e.target)) return;
-    selectSkillAt(e.clientX, e.clientY);
-    touchHandled = true;
+    const result = selectSkillAt(e.clientX, e.clientY);
+    applyTouchSphereTap(result);
+    touchHandled = true; // suppress the synthetic click that would double-toggle
   }
   function onPointerCancel() {
     touchTap = null;
@@ -1158,7 +1361,65 @@
   HERO.addEventListener("pointerup", onPointerUp, { passive: true });
   HERO.addEventListener("pointercancel", onPointerCancel, { passive: true });
 
-  function frame(now) {
+  // Outside the sphere / on other chrome: dismiss mobile hint + pinned labels
+  function onDocPointerDown(e) {
+    if (usesFineHover()) return;
+    if (HERO.contains(e.target) && !isInteractiveTarget(e.target)) return;
+    labelsPinned = false;
+    setLabelsWanted(false);
+    if (focusHintVisible) hideFocusHintImmediate();
+  }
+  document.addEventListener("pointerdown", onDocPointerDown, { passive: true, capture: true });
+
+  // Desktop: clear hover when the pointer leaves the hero
+  function onHeroPointerLeave(e) {
+    if (!usesFineHover()) return;
+    if (e.relatedTarget && HERO.contains(e.relatedTarget)) return;
+    pointer.x = -999;
+    pointer.y = -999;
+    if (!heroKeyboardFocus) setLabelsWanted(false);
+    syncDesktopFocusHint(false);
+  }
+  HERO.addEventListener("pointerleave", onHeroPointerLeave);
+
+  // Keyboard: reveal while an interactive control inside the hero is focused
+  function syncHeroKeyboardFocus() {
+    const el = document.activeElement;
+    if (!el || el === document.body || el === document.documentElement) {
+      heroKeyboardFocus = false;
+      return;
+    }
+    if (!HERO.contains(el)) {
+      heroKeyboardFocus = false;
+      return;
+    }
+    heroKeyboardFocus = typeof el.matches === "function"
+      ? el.matches("a,button,input,textarea,select,[tabindex]:not([tabindex='-1'])")
+      : true;
+  }
+  function onHeroFocusIn() {
+    syncHeroKeyboardFocus();
+    if (heroKeyboardFocus && (introPhase === PHASE.idle || introPhase === PHASE.revealed)) {
+      setLabelsWanted(true);
+    }
+  }
+  function onHeroFocusOut() {
+    requestAnimationFrame(() => {
+      syncHeroKeyboardFocus();
+      if (heroKeyboardFocus) return;
+      if (usesFineHover()) {
+        if (pointer.x < -900 || !pointerOverSphereOrLabels(pointer.x, pointer.y)) {
+          setLabelsWanted(false);
+        }
+      } else if (!labelsPinned) {
+        setLabelsWanted(false);
+      }
+    });
+  }
+  HERO.addEventListener("focusin", onHeroFocusIn);
+  HERO.addEventListener("focusout", onHeroFocusOut);
+
+function frame(now) {
     if (disposed) return;
     raf = requestAnimationFrame(frame);
     if (!visible || document.hidden) {
@@ -1180,9 +1441,9 @@
 
     fontFam = readLabelFont();
 
-    dark += (darkT - dark) * 0.08;
-    const c = {};
-    for (const k in PAL) c[k] = mix3(PAL[k].l, PAL[k].d, dark);
+  dark += (darkT - dark) * 0.08;
+  const c = {};
+  for (const k in PAL) c[k] = mix3(PAL[k].l, PAL[k].d, dark);
 
     updateIntroPhase(now);
 
@@ -1206,10 +1467,21 @@
         : introPhase === PHASE.assembling
           ? smoothstep(0.55, 1, assemble) * 0.35
           : smoothstep(0.35, 0.95, introT);
-    const labelReveal =
+    const introLabelReady =
       introPhase === PHASE.idle || introPhase === PHASE.revealed
         ? smoothstep(0.78, 0.96, introT)
         : 0;
+    // Interaction gate (hover / tap / keyboard) — labels stay hidden until then
+    const labelTarget = labelsWanted && introLabelReady > 0.02 ? 1 : 0;
+    if (reduceMotion) {
+      labelsRevealT = labelTarget;
+    } else {
+      const rate = labelTarget > labelsRevealT ? 6.2 : 8.4;
+      labelsRevealT += (labelTarget - labelsRevealT) * Math.min(1, dt * rate);
+      if (labelsRevealT < 0.002) labelsRevealT = 0;
+      if (labelsRevealT > 0.998) labelsRevealT = 1;
+    }
+    const labelReveal = introLabelReady * labelsRevealT;
     const rotBlend = introPhase === PHASE.idle ? 1 : smoothstep(0.75, 1, introT);
     const particleOp = 0.5 + 0.5 * smoothstep(0.05, 0.5, introT);
 
@@ -1218,8 +1490,17 @@
     const heroRect = HERO.getBoundingClientRect();
     const prog = Math.min(1, Math.max(0, -heroRect.top / Math.max(heroRect.height * 0.7, 1)));
     const globalOp = (1 - prog * prog) * (mobile ? 0.8 : 1);
-    ctx.clearRect(0, 0, W, H);
-    if (globalOp < 0.01) return;
+  ctx.clearRect(0, 0, W, H);
+  if (globalOp < 0.01) {
+      if (focusHintVisible) hideFocusHintImmediate();
+      if (labelsWanted || labelsRevealT > 0) {
+        labelsPinned = false;
+        clearLabelsLeaveTimer();
+        labelsWanted = false;
+        labelsRevealT = 0;
+      }
+      return;
+    }
 
     let R;
     let tx;
@@ -1236,6 +1517,8 @@
     }
     cx = cx === null ? tx : cx + (tx - cx) * 0.06;
     const cy = ty - prog * 28;
+    sphereCy = cy;
+    sphereR = R;
 
     if (!reduceMotion) {
       mouseS.x += (mouse.x - mouseS.x) * 0.03;
@@ -1259,7 +1542,7 @@
       for (const n of nodes) assemblePoint(n, assemble);
       for (const p of particles) assemblePoint(p, assemble * (0.82 + p.speed * 0.14));
     } else {
-      for (const n of nodes) {
+  for (const n of nodes) {
         n.x = n.tx;
         n.y = n.ty;
         n.z = n.tz;
@@ -1286,7 +1569,7 @@
       else n.fire = 0;
     }
 
-    hover = -1;
+  hover = -1;
     if (!reduceMotion && (introPhase === PHASE.idle || introPhase === PHASE.revealed)) {
       hover = hitTestSkills(pointer.x, pointer.y);
     }
@@ -1323,7 +1606,7 @@
 
     if (!reduceMotion && (introPhase === PHASE.forming || introPhase === PHASE.revealed || introPhase === PHASE.idle)) {
       spawnTimer -= dt;
-      if (spawnTimer <= 0) {
+  if (spawnTimer <= 0) {
         spawnTimer = 0.32 + rand() * 0.4;
         if (pulses.length < 11) {
           const meaningful = [];
@@ -1336,7 +1619,7 @@
         }
       }
       if (focus >= 0) {
-        hoverTimer -= dt;
+    hoverTimer -= dt;
         if (hoverTimer <= 0) {
           hoverTimer = 0.26;
           nodes[focus].fire = 1;
@@ -1398,15 +1681,15 @@
           : 1;
 
       let a =
-        (light ? 0.12 : 0.08) +
-        (light ? 0.86 : 0.85) * sp.f;
+        (light ? 0.12 : 0.11) +
+        (light ? 0.86 : 0.92) * sp.f;
       a *= p.bright * dim * layerMul * centerMute * particleOp * globalOp * lightBoost * shimmer;
       // Light: lift dusty-mauve perimeter dust (organic luminous edge, not LED dots)
       if (light && edge > 0.5) a = Math.min(1, a * (1.45 + 0.55 * edge));
       if (light && p.layer === 0) a = Math.min(1, a * 1.35);
       // Dark: soft ivory lift on shell only
-      if (!light && edge > 0.6) a = Math.min(1, a * (1.2 + 0.35 * edge));
-      if (!light && p.layer === 0) a = Math.min(1, a * 1.1);
+      if (!light && edge > 0.6) a = Math.min(1, a * (1.32 + 0.38 * edge));
+      if (!light && p.layer === 0) a = Math.min(1, a * 1.16);
       if (focus >= 0 && p.skillId === focus) a = Math.min(1, a * 1.7 + 0.06);
       // Soft elliptical clearance around label glyphs (no hard cutout)
       a *= labelParticleMute(sp.sx, sp.sy);
@@ -1507,13 +1790,13 @@
 
     /* pulses */
     if (!reduceMotion) {
-      for (let i = pulses.length - 1; i >= 0; i--) {
+  for (let i = pulses.length - 1; i >= 0; i--) {
         const p = pulses[i];
         const f = filaments[p.f];
         if (!f) {
-          pulses.splice(i, 1);
-          continue;
-        }
+      pulses.splice(i, 1);
+      continue;
+    }
         p.t += dt * p.sp * p.dir;
         if (p.t >= 1 || p.t <= 0) {
           const end = p.dir > 0 ? f.to : f.from;
@@ -1550,8 +1833,8 @@
         );
         const rad = (0.55 + p.bright * 0.7) * P.s * (light ? 0.7 : 1.12);
         const g = ctx.createRadialGradient(P.sx, P.sy, 0, P.sx, P.sy, rad * 1.7);
-        g.addColorStop(0, rgba(c.particleEdge, (light ? 0.28 : 0.88) * p.bright * globalOp));
-        g.addColorStop(0.35, rgba(c.cream, (light ? 0.12 : 0.48) * p.bright * globalOp));
+        g.addColorStop(0, rgba(c.particleEdge, (light ? 0.78 : 0.88) * p.bright * globalOp));
+        g.addColorStop(0.35, rgba(c.cream, (light ? 0.42 : 0.48) * p.bright * globalOp));
         g.addColorStop(1, rgba(c.lavender, 0));
         ctx.fillStyle = g;
         ctx.beginPath();
@@ -1605,73 +1888,82 @@
       ctx.stroke();
     }
 
-    /* perimeter labels */
-    if (labelReveal > 0.02) {
-      const candidates = [];
-      for (let i = 0; i < NODES.length; i++) {
-        const n = nodes[i];
-        if (i === focus) {
-          candidates.push({ i, score: 100, domain: n.domain });
-          continue;
+    /* Three curated labels on fixed anchors. One word crossfades every few seconds.
+       Hidden until sphere hover (desktop) / tap (touch) / keyboard focus in hero. */
+    for (const n of nodes) n.rect = null;
+    if (labelReveal > 0.02 && (introPhase === PHASE.idle || introPhase === PHASE.revealed)) {
+      if (!reduceMotion && labelsRevealT > 0.35) {
+        const slot = labelSlots[labelSwapSlot];
+        if (slot.incoming < 0) {
+          labelElapsed += dt;
+          if (labelElapsed >= LABEL_HOLD) {
+            const held = new Set(
+              labelSlots.map((s, i) => (i === labelSwapSlot ? -1 : s.idx))
+            );
+            let incoming = (slot.idx + 1) % CURATED_IDS.length;
+            let guard = 0;
+            while (held.has(incoming) && guard++ < CURATED_IDS.length) {
+              incoming = (incoming + 1) % CURATED_IDS.length;
+            }
+            slot.incoming = incoming;
+            slot.fade = 0;
+            labelElapsed = 0;
+          }
+        } else {
+          slot.fade = Math.min(1, slot.fade + dt / LABEL_FADE);
+          if (slot.fade >= 1) {
+            slot.idx = slot.incoming;
+            slot.incoming = -1;
+            slot.fade = 1;
+            labelSwapSlot = (labelSwapSlot + 1) % labelSlots.length;
+            labelElapsed = 0;
+          }
         }
-        // Keep fading indicator labels drawable until the line fully settles
-        if ((n.lineT || 0) > 0.01) {
-          candidates.push({ i, score: 95, domain: n.domain });
-          continue;
-        }
-        if (n.f < LABEL_FRONT) continue;
-        if (focus >= 0 && !related.has(i)) continue;
-        const radial = Math.hypot(n.sx - cx, n.sy - cy) / R;
-        // Labels must stay on the sphere surface — skip far outliers
-        if (radial < 0.4 || radial > 1.02) continue;
-        const perimeter = clamp((radial - 0.45) / 0.5, 0, 1);
-        // Prefer concise expertise tech labels in the idle curated set
-        const techBias = n.domain === "expertise" ? 1.2 : n.domain === "applied" ? 1.05 : 0.85;
-        candidates.push({
-          i,
-          domain: n.domain,
-          score: n.f * n.s * (0.45 + 0.55 * perimeter) * techBias,
+      }
+
+      const paint = (curatedIdx, alpha, lead, center, hit) => {
+        if (alpha < 0.02 || curatedIdx < 0) return;
+        const nodeIndex = idIndex[CURATED_IDS[curatedIdx]];
+        const n = nodes[nodeIndex];
+        if (!n) return;
+        const boosted = focus === nodeIndex ? Math.min(0.94, alpha + 0.24) : alpha;
+        drawLabel(n, boosted, focus === nodeIndex ? n.lineT || 0 : 0, c, {
+          lead,
+          center,
+          hit,
         });
-      }
-      candidates.sort((a, b) => b.score - a.score);
+      };
 
-      // Refresh hit targets: clear then rewrite only for labels drawn this frame
-      for (const n of nodes) n.rect = null;
-
-      const placed = [];
-      const domainShown = { expertise: 0, approach: 0, applied: 0 };
-      let shown = 0;
-      const idleCap = mobile ? 4 : MAX_IDLE_LABELS;
-      const domainCap = mobile ? 2 : 3;
-      const yMax = mobile ? H * 0.68 : H * 0.76;
-      const yMin = mobile ? H * 0.14 : H * 0.16;
-      for (const { i, domain } of candidates) {
-        const n = nodes[i];
-        const fading = i !== focus && (n.lineT || 0) > 0.01;
-        if (i !== focus && !fading && shown >= idleCap) break;
-        if (i !== focus && !fading && focus < 0 && domainShown[domain] >= domainCap) continue;
-        // Keep idle labels out of CTA / ANURA zones
-        if (i !== focus && !fading && (n.sy > yMax || n.sy < yMin)) continue;
-        const dim = focus >= 0 && !related.has(i) && !fading ? 0.25 : 1;
-        const la = Math.min(1, 0.55 + 0.5 * n.f) * dim * globalOp * labelReveal;
-
-        const metrics = labelMetrics(n);
-        const rect = placeLabelRect(n, metrics.w, metrics.h);
-        if (i !== focus && !fading && placed.some((p) => rectsOverlap(p, rect, mobile ? 8 : 10))) continue;
-        // Skip idle labels that still cannot fit after clamping
-        if (i !== focus && !fading && mobile && (rect.w > W - 16 || rect.x < 4 || rect.x + rect.w > W - 4)) continue;
-        drawLabel(n, la, n.lineT || 0, c);
-        if (n.rect) placed.push(n.rect);
-        if (!fading) {
-          domainShown[domain] = (domainShown[domain] || 0) + 1;
-          shown++;
+      for (let si = 0; si < labelSlots.length; si++) {
+        const slot = labelSlots[si];
+        const anchor = LABEL_ANCHORS[si];
+        // Staggered fade + light outward drift on reveal / hide
+        let slotT = labelsRevealT;
+        if (!reduceMotion) {
+          slotT = clamp((labelsRevealT - si * LABEL_STAGGER) / Math.max(0.001, 1 - LABEL_STAGGER * 2), 0, 1);
+          slotT = slotT * slotT * (3 - 2 * slotT);
+        }
+        const drift = reduceMotion ? 0 : (1 - slotT) * LABEL_DRIFT_PX;
+        const ox = Math.sign(anchor.ax || 0.001) * drift;
+        const oy = (anchor.ay < -0.4 ? -1 : anchor.ay > 0.15 ? 1 : 0) * drift * 0.55;
+        const center = {
+          x: cx + anchor.ax * R + ox,
+          y: cy + anchor.ay * R + oy,
+        };
+        const lead = si === 1;
+        const quiet = (lead ? 0.78 : 0.64) * globalOp * introLabelReady * slotT;
+        if (quiet < 0.02) continue;
+        if (slot.incoming >= 0) {
+          const incomingHit = slot.fade >= 0.5;
+          paint(slot.idx, quiet * (1 - slot.fade), lead, center, !incomingHit);
+          paint(slot.incoming, quiet * slot.fade, lead, center, incomingHit);
+        } else {
+          paint(slot.idx, quiet, lead, center, true);
         }
       }
-    } else {
-      for (const n of nodes) n.rect = null;
     }
 
-    // Lift glass cursor only when the pointer is on label text
+    // Signal custom cursor to clear glyphs when the pointer is on label text
     let overLabel = false;
     for (let i = 0; i < nodes.length; i++) {
       const r = nodes[i].rect;
@@ -1690,6 +1982,20 @@
     else delete document.documentElement.dataset.skillHover;
     // Hit targets for cursor / pointer sync (canvas is aria-hidden)
     canvas.__skillRects = nodes.map((n) => n.rect).filter(Boolean);
+
+    // Desktop: keep hint + labels lit across sphere ↔ label moves without flicker
+    syncHeroKeyboardFocus();
+    if (usesFineHover()) {
+      const overFocus =
+        (introPhase === PHASE.idle || introPhase === PHASE.revealed) &&
+        pointer.x > -900 &&
+        pointerOverSphereOrLabels(pointer.x, pointer.y);
+      syncDesktopFocusHint(overFocus);
+      syncLabelsInteraction(overFocus);
+      if (overFocus) positionFocusHint();
+    } else {
+      syncLabelsInteraction(false);
+    }
 
     // Reveal canvas after first dispersed paint, then start intro clock
     if (!canvasReady) {
@@ -1713,12 +2019,20 @@
     if (disposed) return;
     disposed = true;
     delete document.documentElement.dataset.skillHover;
+    hideFocusHintImmediate();
+    labelsPinned = false;
+    clearLabelsLeaveTimer();
+    setLabelsWanted(false);
     cancelAnimationFrame(raf);
     removeEventListener("pointermove", onPointer);
     HERO.removeEventListener("click", onClick);
     HERO.removeEventListener("pointerdown", onPointerDown);
     HERO.removeEventListener("pointerup", onPointerUp);
     HERO.removeEventListener("pointercancel", onPointerCancel);
+    HERO.removeEventListener("pointerleave", onHeroPointerLeave);
+    HERO.removeEventListener("focusin", onHeroFocusIn);
+    HERO.removeEventListener("focusout", onHeroFocusOut);
+    document.removeEventListener("pointerdown", onDocPointerDown, { capture: true });
     io.disconnect();
     ro.disconnect();
     themeObs.disconnect();

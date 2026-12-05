@@ -15,9 +15,9 @@
      live     — live demo URL  (set to "" to hide link)
 ───────────────────────────────────────────────────────── */
 const projects = [
-  {
+{
     slug: "khotaa",
-    title: "KHOTAA — Smart Diabetic Foot Monitoring Platform",
+    title: "KHOTAA — Diabetic Complications Monitoring & Prevention System",
     categories: ["AI/ML", "Mobile"],
     badge: "Graduation Project",
     icon: "🩺",
@@ -53,9 +53,53 @@ const projects = [
       ],
     },
   },
-  {
+{
+    slug: "arainsights",
+    title: "AraInsights — Arabic Customer Review Analytics System",
+    categories: ["AI/ML", "Web"],
+    badge: "NLP & Generative AI",
+    overviewBadge: "AI Program Capstone | Samsung Innovation Campus × Misk",
+    icon: "💬",
+    image: "assets/arainsights.png?v=mockup1",
+    desc: "Businesses often struggle to understand customer feedback when reviews contain different Arabic dialects, informal expressions, and writing styles. Important opinions can easily get lost among large volumes of comments, making it difficult to identify recurring concerns and use feedback to improve services, especially when advanced language models require resources that smaller businesses may not have.\n\nAraInsights was developed to turn Arabic customer reviews into clear, useful business insights. Users can enter reviews manually or upload CSV files, then explore the results through an interactive dashboard featuring sentiment distribution, review filters, and individual feedback. The platform also supports Arabic and English, including RTL layout, and allows users to download their analysis results.\n\nAt its core, AraInsights uses a fine-tuned Arabic language model to classify reviews as positive or negative, alongside Gemini integration to generate summaries and deeper insights. Each insight is linked to its supporting Arabic quotes and review IDs, allowing users to trace conclusions back to the original feedback. By combining sentiment analysis, an interactive experience, and evidence-linked insights, AraInsights helps businesses better understand their customers and make more informed decisions.",
+    tags: ["Gemma-4-E2B-it", "SFT", "LoRA", "Gemini 3.5 Flash-Lite", "FastAPI", "Hugging Face Hub", "Arabic NLP", "CSV"],
+    github: "https://github.com/csstudentkaum/Intelligent-Arabic-Review-Analytics-for-Business-Insights-",
+    live: "https://huggingface.co/Manarbhhh/arainsights-gemma4-sentiment-lora",
+    video: "assets/arainsights-demo.mp4",
+    date: "2025 – 2026",
+    metrics: {
+      layout: "arainsights",
+      summary:
+        "Dataset of 5,000 final Arabic reviews across 12 companies. Best fine-tuned model: Gemma-4-E2B-it with SFT + LoRA. Test metrics below are held-out evaluation results.",
+      noteKey: "metrics.note.arainsights",
+      heroIndex: 0,
+      facts: [
+        { value: "5,000", label: "Final Arabic Reviews", sub: "Dataset" },
+        { value: "12", label: "Companies", sub: "Dataset" },
+      ],
+      distribution: [
+        { label: "Positive", value: 2500, share: "50%", tone: "positive" },
+        { label: "Negative", value: 2500, share: "50%", tone: "negative" },
+      ],
+      stats: [
+        { value: "93.40%", label: "Test Accuracy",  sub: "Gemma-4-E2B-it · SFT + LoRA", group: "model" },
+        { value: "93.40%", label: "Test Macro-F1",  sub: "Test set",                     group: "model" },
+      ],
+      groups: [
+        { id: "model", titleKey: "metrics.group.modelEval", metaKey: "metrics.group.modelEvalMeta" },
+      ],
+      comparison: [
+        { model: "Qwen 2.5 3B", stage: "Base", accuracy: "87.80%", f1: "87.70%" },
+        { model: "Qwen 2.5 3B", stage: "Fine-tuned", accuracy: "89.80%", f1: "89.73%" },
+        { model: "Gemma 4 E2B", stage: "Base", accuracy: "91.60%", f1: "91.58%" },
+        { model: "Gemma 4 E2B", stage: "Fine-tuned", accuracy: "93.40%", f1: "93.40%", best: true },
+      ],
+      perClass: [],
+    },
+  },
+{
     slug: "hajj-crowd-detection",
-    title: "AI-Based Collapse Detection in Hajj Crowds",
+    title: "Hajj & Umrah Crowd Collapse Detection System",
     category: "AI/ML",
     badge: "Computer Vision",
     icon: "🔍",
@@ -89,11 +133,11 @@ const projects = [
       ],
     },
   },
-  {
+{
     slug: "skin-cancer-detection",
-    title: "AI-Powered Early Skin Cancer Detection Platform",
+    title: "Early Skin Cancer Detection System",
     category: "AI/ML",
-    badge: "AI / Healthcare",
+    badge: "Computer Vision",
     icon: "🔬",
     image: "assets/skin.png",
     desc: "Some forms of skin cancer appear as changes in the appearance of moles and skin lesions. Distinguishing normal skin changes from potentially concerning signs can be difficult, making early assessment and monitoring important for identifying cases that may require medical attention.\n\nThis platform uses artificial intelligence to analyze skin images, recognize visual patterns in skin lesions, and classify them according to the categories learned by the model. Users can upload an image and receive an initial analysis that may help identify cases requiring further medical evaluation. The platform also provides an interactive interface for presenting the analysis results in a clear and accessible way.",
@@ -122,9 +166,9 @@ const projects = [
       perClass: [],
     },
   },
-  {
+{
     slug: "shipsmart",
-    title: "ShipSmart — Shipment Management and Tracking Platform",
+    title: "ShipSmart — Shipment Tracking & Management Platform",
     category: "Web",
     badge: "Web App",
     icon: "📦",
@@ -136,9 +180,9 @@ const projects = [
     video: "assets/shipsmart-demo.mp4",
     date: "Apr 2026 – Jun 2026",
   },
-  {
+{
     slug: "metropolitan-museum",
-    title: "The Metropolitan Museum of Art App",
+    title: "The Met Explorer — Metropolitan Museum of Art Mobile Application",
     category: "Mobile",
     badge: "Mobile App",
     icon: "🏛️",
@@ -149,49 +193,6 @@ const projects = [
     video: "assets/metroplotina-demo.mp4",
     image: "assets/metroplotina.png",
     date: "Jun 2025 – Jul 2025",
-  },
-  {
-    slug: "arainsights",
-    title: "AraInsights — Intelligent Arabic Review Analytics",
-    categories: ["AI/ML", "Web"],
-    badge: "AI Capstone",
-    icon: "💬",
-    image: "assets/arainsights.png?v=samsung1",
-    desc: "Businesses often struggle to understand customer feedback when reviews contain different Arabic dialects, informal expressions, and writing styles. Important opinions can easily get lost among large volumes of comments, making it difficult to identify recurring concerns and use feedback to improve services, especially when advanced language models require resources that smaller businesses may not have.\n\nAraInsights was developed to turn Arabic customer reviews into clear, useful business insights. Users can enter reviews manually or upload CSV files, then explore the results through an interactive dashboard featuring sentiment distribution, review filters, and individual feedback. The platform also supports Arabic and English, including RTL layout, and allows users to download their analysis results.\n\nAt its core, AraInsights uses a fine-tuned Arabic language model to classify reviews as positive or negative, alongside Gemini integration to generate summaries and deeper insights. Each insight is linked to its supporting Arabic quotes and review IDs, allowing users to trace conclusions back to the original feedback. By combining sentiment analysis, an interactive experience, and evidence-linked insights, AraInsights helps businesses better understand their customers and make more informed decisions.",
-    tags: ["Gemma-4-E2B-it", "SFT", "LoRA", "Gemini 3.5 Flash-Lite", "FastAPI", "Hugging Face Hub", "Arabic NLP", "CSV"],
-    github: "",
-    live: "https://huggingface.co/Manarbhhh/arainsights-gemma4-sentiment-lora",
-    video: "",
-    date: "2025 – 2026",
-    metrics: {
-      layout: "arainsights",
-      summary:
-        "Dataset of 5,000 final Arabic reviews across 12 companies. Best fine-tuned model: Gemma-4-E2B-it with SFT + LoRA. Test metrics below are held-out evaluation results.",
-      noteKey: "metrics.note.arainsights",
-      heroIndex: 0,
-      facts: [
-        { value: "5,000", label: "Final Arabic Reviews", sub: "Dataset" },
-        { value: "12", label: "Companies", sub: "Dataset" },
-      ],
-      distribution: [
-        { label: "Positive", value: 2500, share: "50%", tone: "positive" },
-        { label: "Negative", value: 2500, share: "50%", tone: "negative" },
-      ],
-      stats: [
-        { value: "93.40%", label: "Test Accuracy",  sub: "Gemma-4-E2B-it · SFT + LoRA", group: "model" },
-        { value: "93.40%", label: "Test Macro-F1",  sub: "Test set",                     group: "model" },
-      ],
-      groups: [
-        { id: "model", titleKey: "metrics.group.modelEval", metaKey: "metrics.group.modelEvalMeta" },
-      ],
-      comparison: [
-        { model: "Qwen 2.5 3B", stage: "Base", accuracy: "87.80%", f1: "87.70%" },
-        { model: "Qwen 2.5 3B", stage: "Fine-tuned", accuracy: "89.80%", f1: "89.73%" },
-        { model: "Gemma 4 E2B", stage: "Base", accuracy: "91.60%", f1: "91.58%" },
-        { model: "Gemma 4 E2B", stage: "Fine-tuned", accuracy: "93.40%", f1: "93.40%", best: true },
-      ],
-      perClass: [],
-    },
   },
 
   /* ─────────────────────────────────────────────────────
@@ -208,6 +209,7 @@ const projects = [
     date: "Mon YYYY – Mon YYYY",
   },
   ───────────────────────────────────────────────────── */
+
 ];
 
 /* ─────────────────────────────────────────────────────────
@@ -215,6 +217,7 @@ const projects = [
 ───────────────────────────────────────────────────────── */
 const githubSVG  = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>`;
 const liveSVG    = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
+const huggingFaceSVG = `<span class="card-action-brand-logo card-action-brand-logo--huggingface" aria-hidden="true"></span>`;
 const metricsSVG  = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`;
 const overviewSVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>`;
 const demoSVG     = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>`;
@@ -430,6 +433,7 @@ function localizedProject(p) {
     ...p,
     title: copy.title || p.title,
     badge: copy.badge || p.badge,
+    overviewBadge: copy.overviewBadge || p.overviewBadge || copy.badge || p.badge,
     desc: copy.desc || p.desc,
     metrics: localizeMetricsDisplay(p.metrics, copy.metricsSummary || p.metrics?.summary),
   };
@@ -456,7 +460,11 @@ function projectCardFooterHTML(p, i, display) {
     iconParts.push(`<a href="${p.github}" target="_blank" rel="noopener" class="card-action card-action-icon card-github" aria-label="${githubLabel}" title="GitHub">${githubSVG}</a>`);
   }
   if (p.live) {
-    iconParts.push(`<a href="${p.live}" target="_blank" rel="noopener" class="card-action card-action-icon" aria-label="${liveLabel}" title="${liveLabel}">${liveSVG}</a>`);
+    const isHuggingFaceLive = /^https?:\/\/(?:www\.)?huggingface\.co\//i.test(p.live);
+    const liveTitle = isHuggingFaceLive ? "View Live Demo on Hugging Face" : liveLabel;
+    const liveClass = isHuggingFaceLive ? " card-action-huggingface" : "";
+    const liveIcon = isHuggingFaceLive ? huggingFaceSVG : liveSVG;
+    iconParts.push(`<a href="${p.live}" target="_blank" rel="noopener" class="card-action card-action-icon${liveClass}" aria-label="${liveTitle}" title="${liveTitle}">${liveIcon}</a>`);
   }
   if (p.video) {
     iconParts.push(`<button type="button" class="card-action card-action-icon card-action-demo card-link-video" data-video="${p.video}" data-title="${displayTitle.replace(/"/g, "&quot;")}" aria-label="${demoLabel}" title="Demo">${demoSVG}</button>`);
@@ -878,7 +886,7 @@ function initReveal() {
 }
 
 /* ─────────────────────────────────────────────────────────
-   ACTIVE NAV LINK — highlights as you scroll
+   ACTIVE NAV LINK + HASH SYNC — highlights / URL as you scroll
 ───────────────────────────────────────────────────────── */
 function initActiveNav() {
   const sections = document.querySelectorAll("section[id]");
@@ -886,17 +894,57 @@ function initActiveNav() {
   const visible = new Set();
   // Document order matches page sections
   const navOrder = ["hero", "about", "projects", "certs", "stack", "contact"];
+  let currentActive = null;
+  let hashLockUntil = 0;
 
-  const paintActive = () => {
+  const lockHashSync = (ms = 900) => {
+    hashLockUntil = Math.max(hashLockUntil, Date.now() + ms);
+  };
+
+  const resolveActiveId = () => {
     let activeId = null;
     navOrder.forEach((id) => {
       if (visible.has(id)) activeId = id;
     });
+    return activeId;
+  };
+
+  const paintActive = (activeId) => {
     navLinks.forEach((a) => {
-      a.style.color = activeId && a.getAttribute("href") === `#${activeId}`
-        ? "var(--accent)"
-        : "";
+      const href = a.getAttribute("href");
+      const isActive = Boolean(activeId && href === `#${activeId}`);
+      a.style.color = isActive ? "var(--accent)" : "";
+      if (isActive) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
     });
+  };
+
+  const syncHashToSection = (activeId) => {
+    if (!activeId) return;
+    if (Date.now() < hashLockUntil) return;
+
+    const hash = location.hash || "";
+    // Keep shareable #project-:slug while Projects is still the active band
+    if (PROJECT_HASH_RE.test(hash) && activeId === "projects") return;
+
+    const nextHash = activeId === "hero" ? "" : `#${activeId}`;
+    if (hash === nextHash) return;
+
+    const url = `${location.pathname}${location.search}${nextHash}`;
+    history.replaceState(history.state, "", url);
+  };
+
+  const onSectionChange = () => {
+    const activeId = resolveActiveId();
+    // Ignore empty bands (between sections) to avoid hash flicker
+    if (!activeId) return;
+    if (activeId === currentActive) {
+      paintActive(activeId);
+      return;
+    }
+    currentActive = activeId;
+    paintActive(activeId);
+    syncHashToSection(activeId);
   };
 
   const sectionObserver = new IntersectionObserver(
@@ -907,12 +955,28 @@ function initActiveNav() {
         if (entry.isIntersecting) visible.add(id);
         else visible.delete(id);
       });
-      paintActive();
+      onSectionChange();
     },
     { rootMargin: "-40% 0px -55% 0px" }
   );
 
-  sections.forEach((s) => sectionObserver.observe(s));
+  sections.forEach((s) => {
+    if (navOrder.includes(s.id)) sectionObserver.observe(s);
+  });
+
+  // Clicks / history navigation: let the target hash win until scroll settles
+  document.addEventListener(
+    "click",
+    (e) => {
+      const link = e.target.closest?.('a[href^="#"]');
+      if (!link) return;
+      const href = link.getAttribute("href") || "";
+      if (href.length > 1) lockHashSync(1000);
+    },
+    true
+  );
+  window.addEventListener("hashchange", () => lockHashSync(900));
+  window.addEventListener("popstate", () => lockHashSync(900));
 }
 
 /* ─────────────────────────────────────────────────────────
@@ -928,42 +992,198 @@ function initHeroReveal() {
 }
 
 function initCursorGlow() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  if (window.matchMedia("(pointer: coarse)").matches) return; // no touch
+  // Single boot — avoid duplicate listeners / RAF loops
+  if (window.__cursorGlowBound) return;
 
+  const motionOk = window.matchMedia("(prefers-reduced-motion: no-preference)");
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  if (!motionOk.matches || !finePointer.matches) return;
+
+  window.__cursorGlowBound = true;
   document.documentElement.classList.add("custom-cursor");
 
-  const cursor = document.createElement("div");
-  cursor.className = "cursor-glass";
-  cursor.id = "cursorGlow";
-  cursor.setAttribute("aria-hidden", "true");
-  document.body.appendChild(cursor);
+  const root = document.createElement("div");
+  root.className = "cursor-root";
+  root.id = "cursorGlow";
+  root.setAttribute("aria-hidden", "true");
 
-  let lastX = -9999;
-  let lastY = -9999;
+  const core = document.createElement("div");
+  core.className = "cursor-core";
+  root.appendChild(core);
+  document.body.appendChild(root);
 
-  const move = (x, y) => {
-    lastX = x;
-    lastY = y;
-    // Keep the glass cursor, but park it clear of label glyphs
-    const overLabel = document.documentElement.dataset.skillHover === "1";
-    cursor.classList.toggle("is-over-label", overLabel);
-    const oy = overLabel ? 34 : 0;
-    const ox = overLabel ? 18 : 0;
-    cursor.style.transform = `translate3d(${x + ox}px, ${y + oy}px, 0) translate(-50%, -50%)`;
+  const INTERACTIVE =
+    "a,button,input,textarea,select,label,summary,[role='button'],.card-action,.btn,.theme-toggle,.lang-toggle,.nav-toggle,.anura-fab,.anura-suggest-fab,.anura-chip,.anura-send,.anura-lang,.anura-close";
+
+  // Pointer samples (written on events) vs painted state (written once per frame)
+  let ptrX = -9999;
+  let ptrY = -9999;
+  let ptrTarget = null;
+  let paintX = NaN;
+  let paintY = NaN;
+  let hovering = false;
+  let overLabel = false;
+  let pressed = false;
+  let visible = false;
+  let flagsDirty = true;
+  let posDirty = false;
+  let raf = 0;
+  let disposed = false;
+
+  const schedule = () => {
+    if (disposed || raf) return;
+    raf = window.requestAnimationFrame(paint);
   };
 
-  window.addEventListener("pointermove", e => {
-    move(e.clientX, e.clientY);
-  }, { passive: true });
+  const syncFlags = () => {
+    // Class toggles only when state actually changes (avoids style thrash)
+    const nextHover = hovering && !overLabel;
+    const nextLabel = overLabel;
+    const nextDown = pressed;
+    const nextActive = visible;
+    if (root.classList.contains("is-hover") !== nextHover) {
+      root.classList.toggle("is-hover", nextHover);
+    }
+    if (root.classList.contains("is-over-label") !== nextLabel) {
+      root.classList.toggle("is-over-label", nextLabel);
+    }
+    if (root.classList.contains("is-down") !== nextDown) {
+      root.classList.toggle("is-down", nextDown);
+    }
+    if (root.classList.contains("is-active") !== nextActive) {
+      root.classList.toggle("is-active", nextActive);
+    }
+  };
 
-  // Neural hero flips data-skill-hover after label hit-tests each frame
-  new MutationObserver(() => {
-    if (lastX > -9000) move(lastX, lastY);
-  }).observe(document.documentElement, {
+  const paint = () => {
+    raf = 0;
+    if (disposed) return;
+
+    if (flagsDirty) {
+      flagsDirty = false;
+      // Resolve interactive hover at most once per frame (not on every mousemove)
+      if (ptrTarget && typeof ptrTarget.closest === "function") {
+        hovering = Boolean(ptrTarget.closest(INTERACTIVE));
+      } else {
+        hovering = false;
+      }
+      overLabel = document.documentElement.dataset.skillHover === "1";
+      syncFlags();
+    }
+
+    if (posDirty || paintX !== ptrX || paintY !== ptrY) {
+      posDirty = false;
+      paintX = ptrX;
+      paintY = ptrY;
+      // GPU-friendly transform only — no left/top, no layout reads
+      const ox = overLabel ? 14 : 0;
+      const oy = overLabel ? 18 : 0;
+      core.style.transform = `translate3d(${paintX + ox}px, ${paintY + oy}px, 0) translate(-50%, -50%)`;
+    }
+  };
+
+  const onPointerMove = (e) => {
+    if (e.pointerType === "touch") return;
+    ptrX = e.clientX;
+    ptrY = e.clientY;
+    ptrTarget = e.target;
+    if (!visible) {
+      visible = true;
+      flagsDirty = true;
+    } else {
+      flagsDirty = true; // re-check hover target once per frame
+    }
+    posDirty = true;
+    schedule();
+  };
+
+  const onPointerDown = (e) => {
+    if (e.pointerType === "touch") return;
+    pressed = true;
+    flagsDirty = true;
+    schedule();
+  };
+
+  const onPointerUp = (e) => {
+    if (e.pointerType === "touch") return;
+    pressed = false;
+    flagsDirty = true;
+    schedule();
+  };
+
+  const onMouseLeave = () => {
+    visible = false;
+    flagsDirty = true;
+    schedule();
+  };
+
+  const onMouseEnter = () => {
+    visible = ptrX > -9000;
+    flagsDirty = true;
+    schedule();
+  };
+
+  const onVisibility = () => {
+    if (document.hidden) {
+      // Drop the loop while the tab is backgrounded / recorder paused elsewhere
+      if (raf) {
+        window.cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    } else if (posDirty || flagsDirty) {
+      schedule();
+    }
+  };
+
+  // Neural hero flips data-skill-hover after label hit-tests — flag only, paint in RAF
+  const skillObs = new MutationObserver(() => {
+    if (ptrX <= -9000) return;
+    flagsDirty = true;
+    posDirty = true; // label offset may change
+    schedule();
+  });
+  skillObs.observe(document.documentElement, {
     attributes: true,
     attributeFilter: ["data-skill-hover"],
   });
+
+  window.addEventListener("pointermove", onPointerMove, { passive: true });
+  window.addEventListener("pointerdown", onPointerDown, { passive: true });
+  window.addEventListener("pointerup", onPointerUp, { passive: true });
+  document.addEventListener("mouseleave", onMouseLeave);
+  document.addEventListener("mouseenter", onMouseEnter);
+  document.addEventListener("visibilitychange", onVisibility);
+
+  const disableCustom = () => {
+    if (disposed) return;
+    disposed = true;
+    window.__cursorGlowBound = false;
+    if (raf) {
+      window.cancelAnimationFrame(raf);
+      raf = 0;
+    }
+    skillObs.disconnect();
+    window.removeEventListener("pointermove", onPointerMove);
+    window.removeEventListener("pointerdown", onPointerDown);
+    window.removeEventListener("pointerup", onPointerUp);
+    document.removeEventListener("mouseleave", onMouseLeave);
+    document.removeEventListener("mouseenter", onMouseEnter);
+    document.removeEventListener("visibilitychange", onVisibility);
+    motionOk.removeEventListener?.("change", onMotionChange);
+    finePointer.removeEventListener?.("change", onPointerChange);
+    document.documentElement.classList.remove("custom-cursor");
+    root.remove();
+  };
+
+  const onMotionChange = (e) => {
+    if (!e.matches) disableCustom();
+  };
+  const onPointerChange = (e) => {
+    if (!e.matches) disableCustom();
+  };
+
+  motionOk.addEventListener?.("change", onMotionChange);
+  finePointer.addEventListener?.("change", onPointerChange);
 }
 
 /* ─────────────────────────────────────────────────────────
@@ -1329,7 +1549,7 @@ function metricTextColor() {
 
 function metricLabelColor() {
   const label = getComputedStyle(getMetricPaletteRoot()).getPropertyValue("--dash-label").trim();
-  return label || "rgba(248, 241, 232, 0.84)";
+  return label || "rgba(234, 223, 213, 0.84)";
 }
 
 function parseMetricValue(str) {
@@ -1876,17 +2096,31 @@ function initMetricsModal() {
     hideTooltip();
     modal.dataset.projectIdx = String(idx);
     modal.dataset.layout = layout;
-    // Keep chrome LTR for charts/tables; Arabic alignment is explicit CSS only.
+    // Keep modal chrome LTR for charts/tables; prose nodes get explicit RTL dir.
+    const proseDir = getSiteLang() === "ar" ? "rtl" : "ltr";
     modal.setAttribute("dir", "ltr");
+    modal.setAttribute("data-prose-dir", proseDir);
     if (opts.updateRoute !== false) {
       syncProjectRouteFn?.(base.slug || String(idx), { mode: opts.routeMode || "push" });
     }
 
-    document.getElementById("modalBadge").textContent = p.badge || "";
-    document.getElementById("modalTitle").textContent = p.title;
-    document.getElementById("modalTitle").setAttribute("dir", getSiteLang() === "ar" ? "rtl" : "ltr");
-    document.getElementById("modalSummary").textContent = formatLocaleNumerals(m.summary || "");
-    document.getElementById("modalSummary").setAttribute("dir", getSiteLang() === "ar" ? "rtl" : "ltr");
+    const badgeEl = document.getElementById("modalBadge");
+    const titleEl = document.getElementById("modalTitle");
+    const summaryEl = document.getElementById("modalSummary");
+    if (badgeEl) {
+      badgeEl.textContent = p.badge || "";
+      badgeEl.setAttribute("dir", proseDir);
+    }
+    if (titleEl) {
+      titleEl.textContent = p.title;
+      titleEl.setAttribute("dir", proseDir);
+      titleEl.setAttribute("lang", getSiteLang() === "ar" ? "ar" : "en");
+    }
+    if (summaryEl) {
+      summaryEl.textContent = formatLocaleNumerals(m.summary || "");
+      summaryEl.setAttribute("dir", proseDir);
+      summaryEl.setAttribute("lang", getSiteLang() === "ar" ? "ar" : "en");
+    }
 
     const noteEl = document.getElementById("modalNote");
     if (noteEl) {
@@ -1897,6 +2131,7 @@ function initMetricsModal() {
         noteEl.textContent = "";
         noteEl.hidden = true;
       }
+      noteEl.setAttribute("dir", proseDir);
     }
 
     const heroEl = document.getElementById("modalHero");
@@ -2117,14 +2352,27 @@ function initOverviewModal() {
     const titleEl = document.getElementById("overviewModalTitle");
     const descEl  = document.getElementById("overviewModalDesc");
 
+    const proseDir = getSiteLang() === "ar" ? "rtl" : "ltr";
+    const proseLang = getSiteLang() === "ar" ? "ar" : "en";
+    // Keep shell LTR; Arabic alignment comes from data-lang CSS + prose dir.
+    modal.setAttribute("dir", "ltr");
+    modal.setAttribute("data-prose-dir", proseDir);
+
     if (badgeEl) {
-      badgeEl.textContent = p.badge || "";
-      badgeEl.hidden = !p.badge;
+      const overviewBadge = p.overviewBadge || p.badge || "";
+      badgeEl.textContent = overviewBadge;
+      badgeEl.hidden = !overviewBadge;
+      badgeEl.setAttribute("dir", proseDir);
     }
-    if (titleEl) titleEl.textContent = p.title;
+    if (titleEl) {
+      titleEl.textContent = p.title;
+      titleEl.setAttribute("dir", proseDir);
+      titleEl.setAttribute("lang", proseLang);
+    }
     if (descEl) {
       descEl.textContent = formatLocaleNumerals(p.desc);
-      descEl.setAttribute("dir", getSiteLang() === "ar" ? "rtl" : "ltr");
+      descEl.setAttribute("dir", proseDir);
+      descEl.setAttribute("lang", proseLang);
     }
 
     modal.dataset.projectIdx = String(idx);
@@ -3236,6 +3484,15 @@ function buildCertModalBody(cert) {
     .join("");
 
   const actions = [];
+  if (cert.project?.slug) {
+    const projectLabel =
+      certLocaleText(cert.project.label) ||
+      tt("certs.seeProject", "See the project");
+    const href = projectPathForSlug(cert.project.slug);
+    actions.push(
+      `<a class="cert-modal-link cert-modal-link--project" href="${escapeHtml(href)}" data-cert-project="${escapeHtml(cert.project.slug)}">${escapeHtml(projectLabel)}</a>`
+    );
+  }
   if (cert.link?.url) {
     actions.push(
       `<a class="cert-modal-link" href="${escapeHtml(cert.link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(certLocaleText(cert.link.label))}</a>`
@@ -3332,6 +3589,17 @@ function initCertModal() {
   backdrop.addEventListener("click", closeCert);
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && modal.classList.contains("open")) closeCert();
+  });
+
+  body.addEventListener("click", (e) => {
+    const projectLink = e.target.closest("[data-cert-project]");
+    if (!projectLink || !body.contains(projectLink)) return;
+    e.preventDefault();
+    const slug = projectLink.getAttribute("data-cert-project");
+    closeCert();
+    if (!slug) return;
+    syncProjectRoute(slug, { mode: "push" });
+    scrollToProjectCard(slug, "smooth");
   });
 
   openCertModalFn = openCert;

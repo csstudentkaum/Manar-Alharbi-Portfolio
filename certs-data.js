@@ -86,6 +86,10 @@
         L("LLM Engineering", "هندسة النماذج اللغوية الكبيرة"),
         L("Capstone Project", "مشروع التخرج"),
       ],
+      project: {
+        slug: "arainsights",
+        label: L("See the project", "الانتقال للمشروع"),
+      },
       link: {
         url: "https://hub.misk.org.sa/programs/skills/samsung-innovation-campus-ai-program/",
         label: L("View Program Details", "عرض تفاصيل البرنامج"),
@@ -182,6 +186,10 @@
         L("Model Evaluation and Optimization", "تقييم النماذج وتحسينها"),
         L("Practical Computer Vision Applications", "تطبيقات عملية في الرؤية الحاسوبية"),
       ],
+      project: {
+        slug: "hajj-crowd-detection",
+        label: L("See the project", "الانتقال للمشروع"),
+      },
     },
     {
       id: "deeplearning-nn",

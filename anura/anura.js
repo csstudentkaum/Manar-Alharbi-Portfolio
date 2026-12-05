@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════════════════
    ANURA (أنورا) — AI Portfolio Companion
-   RAG-backed bilingual assistant with recruiter, technical,
+   RAG-backed bilingual assistant with professional, technical,
    storytelling, and bilingual intelligence in one agent.
 ══════════════════════════════════════════════════════════ */
 (function () {
@@ -45,7 +45,7 @@
   const COPY = {
     en: {
       name: "ANURA",
-      title: "Discover Manar's Tech Journey",
+      title: "",
       cta: "Chat with ANURA",
       fabSubtitle: "Ask about Manar and her work.",
       welcome:
@@ -54,7 +54,7 @@
       send: "Send",
       close: "Close chat",
       open: "Chat with ANURA",
-      suggest: "Ideas",
+      suggest: "Suggestions",
       suggestOpen: "Show suggested questions",
       suggestClose: "Hide suggestions",
       followUpHeading: "Want to explore more?",
@@ -66,8 +66,7 @@
       feedbackThanks: "Thank you for sharing your feedback.",
       feedbackError: "Couldn't save your feedback. You can exit and try again later.",
       feedbackRatingLabel: "Rating",
-      disclaimer:
-        "ANURA is still under development, with ongoing improvements and new features.",
+      disclaimer: "",
       langSwitch: "العربية",
       unknown:
         "I don’t have that in Manar’s documented materials, so I won’t guess. I can tell you about her education, experience, skills, certifications, and projects such as KHOTAA, the skin lesion work, the Hajj YOLO detector, ShipSmart, and the Metropolitan Museum app.",
@@ -199,7 +198,7 @@
     },
     ar: {
       name: "أنورا",
-      title: "اكتشف رحلة منار في عالم التقنية",
+      title: "",
       cta: "تحدث مع أنورا",
       fabSubtitle: "اكتشف رحلة منار التقنية",
       welcome:
@@ -220,8 +219,7 @@
       feedbackThanks: "شكرًا لك على تقييم تجربتك مع ANURA.",
       feedbackError: "تعذّر حفظ تقييمك. يمكنك الخروج والمحاولة لاحقًا.",
       feedbackRatingLabel: "التقييم",
-      disclaimer:
-        "أنورا لا تزال قيد التطوير، مع العمل باستمرار على تحسينها وإضافة ميزات جديدة.",
+      disclaimer: "",
       langSwitch: "English",
       unknown:
         "هذه المعلومة غير متوفرة في مواد منار الموثّقة، لذلك لن أخمن. أقدر أوضح لك عن تعليمها وخبراتها ومهاراتها وشهاداتها، أو عن مشاريع مثل خُطى وAraInsights وتصنيف آفات الجلد وكاشف YOLO في الحج وShipSmart وتطبيق متحف المتروبوليتان.",
@@ -236,31 +234,31 @@
       llmNotConfigured:
         "خدمة التوليد بالذكاء الاصطناعي غير متصلة حاليًا، لذلك أقدر أشارك المعلومات الموثّقة من وثائق منار فقط.",
       suggestions: [
-        "مين منار؟ وإيش هي خلفيتها التقنية؟",
-        "إيش أبرز المشاريع اللي اشتغلت عليها منار؟ وإيش كان دورها فيها؟",
-        "إيش قصة مشروع خُطى؟ وكيف ساهمت منار في تطويره؟",
-        "إيش نماذج الذكاء الاصطناعي اللي جرّبتها واشتغلت عليها؟",
+        "من هي منار؟ وما خلفيتها التقنية؟",
+        "ما أبرز المشاريع التي عملت عليها منار؟ وما دورها فيها؟",
+        "ما طبيعة مشروع خُطى، وما دور منار في تطويره؟",
+        "ما نماذج الذكاء الاصطناعي التي جرّبتها وعملت عليها؟",
         "كيف كانت تجربة منار في تطوير الواجهات والتطبيقات؟",
-        "إيش المجالات التقنية اللي تقدر منار تبدع فيها؟",
-        "ما التقنيات ولغات البرمجة والأدوات اللي تستخدمها منار؟",
-        "كيف تم بناء هذا البورتفوليو؟ وإيش المراحل اللي مر فيها تطويره؟",
+        "ما المجالات التقنية التي يمكن لمنار الإبداع فيها؟",
+        "ما التقنيات ولغات البرمجة والأدوات التي تستخدمها منار؟",
+        "كيف تم بناء هذا البورتفوليو؟ وما المراحل التي مر بها تطويره؟",
       ],
       suggestionFollowUps: {
-        "مين منار؟ وإيش هي خلفيتها التقنية؟": [
+        "من هي منار؟ وما خلفيتها التقنية؟": [
           "كيف تجمع خلفية منار بين الذكاء الاصطناعي وهندسة البرمجيات؟",
           "إيش المجالات اللي ركزت عليها منار خلال دراستها ومشاريعها؟",
         ],
-        "إيش أبرز المشاريع اللي اشتغلت عليها منار؟ وإيش كان دورها فيها؟": [
+        "ما أبرز المشاريع التي عملت عليها منار؟ وما دورها فيها؟": [
           "احكي لي أكثر عن مشروع AraInsights.",
           "إيش أبرز التحديات اللي واجهتها منار في مشاريعها؟",
           "أي مشروع جمع بين أكثر من مجال تقني؟",
         ],
-        "إيش قصة مشروع خُطى؟ وكيف ساهمت منار في تطويره؟": [
+        "ما طبيعة مشروع خُطى، وما دور منار في تطويره؟": [
           "كيف يعمل نظام خُطى؟",
           "إيش كان دور منار كقائدة للفريق؟",
           "كيف استخدمت منار الذكاء الاصطناعي في المشروع؟",
         ],
-        "إيش نماذج الذكاء الاصطناعي اللي جرّبتها واشتغلت عليها؟": [
+        "ما نماذج الذكاء الاصطناعي التي جرّبتها وعملت عليها؟": [
           "كيف تختار منار النموذج المناسب لكل مشروع؟",
           "إيش الفرق بين تدريب النموذج وتجربة نماذج مختلفة؟",
           "هل عند منار تجربة في Fine-Tuning للنماذج؟",
@@ -270,40 +268,38 @@
           "كيف استخدمت Angular وIonic في مشاريعها؟",
           "هل عند منار خبرة في ربط التطبيقات بواجهات API؟",
         ],
-        "إيش المجالات التقنية اللي تقدر منار تبدع فيها؟": [
+        "ما المجالات التقنية التي يمكن لمنار الإبداع فيها؟": [
           "كيف تجمع منار بين الذكاء الاصطناعي وتطوير البرمجيات؟",
           "إيش المجالات اللي تطمح منار تتعمق فيها أكثر؟",
           "كيف ممكن تستفيد من خبراتها في مشاريع مختلفة؟",
         ],
-        "ما التقنيات ولغات البرمجة والأدوات اللي تستخدمها منار؟": [
+        "ما التقنيات ولغات البرمجة والأدوات التي تستخدمها منار؟": [
           "إيش أكثر لغات البرمجة اللي استخدمتها منار في مشاريعها؟",
           "إيش الأدوات اللي تستخدمها في تطوير نماذج الذكاء الاصطناعي؟",
           "إيش التقنيات اللي استخدمتها في تطوير تطبيقات الويب والجوال؟",
         ],
-        "كيف تم بناء هذا البورتفوليو؟ وإيش المراحل اللي مر فيها تطويره؟": [
+        "كيف تم بناء هذا البورتفوليو؟ وما المراحل التي مر بها تطويره؟": [
           "إيش التقنيات والأدوات المستخدمة في بناء البورتفوليو؟",
           "هل تم بناء البورتفوليو بالكامل باستخدام أدوات الذكاء الاصطناعي، وإيش كان دور منار في تطويره؟",
           "هل انتهى تطوير البورتفوليو، أو لا تزال منار تعمل على تحسينه؟",
         ],
       },
       suggestionAnswers: {
-        "مين منار؟ وإيش هي خلفيتها التقنية؟":
+        "من هي منار؟ وما خلفيتها التقنية؟":
           "منار خريجة علوم حاسب من جامعة الملك عبدالعزيز، بتخصص الذكاء الاصطناعي، وحاصلة على مرتبة الشرف الأولى. تمتلك خلفية متعددة التخصصات تجمع بين الذكاء الاصطناعي وهندسة البرمجيات وتحليل البيانات، وطبّقت معرفتها من خلال مشاريع عملية في تطوير تطبيقات الويب والجوال، وبناء نماذج الذكاء الاصطناعي، والرؤية الحاسوبية، والتعلّم العميق، ومعالجة اللغات الطبيعية (NLP).\n\nخلال رحلتها الأكاديمية وتدريبها العملي، عملت على مشاريع متنوعة عالجت فيها تحديات تقنية حقيقية، بدءًا من تحليل البيانات وتطوير النماذج الذكية، وصولًا إلى دمج الحلول التقنية في تطبيقات عملية. كما اكتسبت خبرة في العمل الجماعي وقيادة الفرق والمساهمة في مختلف مراحل تطوير المشاريع.\n\nما يميز منار هو قدرتها على الربط بين مجالات التقنية المختلفة، واهتمامها بفهم كيفية بناء الحلول الذكية وتطبيقها، إلى جانب شغفها المستمر بالتعلّم والتطور، وطموحها للتعمق أكثر في مجال الذكاء الاصطناعي.",
-        "مين منار؟ وإيش خلفيتها التقنية؟":
-          "منار خريجة علوم حاسب من جامعة الملك عبدالعزيز، بتخصص الذكاء الاصطناعي، وحاصلة على مرتبة الشرف الأولى. تمتلك خلفية متعددة التخصصات تجمع بين الذكاء الاصطناعي وهندسة البرمجيات وتحليل البيانات، وطبّقت معرفتها من خلال مشاريع عملية في تطوير تطبيقات الويب والجوال، وبناء نماذج الذكاء الاصطناعي، والرؤية الحاسوبية، والتعلّم العميق، ومعالجة اللغات الطبيعية (NLP).\n\nخلال رحلتها الأكاديمية وتدريبها العملي، عملت على مشاريع متنوعة عالجت فيها تحديات تقنية حقيقية، بدءًا من تحليل البيانات وتطوير النماذج الذكية، وصولًا إلى دمج الحلول التقنية في تطبيقات عملية. كما اكتسبت خبرة في العمل الجماعي وقيادة الفرق والمساهمة في مختلف مراحل تطوير المشاريع.\n\nما يميز منار هو قدرتها على الربط بين مجالات التقنية المختلفة، واهتمامها بفهم كيفية بناء الحلول الذكية وتطبيقها، إلى جانب شغفها المستمر بالتعلّم والتطور، وطموحها للتعمق أكثر في مجال الذكاء الاصطناعي.",
-        "إيش أبرز المشاريع اللي اشتغلت عليها منار؟ وإيش كان دورها فيها؟":
+        "ما أبرز المشاريع التي عملت عليها منار؟ وما دورها فيها؟":
           "خاضت منار تجارب متنوعة خلال رحلتها في علوم الحاسب والذكاء الاصطناعي، وكان لكل مشروع منها جانب مختلف أتاح لها تطبيق مهاراتها واكتساب خبرات جديدة.\n\nمن أحدث مشاريعها AraInsights، وهو مشروع طُوّر ضمن Samsung Innovation Campus (SIC)، أحد برامج Samsung بالشراكة مع Misk. يهدف المشروع إلى تحليل تقييمات العملاء باللغة العربية ومساعدة الشركات على فهم آرائهم. ساهمت منار في تدريب نماذج الذكاء الاصطناعي لتصنيف التعليقات، وتجربة نماذج مختلفة ومقارنة نتائجها، كما نشرت أحد النماذج التي عملت عليها على Hugging Face. ولا يزال المشروع قيد التطوير.\n\nأما خُطى (KHOTAA)، فهو مشروع تخرجها الذي يهدف إلى مساعدة مرضى السكري على متابعة صحة أقدامهم باستخدام مستشعرات وتقنيات الذكاء الاصطناعي. تولّت منار قيادة الفريق، وشاركت في تطوير أجزاء النظام وربطها واختبارها.\n\nوفي مجال تطوير البرمجيات، ساهمت في بناء ShipSmart، وهي منصة لتتبع الشحنات، وعملت على تطوير الواجهة والوظائف الخلفية للمنصة.\n\nوامتدت تجارب منار في الذكاء الاصطناعي إلى مشاريع متنوعة، منها مشروع يهدف إلى الكشف المبكر عن سرطان الجلد من خلال تحليل الصور باستخدام الذكاء الاصطناعي، ومشروع آخر لاكتشاف حالات السقوط والطوارئ وسط الحشود خلال موسم الحج، ضمن مشاريع أكاديمية سدايا (SDAIA Academy).\n\nتعكس هذه المشاريع تنوع خبرات منار واهتمامها بتوظيف التقنية في مجالات مختلفة، والجمع بين تطوير البرمجيات والذكاء الاصطناعي لتقديم حلول لمشكلات واقعية.",
-        "إيش قصة مشروع خُطى؟ وكيف ساهمت منار في تطويره؟":
+        "ما طبيعة مشروع خُطى، وما دور منار في تطويره؟":
           "مشروع خُطى هو نظام صحي ذكي يهدف إلى مساعدة مرضى السكري على مراقبة صحة أقدامهم والوقاية من قرح القدم السكرية. الفكرة تعتمد على بطانة قدم ذكية تجمع قراءات مثل درجة الحرارة والضغط، ثم تُحلّل هذه البيانات لاكتشاف أي تغيرات غير طبيعية. بالإضافة إلى ذلك، يوفر التطبيق نموذج ذكاء اصطناعي لتحليل صور القدم وتصنيف الجروح، ويعرض للمريض النتائج والتنبيهات والتوصيات، مع إمكانية التواصل مع الطبيب وحجز الاستشارات. هدف المشروع الأساسي هو الانتقال من التعامل مع مضاعفات القدم السكرية بعد حدوثها إلى المراقبة المستمرة والكشف المبكر عن مؤشرات الخطر. خُطى ليس مجرد تطبيق لتصنيف صور الجروح، بل منظومة متكاملة تجمع بين IoT وAI والرعاية الصحية الرقمية لدعم الوقاية من مضاعفات القدم السكرية.\n\nمنار كانت قائدة الفريق، وبنفس الوقت شاركت في الجوانب التقنية للمشروع، من تطوير مكونات النظام وربطها إلى الاختبار. ومن أبرز الجوانب التقنية عملها على مقارنة نماذج مختلفة للتعلّم العميق واختيار نموذج EfficientNetV2-S لتصنيف حالات القدم. وتم اختبار قراءات الحساسات ومسار البيانات من خلال المحاكاة.\n\nالمشروع يعكس اهتمام منار بتوظيف الذكاء الاصطناعي في حلول لها أثر واقعي، ويجمع بين تحليل البيانات، والرؤية الحاسوبية، وتطوير الأنظمة والتطبيقات.",
-        "إيش نماذج الذكاء الاصطناعي اللي جرّبتها واشتغلت عليها؟":
+        "ما نماذج الذكاء الاصطناعي التي جرّبتها وعملت عليها؟":
           "منار عندها تجربة متنوعة في نماذج الذكاء الاصطناعي، خصوصًا في مجال الرؤية الحاسوبية وتحليل الصور. اشتغلت على نماذج مثل EfficientNetV2-S لتصنيف حالات القدم في مشروع خُطى، وResNet50 لتصنيف الآفات الجلدية، وSegFormer لتقسيم الصور وتحديد مناطق الآفات داخلها، بالإضافة إلى YOLOv8 لاكتشاف الأجسام. كما تعاملت مع عائلة YOLO في مشروع اكتشاف حالات السقوط والطوارئ أثناء الحج.\n\nوعلى مستوى تعلّم الآلة، عندها تجربة مع نماذج مثل SVM وKNN وANN. واهتمامها يمتد أيضًا إلى معالجة اللغات الطبيعية والنماذج اللغوية الكبيرة، خصوصًا في تطبيقات فهم النصوص وتحليل المشاعر العربية.\n\nتنوع هذه التجارب أعطاها فرصة لفهم كيفية اختيار النموذج المناسب حسب طبيعة المشكلة والبيانات، ومقارنة النماذج وتقييم أدائها. وهذا يعكس قدرتها على التعامل مع أنواع مختلفة من تحديات الذكاء الاصطناعي، وليس فقط استخدام نموذج واحد أو تطبيق واحد.",
         "كيف كانت تجربة منار في تطوير الواجهات والتطبيقات؟":
           "تطوير التطبيقات من المجالات اللي عند منار فيها خبرة عملية واضحة. اشتغلت على تطوير واجهات الويب وتطبيقات الجوال باستخدام Angular وIonic وTypeScript وFlutter، وعندها معرفة بالتعامل مع REST APIs وFirebase وCapacitor.\n\nومن أبرز تجاربها تطوير تطبيق Metropolitan Museum of Art خلال تدريبها في الخطوط السعودية، واللي أتاح لها العمل على تطبيق يعرض الأعمال الفنية وتفاصيلها باستخدام بيانات من API خارجي. كذلك شاركت في تطوير ShipSmart، وهو مشروع جمع بين تطوير الواجهات والخلفية وربط الخدمات الخارجية.\n\nمنار تهتم مو بس بكتابة الكود، لكن أيضًا بتجربة المستخدم وتصميم الواجهات وتحويل المتطلبات إلى تطبيقات عملية وسهلة الاستخدام. وهذا يعطيها أساسًا قويًا في تطوير البرمجيات، خصوصًا المشاريع اللي تتطلب تكاملًا بين الواجهة والخدمات الخلفية.",
-        "إيش المجالات التقنية اللي تقدر منار تبدع فيها؟":
+        "ما المجالات التقنية التي يمكن لمنار الإبداع فيها؟":
           "منار لديها أساس قوي في مجال الذكاء الاصطناعي، وتواصل تطوير مهاراتها فيه. لديها تجربة عملية في مشاريع تعلّم الآلة، والتعلّم العميق، والرؤية الحاسوبية، ومعالجة اللغات الطبيعية، والنماذج اللغوية الكبيرة.\n\nوما يميزها أيضًا خلفيتها المتنوعة؛ فهي تجمع بين الذكاء الاصطناعي وتحليل البيانات وتصميم وتطوير تطبيقات الويب والجوال. هذا التنوع يساعدها على فهم كيف تتحول البيانات والنماذج الذكية إلى تطبيقات وحلول قابلة للاستخدام.\n\nلذلك تناسبها مجالات تطوير حلول الذكاء الاصطناعي، وتعلّم الآلة، وتحليل البيانات، وتطوير التطبيقات المدعومة بالذكاء الاصطناعي، مع قابلية جيدة للنمو والتخصص بشكل أعمق في هذه المجالات.",
-        "ما التقنيات ولغات البرمجة والأدوات اللي تستخدمها منار؟":
+        "ما التقنيات ولغات البرمجة والأدوات التي تستخدمها منار؟":
           "منار تمتلك مجموعة متنوعة من المهارات التقنية التي تشمل الذكاء الاصطناعي، وتعلّم الآلة، والتعلّم العميق، والرؤية الحاسوبية، ومعالجة اللغات الطبيعية (NLP)، والنماذج اللغوية الكبيرة (LLMs)، بالإضافة إلى تطوير تطبيقات الويب والجوال وتحليل البيانات.\n\nفي الذكاء الاصطناعي، تعاملت مع PyTorch وTensorFlow وKeras وScikit-learn، بالإضافة إلى YOLO وOpenCV للرؤية الحاسوبية، وHugging Face Transformers في مجال معالجة اللغات الطبيعية والنماذج اللغوية. وفي تطوير التطبيقات، استخدمت Angular وIonic وFlutter، إلى جانب JavaScript وTypeScript وPython وJava. أما في تحليل البيانات، فلديها خبرة في SQL وPower BI، بالإضافة إلى التعامل مع Firebase وواجهات REST APIs.",
-        "كيف تم بناء هذا البورتفوليو؟ وإيش المراحل اللي مر فيها تطويره؟":
+        "كيف تم بناء هذا البورتفوليو؟ وما المراحل التي مر بها تطويره؟":
           "تم بناء بورتفوليو منار بشكل تدريجي، بدءًا من تصميم الواجهة وتطوير الهيكل الأساسي للموقع، ثم تنفيذ التفاعلات والخصائص المختلفة، وصولًا إلى دمج المساعدة الذكية أنورا وتطوير نظامها.\n\nاعتمد الموقع على تقنيات الويب الأساسية، وهي HTML5 وCSS3 وJavaScript، دون استخدام أطر عمل للواجهة الأمامية مثل React أو Vue. وتم تطوير تصميم مخصص يدعم الوضع الفاتح والداكن، واللغتين العربية والإنجليزية، مع مراعاة تجربة المستخدم وتوافق الموقع مع مختلف أحجام الشاشات.\n\nلم يكن بناء الموقع مجرد اعتماد على أدوات الذكاء الاصطناعي لتوليد الصفحات أو الأكواد؛ فقد شاركت منار بنفسها في عملية التطوير، وتنفيذ الخصائص، وتنظيم مكونات الموقع، ودمج الخدمات والأنظمة المختلفة، ومراجعة النتائج وتحسينها. استخدمت أدوات الذكاء الاصطناعي كوسيلة مساعدة لتسريع بعض المهام واستكشاف الحلول، مع استمرارها في فهم التنفيذ ومراجعته وتطويره.\n\nوالأهم أن هذا البورتفوليو ليس مشروعًا انتهى عند إطلاقه. لا تزال منار تعمل عليه، وتضيف إليه التحسينات والخصائص الجديدة، وتطوّر تجربة المستخدم والمساعدة الذكية باستمرار. لذلك، النسخة الحالية تمثل مرحلة من رحلة تطوير مستمرة وليست النهاية.",
         "إيش التقنيات والأدوات المستخدمة في بناء البورتفوليو؟":
           "بُني البورتفوليو باستخدام HTML وCSS وJavaScript، بدون الاعتماد على أطر عمل مثل React أو Vue. أما ANURA، المساعد الذكي الموجود في الموقع، فلها واجهة مبنية باستخدام JavaScript وCSS، وتعمل خلفيًا من خلال Cloudflare Workers، مع ربطها بنماذج الذكاء الاصطناعي لتقديم تجربة تفاعلية للزوار.",
@@ -407,13 +403,12 @@
   let feedbackSubmitting = false;
   let feedbackSelectedRating = 0;
   let feedbackThanksTimer = null;
-  let chatMode = "default"; // "default" | "recruiter"
-  let recruiterWelcomeOpen = false;
   let savedMessagesScrollTop = null; // restore transcript scroll after soft dismiss
   let outsideCloseBound = false;
   let els = {};
 
-  function recruiterPack(replyLang) {
+  /** Professional Q&A pack (no UI mode) — curated career answers + suggestion keys */
+  function professionalPack(replyLang) {
     const pack = (typeof window !== "undefined" && window.ANURA_RECRUITER) || {};
     return pack[replyLang === "ar" ? "ar" : "en"] || pack.en || {};
   }
@@ -451,7 +446,9 @@
     const c = COPY[lang];
     if (els.name) els.name.textContent = c.name;
     if (els.title) {
-      els.title.textContent = c.title;
+      const title = c.title || "";
+      els.title.textContent = title;
+      els.title.hidden = !title;
       els.title.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
       els.title.setAttribute("lang", lang);
     }
@@ -491,7 +488,6 @@
       els.disclaimer.setAttribute("lang", lang);
     }
     applyFeedbackCopy();
-    syncRecruiterChrome();
     refreshSuggestionVisibility();
   }
 
@@ -516,34 +512,12 @@
         btn.setAttribute("aria-label", `${c.feedbackRatingLabel || "Rating"}: ${n}`);
       });
     }
+    lockFabLabelLayout();
   }
 
-  function syncRecruiterChrome() {
-    if (!els.root) return;
-    const active = chatMode === "recruiter";
-    els.root.classList.toggle("is-recruiter", active);
-    els.root.dataset.mode = active ? "recruiter" : "default";
-    if (!active) hideRecruiterWelcome();
-    const rp = recruiterPack(lang);
-    const rpEn = recruiterPack("en");
-    if (els.modeBadge) {
-      // Badge label stays English in both UI languages
-      els.modeBadge.textContent = rpEn.modeBadge || "Recruiter Mode";
-      els.modeBadge.hidden = !active;
-    }
-    if (active && recruiterWelcomeOpen) renderRecruiterWelcome();
-    if (els.recruiterFab) {
-      els.recruiterFab.classList.toggle("is-active", active);
-      els.recruiterFab.setAttribute("aria-pressed", active ? "true" : "false");
-      // Icon-only control: visible text removed; keep English accessible name/tooltip
-      const tip = "Recruiter Mode";
-      const aria = active ? (rp.exitLabel || "Exit Recruiter Mode") : tip;
-      if (els.recruiterLabel) els.recruiterLabel.textContent = tip;
-      els.recruiterFab.setAttribute("aria-label", aria);
-      els.recruiterFab.setAttribute("title", tip);
-    }
-    if (els.recruiterFab) els.recruiterFab.disabled = Boolean(suggestionsPaused);
-  }
+
+
+
 
   function isWelcomeText(text) {
     const t = String(text || "").trim();
@@ -566,7 +540,6 @@
         bubble.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
       }
     });
-    if (recruiterWelcomeOpen) renderRecruiterWelcome();
     refreshSuggestionVisibility();
   }
 
@@ -878,7 +851,8 @@
     maxGy: 1.0,
     // Whole-eye pair travel (px) — both ovals translate together
     maxEx: 7.5,
-    maxEy: 6.2,
+    maxEyUp: 3.8,
+    maxEyDown: 5.4,
     eyeFloor: 0.35,
     radius: 360,
     lerp: 0.09,
@@ -1025,8 +999,9 @@
     // Whole-eye pair: both ovals share the same offset toward the cursor
     const eyeAmp = TRACK.eyeFloor + (1 - TRACK.eyeFloor) * strength;
     trackTarget.ex = nx * TRACK.maxEx * eyeAmp;
-    trackTarget.ey = ny * TRACK.maxEy * eyeAmp;
-    // Glass lighting: gloss + purple/pink/peach bloom follow cursor
+    const maxEy = ny < 0 ? TRACK.maxEyUp : TRACK.maxEyDown;
+    trackTarget.ey = ny * maxEy * eyeAmp;
+    // Glass lighting: gloss + wine/champagne bloom follow cursor
     trackTarget.lx = TRACK.ambientLx + nx * 30 * strength;
     trackTarget.ly = TRACK.ambientLy + ny * 26 * strength;
     trackTarget.li = TRACK.ambientLi + strength * 0.42;
@@ -1188,7 +1163,6 @@
           <div class="anura-header-text">
             <span class="anura-name" id="anuraName"></span>
             <span class="anura-title" id="anuraTitle"></span>
-            <span class="anura-mode-badge" id="anuraModeBadge" hidden></span>
           </div>
           <div class="anura-header-actions">
             <button type="button" class="anura-lang" id="anuraLang" aria-pressed="false"></button>
@@ -1198,13 +1172,6 @@
           </div>
         </header>
         <div class="anura-stage" id="anuraStage">${characterHTML("is-idle")}</div>
-        <div class="anura-welcome" id="anuraWelcome" hidden>
-          <div class="anura-welcome-card">
-            <h2 class="anura-welcome-title" id="anuraWelcomeTitle"></h2>
-            <p class="anura-welcome-desc" id="anuraWelcomeDesc"></p>
-            <div class="anura-welcome-chips" id="anuraWelcomeChips" role="group"></div>
-          </div>
-        </div>
         <div class="anura-messages" id="anuraMessages" role="log" aria-live="polite"></div>
         <div class="anura-suggest-dock" id="anuraSuggestDock">
           <div class="anura-suggest-pop" id="anuraSuggestPop" role="group" hidden></div>
@@ -1212,10 +1179,6 @@
             <button type="button" class="anura-suggest-fab" id="anuraSuggestFab" aria-expanded="false" aria-controls="anuraSuggestPop">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
               <span id="anuraSuggestLabel"></span>
-            </button>
-            <button type="button" class="anura-suggest-fab anura-recruiter-fab" id="anuraRecruiterFab" aria-pressed="false" title="Recruiter Mode">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><circle cx="12" cy="14" r="1"/></svg>
-              <span id="anuraRecruiterLabel"></span>
             </button>
           </div>
         </div>
@@ -1257,18 +1220,11 @@
       close: document.getElementById("anuraClose"),
       headerAvatar: root.querySelector(".anura-header-avatar"),
       stage: document.getElementById("anuraStage"),
-      welcome: document.getElementById("anuraWelcome"),
-      welcomeTitle: document.getElementById("anuraWelcomeTitle"),
-      welcomeDesc: document.getElementById("anuraWelcomeDesc"),
-      welcomeChips: document.getElementById("anuraWelcomeChips"),
       messages: document.getElementById("anuraMessages"),
       suggestDock: document.getElementById("anuraSuggestDock"),
       suggestPop: document.getElementById("anuraSuggestPop"),
       suggestFab: document.getElementById("anuraSuggestFab"),
       suggestLabel: document.getElementById("anuraSuggestLabel"),
-      recruiterFab: document.getElementById("anuraRecruiterFab"),
-      recruiterLabel: document.getElementById("anuraRecruiterLabel"),
-      modeBadge: document.getElementById("anuraModeBadge"),
       suggestions: null,
       form: document.getElementById("anuraForm"),
       input: document.getElementById("anuraInput"),
@@ -1293,29 +1249,31 @@
     setFaceFrame(FRAMES.idle);
     if (!reduced) scheduleBlink();
     bindCursorTracking();
+    lockFabLabelLayout();
+    if (els.root.classList.contains("is-hero-visible")) scheduleFabLabelDismiss(2000);
   }
 
   let heroObserver = null;
   let fabA11yTimer = null;
+  let fabLabelDismissTimer = null;
+  let fabLabelDismissed = false;
+  let fabLabelInteracting = false;
+  // Explicit close (X / Escape / feedback) while on Hero: hide FAB until the
+  // visitor leaves Hero and returns. Soft dismiss (FAB toggle / outside click)
+  // does not set this.
+  let fabSuppressedOnHero = false;
 
-  function isHeroRoute() {
-    // Pretty project paths never show the Hero FAB
-    if (/\/projects\/[a-z0-9-]+\/?$/i.test(location.pathname || "")) return false;
+  function isProjectDeepLink() {
+    // Pretty project paths / query / hash never show the Hero FAB
+    if (/\/projects\/[a-z0-9-]+\/?$/i.test(location.pathname || "")) return true;
     try {
       const q = new URLSearchParams(location.search || "");
-      if (q.get("project")) return false;
+      if (q.get("project")) return true;
     } catch (_) { /* ignore */ }
-
     const raw = (location.hash || "").replace(/^#/, "");
-    if (!raw) return true; // bare homepage
+    if (!raw) return false;
     const hash = decodeURIComponent(raw).toLowerCase();
-    if (!hash || hash === "hero") return true;
-    if (hash.startsWith("project-")) return false;
-
-    // Any other in-page section (about, projects, contact, …) is non-hero
-    const section = document.getElementById(raw) || document.getElementById(hash);
-    if (section && section.id !== "hero") return false;
-    return true;
+    return hash.startsWith("project-");
   }
 
   function isHeroInView(hero) {
@@ -1326,7 +1284,10 @@
   }
 
   function shouldShowFab(hero) {
-    return isHeroRoute() && isHeroInView(hero);
+    // Geometry-first so scroll-back to Hero still works when the site updates
+    // the hash via history.replaceState (no hashchange event).
+    if (isProjectDeepLink()) return false;
+    return isHeroInView(hero);
   }
 
   function settleFabAnimation() {
@@ -1345,6 +1306,52 @@
     window.setTimeout(markSettled, 800);
   }
 
+  function clearFabLabelDismissTimer() {
+    if (fabLabelDismissTimer) {
+      window.clearTimeout(fabLabelDismissTimer);
+      fabLabelDismissTimer = null;
+    }
+  }
+
+  function lockFabLabelLayout() {
+    if (!els.fab || fabLabelDismissed) return;
+    requestAnimationFrame(() => {
+      if (!els.fab || fabLabelDismissed) return;
+      els.fab.style.setProperty("--anura-fab-lock-height", `${els.fab.offsetHeight}px`);
+    });
+  }
+
+  function dismissFabLabel(immediate) {
+    if (!els.fab || fabLabelDismissed) return;
+    fabLabelDismissed = true;
+    fabLabelInteracting = false;
+    clearFabLabelDismissTimer();
+    els.fab.classList.add("is-label-dismissed");
+    if (immediate || reduced) return;
+  }
+
+  function scheduleFabLabelDismiss(delayMs) {
+    if (!els.fab || fabLabelDismissed || fabLabelInteracting) return;
+    if (!els.root.classList.contains("is-hero-visible") || els.root.classList.contains("is-open")) return;
+    clearFabLabelDismissTimer();
+    fabLabelDismissTimer = window.setTimeout(() => {
+      fabLabelDismissTimer = null;
+      dismissFabLabel(false);
+    }, delayMs == null ? 2000 : delayMs);
+  }
+
+  function holdFabLabel() {
+    if (fabLabelDismissed) return;
+    fabLabelInteracting = true;
+    clearFabLabelDismissTimer();
+  }
+
+  function releaseFabLabel() {
+    if (fabLabelDismissed) return;
+    fabLabelInteracting = false;
+    scheduleFabLabelDismiss(140);
+  }
+
   function setFabHeroVisible(visible) {
     if (!els.root) return;
     const next = Boolean(visible);
@@ -1359,7 +1366,10 @@
     if (next) {
       els.fab.removeAttribute("aria-hidden");
       els.fab.removeAttribute("tabindex");
+      lockFabLabelLayout();
+      if (!fabLabelDismissed) scheduleFabLabelDismiss(2000);
     } else {
+      clearFabLabelDismissTimer();
       // Keep focusable until fade finishes, then remove from tab order
       fabA11yTimer = window.setTimeout(() => {
         fabA11yTimer = null;
@@ -1384,37 +1394,70 @@
       settleFabAnimation();
       return;
     }
-    const initiallyVisible = shouldShowFab(hero);
-    setFabHeroVisible(initiallyVisible);
-    if (!initiallyVisible && els.fab) {
+
+    // Single sync path: geometry (+ project-route guard). Does not reopen chat —
+    // only toggles FAB visibility. setFabHeroVisible no-ops when unchanged
+    // (avoids flicker and repeated entrance animations; is-settled is preserved).
+    const syncFromRouteAndGeometry = () => {
+      const onHero = shouldShowFab(hero);
+      if (!onHero) {
+        // Leaving Hero clears an explicit close so the next visit can restore
+        if (fabSuppressedOnHero) fabSuppressedOnHero = false;
+        setFabHeroVisible(false);
+        return;
+      }
+      setFabHeroVisible(!fabSuppressedOnHero);
+    };
+
+    syncFromRouteAndGeometry();
+    if (!els.root.classList.contains("is-hero-visible") && els.fab) {
       els.fab.setAttribute("aria-hidden", "true");
       els.fab.setAttribute("tabindex", "-1");
     }
     settleFabAnimation();
 
-    const syncFromRouteAndGeometry = () => {
-      setFabHeroVisible(shouldShowFab(hero));
-    };
-
-    // Hash / project deep-links resolve before scroll settles — trust the route first
     window.addEventListener("hashchange", syncFromRouteAndGeometry);
     window.addEventListener("popstate", syncFromRouteAndGeometry);
 
-    if (typeof IntersectionObserver !== "function") return;
-    heroObserver = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        // Never override an explicit non-hero route with geometry alone
-        if (!isHeroRoute()) {
-          setFabHeroVisible(false);
-          return;
-        }
-        const visible = Boolean(entry && entry.isIntersecting && entry.intersectionRatio > 0.08);
-        setFabHeroVisible(visible);
-      },
-      { root: null, threshold: [0, 0.08, 0.2, 0.5, 1], rootMargin: "0px 0px -6% 0px" }
-    );
-    heroObserver.observe(hero);
+    // Immediate hide on in-page section jumps; Home/Logo re-show via geometry sync
+    const onSectionNavClick = (e) => {
+      const link = e.target && e.target.closest && e.target.closest('a[href^="#"]');
+      if (!link) return;
+      const href = (link.getAttribute("href") || "").trim();
+      if (!href || href === "#" || href === "#hero") return;
+      if (isProjectDeepLink() || href.startsWith("#project-")) {
+        setFabHeroVisible(false);
+        return;
+      }
+      const id = href.slice(1);
+      const section = document.getElementById(id);
+      if (section && section.id !== "hero") {
+        setFabHeroVisible(false);
+      }
+    };
+    document.addEventListener("click", onSectionNavClick, true);
+
+    let scrollSyncRaf = 0;
+    const onScrollOrResize = () => {
+      if (scrollSyncRaf) return;
+      scrollSyncRaf = window.requestAnimationFrame(() => {
+        scrollSyncRaf = 0;
+        syncFromRouteAndGeometry();
+      });
+    };
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize);
+
+    if (typeof IntersectionObserver === "function") {
+      heroObserver = new IntersectionObserver(
+        () => {
+          syncFromRouteAndGeometry();
+        },
+        { root: null, threshold: [0, 0.08, 0.2, 0.5, 1], rootMargin: "0px 0px -6% 0px" }
+      );
+      heroObserver.observe(hero);
+    }
+
     window.addEventListener(
       "pagehide",
       () => {
@@ -1426,8 +1469,15 @@
           window.clearTimeout(fabA11yTimer);
           fabA11yTimer = null;
         }
+        if (scrollSyncRaf) {
+          window.cancelAnimationFrame(scrollSyncRaf);
+          scrollSyncRaf = 0;
+        }
         window.removeEventListener("hashchange", syncFromRouteAndGeometry);
         window.removeEventListener("popstate", syncFromRouteAndGeometry);
+        window.removeEventListener("scroll", onScrollOrResize);
+        window.removeEventListener("resize", onScrollOrResize);
+        document.removeEventListener("click", onSectionNavClick, true);
       },
       { once: true }
     );
@@ -1519,6 +1569,7 @@
   function bind() {
     els.fab.addEventListener("click", () => {
       if (!els.root.classList.contains("is-hero-visible")) return;
+      dismissFabLabel(true);
       els.root.classList.remove("is-click");
       // Retrigger soft elastic bounce
       void els.root.offsetWidth;
@@ -1534,7 +1585,6 @@
     els.langBtn.addEventListener("click", toggleLang);
     bindFeedbackControls();
     if (els.suggestFab) els.suggestFab.addEventListener("click", toggleSuggestPop);
-    if (els.recruiterFab) els.recruiterFab.addEventListener("click", toggleRecruiterMode);
     els.form.addEventListener("submit", (e) => {
       e.preventDefault();
       const text = els.input.value.trim();
@@ -1553,6 +1603,7 @@
     els.fab.addEventListener("pointerenter", () => {
       if (reduced || els.root.classList.contains("is-open")) return;
       if (!els.root.classList.contains("is-hero-visible")) return;
+      holdFabLabel();
       clearHoverTimers();
       wakeFromSleep("hover");
       hoverResetTimer = window.setTimeout(() => {
@@ -1561,6 +1612,17 @@
           setCharState("idle");
         }
       }, 900);
+    });
+
+    els.fab.addEventListener("pointerleave", () => {
+      if (els.root.classList.contains("is-open")) return;
+      releaseFabLabel();
+    });
+
+    els.fab.addEventListener("focusin", holdFabLabel);
+    els.fab.addEventListener("focusout", () => {
+      if (els.root.classList.contains("is-open")) return;
+      releaseFabLabel();
     });
 
     // Occasional lively pulse while closed (skipped while sleeping / reduced motion)
@@ -1581,10 +1643,12 @@
 
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
+        clearFabLabelDismissTimer();
         clearSleep();
         if (!els.root.classList.contains("is-open")) setCharState("sleeping");
       } else if (!els.root.classList.contains("is-open")) {
         setCharState("idle");
+        if (els.root.classList.contains("is-hero-visible")) scheduleFabLabelDismiss(800);
       }
     });
 
@@ -1730,13 +1794,8 @@
       window.setTimeout(() => {
         if (els.root.classList.contains("is-open")) setCharState("idle");
       }, reduced ? 200 : 900);
-      // Soft-reopen: keep existing transcript / welcome / recruiter UI — never re-run intros
-      if (!hasTranscript && !history.length && chatMode !== "recruiter") showWelcome();
-      else if (chatMode === "recruiter" && recruiterWelcomeOpen) {
-        if (els.welcome) els.welcome.hidden = false;
-      } else if (chatMode === "recruiter" && !hasTranscript && !history.some((m) => m.role === "user")) {
-        showRecruiterWelcome();
-      }
+      // Soft-reopen: keep existing transcript / welcome — never re-run intros
+      if (!hasTranscript && !history.length) showWelcome();
       restoreMessagesScroll();
     } else {
       greetingPlayed = true;
@@ -1763,7 +1822,7 @@
 
   /**
    * Soft dismiss: hide the panel only. Keeps conversation history, scroll,
-   * language, suggest open/intro flags, greetingPlayed, follow-ups, recruiter UI,
+   * language, suggest open/intro flags, greetingPlayed, follow-ups,
    * and feedback eligibility counters alive for the browser session.
    */
   function softCloseChat() {
@@ -1792,10 +1851,15 @@
   function finishCloseChat() {
     // Intentional close (X / Escape / after feedback): still soft-hide so history
     // and intro flags survive reopen; only reset feedback session counters.
+    // Hide FAB until the visitor leaves Hero and returns (soft dismiss does not).
     sessionUserMessages = 0;
     sessionAssistantReplies = 0;
     feedbackOfferedThisSession = false;
     softCloseChat();
+    if (shouldShowFab(document.getElementById("hero"))) {
+      fabSuppressedOnHero = true;
+      setFabHeroVisible(false);
+    }
   }
 
   // Legacy alias used by older call sites
@@ -2020,24 +2084,18 @@
 
   function suggestionItems(replyLang) {
     const packLang = replyLang || lang;
-    const base = chatMode === "recruiter"
-      ? (recruiterPack(packLang).suggestions || [])
-      : (COPY[packLang].suggestions || []);
-    const items = base.slice();
+    const items = (COPY[packLang].suggestions || []).slice();
     const lastUser = [...history].reverse().find((m) => m.role === "user");
     const lastQ = String(lastUser?.content || "").trim().toLowerCase();
     const filtered = lastQ
       ? items.filter((q) => q.trim().toLowerCase() !== lastQ)
       : items;
-    const limit = chatMode === "recruiter" ? 3 : 8;
-    return (filtered.length ? filtered : items).slice(0, limit);
+    return (filtered.length ? filtered : items).slice(0, 8);
   }
 
   function activeSuggestionPack(replyLang) {
     const packLang = replyLang || lang;
-    return chatMode === "recruiter"
-      ? recruiterPack(packLang)
-      : (COPY[packLang] || {});
+    return COPY[packLang] || {};
   }
 
   function resolveSuggestionTopicIndex(query, replyLang) {
@@ -2105,41 +2163,8 @@
     });
   }
 
-  function renderRecruiterWelcome() {
-    if (!els.welcome) return;
-    const rp = recruiterPack(lang);
-    if (els.welcomeTitle) els.welcomeTitle.textContent = rp.welcomeTitle || "";
-    if (els.welcomeDesc) els.welcomeDesc.textContent = rp.welcomeDesc || "";
-    els.welcome.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
-    els.welcome.setAttribute("lang", lang);
-    if (els.welcomeChips) {
-      const items = rp.suggestions || [];
-      els.welcomeChips.innerHTML = items
-        .map((q) => `<button type="button" class="anura-chip anura-welcome-chip">${escapeHtml(q)}</button>`)
-        .join("");
-      els.welcomeChips.querySelectorAll(".anura-welcome-chip").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          if (suggestionsPaused) return;
-          hideRecruiterWelcome();
-          sendMessage(btn.textContent);
-        });
-      });
-    }
-  }
 
-  function showRecruiterWelcome() {
-    recruiterWelcomeOpen = true;
-    if (els.root) els.root.classList.add("is-welcome-recruiter");
-    if (els.welcome) els.welcome.hidden = false;
-    renderRecruiterWelcome();
-    setSuggestOpen(false);
-  }
 
-  function hideRecruiterWelcome() {
-    recruiterWelcomeOpen = false;
-    if (els.root) els.root.classList.remove("is-welcome-recruiter");
-    if (els.welcome) els.welcome.hidden = true;
-  }
 
   function resetSuggestionContext() {
     lastSuggestionTopicIndex = null;
@@ -2147,48 +2172,8 @@
     clearFollowUps();
   }
 
-  function enterRecruiterMode() {
-    if (chatMode === "recruiter") {
-      // Re-open welcome interface without duplicating chat intros
-      if (!els.root.classList.contains("is-open")) openChat({ skipGreeting: true });
-      clearFollowUps();
-      showRecruiterWelcome();
-      syncRecruiterChrome();
-      return;
-    }
-    chatMode = "recruiter";
-    resetSuggestionContext();
-    if (!els.root.classList.contains("is-open")) openChat({ skipGreeting: true });
-    syncRecruiterChrome();
-    applyCopy();
-    // Dedicated welcome screen — do not post the long intro as a chat bubble
-    showRecruiterWelcome();
-    fillSuggestionPop();
-    setCharState("happy");
-    window.setTimeout(() => {
-      if (els.root.classList.contains("is-open")) setCharState("idle");
-    }, reduced ? 200 : 900);
-  }
 
-  function exitRecruiterMode() {
-    if (chatMode !== "recruiter") return;
-    chatMode = "default";
-    resetSuggestionContext();
-    hideRecruiterWelcome();
-    syncRecruiterChrome();
-    applyCopy();
-    fillSuggestionPop();
-    setSuggestOpen(false);
-    // Return to normal ANURA welcome when there is no user conversation yet
-    const hasUser = history.some((m) => m.role === "user");
-    if (!hasUser) showWelcome();
-  }
 
-  function toggleRecruiterMode() {
-    if (suggestionsPaused) return;
-    if (chatMode === "recruiter") exitRecruiterMode();
-    else enterRecruiterMode();
-  }
 
   function setSuggestOpen(open, opts) {
     if (!els.suggestDock || !els.suggestFab || !els.suggestPop) return;
@@ -2270,7 +2255,6 @@
       });
     });
     if (els.suggestFab) els.suggestFab.disabled = Boolean(suggestionsPaused);
-    if (els.recruiterFab) els.recruiterFab.disabled = Boolean(suggestionsPaused);
   }
 
   function addBubble(text, who, opts) {
@@ -2305,11 +2289,9 @@
     suggestionsPaused = true;
     clearFollowUps();
     clearSuggestIntroTimers();
-    if (recruiterWelcomeOpen) hideRecruiterWelcome();
     // Selecting a suggestion (or sending while open) collapses into Ideas
     setSuggestOpen(false, { collapseInto: true });
     if (els.suggestFab) els.suggestFab.disabled = true;
-    if (els.recruiterFab) els.recruiterFab.disabled = true;
     if (replyLang !== lang) setLang(replyLang);
     const topicIndex = resolveSuggestionTopicIndex(text, replyLang);
     if (topicIndex != null) lastSuggestionTopicIndex = topicIndex;
@@ -2343,7 +2325,6 @@
     } finally {
       suggestionsPaused = false;
       if (els.suggestFab) els.suggestFab.disabled = false;
-      if (els.recruiterFab) els.recruiterFab.disabled = false;
       els.send.disabled = false;
       window.setTimeout(() => setCharState("idle"), 700);
     }
@@ -2428,18 +2409,11 @@
     if (/(brief|quick|short|summary|باختصار|موجز|ملخص)/i.test(q)) depth = "quick";
     if (/(case study|deep dive|in depth|تفصيلاً|بالتفصيل|دراسة)/i.test(q)) depth = "case";
     if (/(interview|explain like|محادثة مقابلة)/i.test(q)) depth = "interview";
-    if (/(recruiter summary|for a recruiter|للموظّف|للمسؤول)/i.test(q)) depth = "recruiter";
-
-    if (chatMode === "recruiter") {
-      modes.add("recruiter");
-      if (depth === "detailed") depth = "recruiter";
-      // Job description paste / match requests
-      if (/(job description|role description|hiring for|requirements|وصف\s*وظيف|متطلبات|شاغر)/i.test(q) || q.length > 280) {
-        depth = "recruiter";
-      }
+    if (/(recruiter summary|for a recruiter|job description|role description|hiring for|requirements|للموظّف|للمسؤول|وصف\s*وظيف|متطلبات|شاغر)/i.test(q) || (modes.has("recruiter") && q.length > 280)) {
+      depth = "recruiter";
     }
 
-    return { modes: [...modes], depth, sessionMode: chatMode };
+    return { modes: [...modes], depth, sessionMode: "default" };
   }
 
   function scoreChunk(chunk, tokens, intent) {
@@ -2717,7 +2691,7 @@
     const parts = ordered.map((row) => row.chunk.text.trim());
     let text = shapeAnswer(parts, replyLang, intent);
 
-    // Soft lead-in for recruiter mode
+    // Soft lead-in for concise professional answers
     if (intent.modes.includes("recruiter") && intent.depth === "quick" && replyLang === "en") {
       text = text.replace(/^Manar Alharbi is/, "In short, Manar Alharbi is");
     }
@@ -2736,15 +2710,11 @@
 
   function suggestedAnswer(query, replyLang) {
     const pack = COPY[replyLang] || {};
-    const recruiter = recruiterPack(replyLang);
-    const maps = [];
-    if (chatMode === "recruiter") {
-      maps.push(recruiter.suggestionAnswers || {});
-      maps.push(pack.suggestionAnswers || {});
-    } else {
-      maps.push(pack.suggestionAnswers || {});
-      maps.push(recruiter.suggestionAnswers || {});
-    }
+    const professional = professionalPack(replyLang);
+    const maps = [
+      pack.suggestionAnswers || {},
+      professional.suggestionAnswers || {},
+    ];
     const key = normalizeSuggestKey(query);
     if (!key) return null;
     for (const map of maps) {
@@ -2752,9 +2722,10 @@
         if (normalizeSuggestKey(q) === key) return a;
       }
     }
-    const suggestionLists = chatMode === "recruiter"
-      ? [recruiter.suggestions || [], pack.suggestions || []]
-      : [pack.suggestions || [], recruiter.suggestions || []];
+    const suggestionLists = [
+      pack.suggestions || [],
+      professional.suggestions || [],
+    ];
     for (let i = 0; i < suggestionLists.length; i += 1) {
       const map = maps[i] || {};
       for (const q of suggestionLists[i]) {

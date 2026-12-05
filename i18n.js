@@ -597,6 +597,7 @@
       "certs.section.topics": "Key Topics",
       "certs.section.modules": "Training Modules",
       "certs.section.learned": "What I Learned",
+      "certs.seeProject": "See the project",
       "certs.detailsAria": "View details: {title}",
 
       "contact.label": "05 — Contact",
@@ -887,6 +888,7 @@
       "certs.section.topics": "المواضيع الرئيسية",
       "certs.section.modules": "وحدات التدريب",
       "certs.section.learned": "ما تعلمته",
+      "certs.seeProject": "الانتقال للمشروع",
       "certs.detailsAria": "عرض التفاصيل: {title}",
 
       "contact.label": "٠٥ تواصل",
@@ -905,27 +907,29 @@
 
   /** Project copy keyed by English title (stable ids). */
   const PROJECTS = {
-    "AraInsights — Intelligent Arabic Review Analytics": {
+    "AraInsights — Arabic Customer Review Analytics System": {
       en: {
-        title: "AraInsights — Intelligent Arabic Review Analytics",
-        badge: "AI Capstone",
+        title: "AraInsights — Arabic Customer Review Analytics System",
+        badge: "NLP & Generative AI",
+        overviewBadge: "AI Program Capstone | Samsung Innovation Campus × Misk",
         desc:
           "Businesses often struggle to understand customer feedback when reviews contain different Arabic dialects, informal expressions, and writing styles. Important opinions can easily get lost among large volumes of comments, making it difficult to identify recurring concerns and use feedback to improve services, especially when advanced language models require resources that smaller businesses may not have.\n\nAraInsights was developed to turn Arabic customer reviews into clear, useful business insights. Users can enter reviews manually or upload CSV files, then explore the results through an interactive dashboard featuring sentiment distribution, review filters, and individual feedback. The platform also supports Arabic and English, including RTL layout, and allows users to download their analysis results.\n\nAt its core, AraInsights uses a fine-tuned Arabic language model to classify reviews as positive or negative, alongside Gemini integration to generate summaries and deeper insights. Each insight is linked to its supporting Arabic quotes and review IDs, allowing users to trace conclusions back to the original feedback. By combining sentiment analysis, an interactive experience, and evidence-linked insights, AraInsights helps businesses better understand their customers and make more informed decisions.",
         metricsSummary:
           "Dataset of 5,000 final Arabic reviews across 12 companies. Best fine-tuned model: Gemma-4-E2B-it with SFT + LoRA. Test metrics below are held-out evaluation results.",
       },
       ar: {
-        title: "AraInsights — تحليل ذكي لمراجعات العملاء بالعربية",
-        badge: "مشروع ذكاء اصطناعي",
+        title: "AraInsights — نظام تحليل مراجعات العملاء العربية",
+        badge: "معالجة اللغة الطبيعية والذكاء الاصطناعي التوليدي",
+        overviewBadge: "مشروع برنامج الذكاء الاصطناعي | Samsung Innovation Campus × مسك",
         desc:
-          "تواجه الشركات صعوبة في فهم آراء عملائها عندما تتراكم المراجعات المكتوبة باللهجات والتعبيرات العربية المختلفة. فوسط هذا الكم من التعليقات، قد تضيع ملاحظات مهمة يصعب تحليلها والاستفادة منها في تحسين الخدمات، خاصة مع محدودية الموارد اللازمة لتشغيل النماذج اللغوية الكبيرة.\n\nمن هنا جاءت AraInsights، وهي منصة ذكية تحوّل المراجعات العربية إلى رؤى واضحة تساعد الشركات على فهم تجارب عملائها. تتيح المنصة إدخال المراجعات يدويًا أو رفعها عبر ملفات CSV، ثم تحليلها وعرض نتائجها في لوحة تفاعلية تشمل توزيع المشاعر، واستعراض المراجعات وتصفيتها، مع دعم اللغتين العربية والإنجليزية وإمكانية تحميل النتائج.\n\nتعتمد المنصة على نموذج لغوي عربي جرى تحسينه لتصنيف المراجعات إلى إيجابية أو سلبية، إلى جانب دمج Gemini لإنشاء ملخصات ورؤى تساعد على فهم آراء العملاء بشكل أعمق. كما تربط كل استنتاج بالاقتباسات العربية ومعرّفات المراجعات التي تدعمه، ليتمكن المستخدم من الرجوع إلى مصدره. وهكذا تجمع AraInsights بين تحليل المشاعر وتجربة الاستخدام التفاعلية والرؤى المدعومة بآراء العملاء لمساعدة الشركات على اتخاذ قرارات أكثر وعيًا.",
+          "تواجه الشركات صعوبة في فهم آراء عملائها عندما تتراكم المراجعات المكتوبة باللهجات والتعبيرات العربية المختلفة. فوسط هذا الكم من التعليقات، قد تضيع ملاحظات مهمة يصعب تحليلها والاستفادة منها في تحسين الخدمات، خاصة مع محدودية الموارد اللازمة لتشغيل النماذج اللغوية الكبيرة.\n\nمن هنا جاءت فكرة AraInsights، وهي منصة ذكية تحوّل المراجعات العربية إلى رؤى واضحة تساعد الشركات على فهم تجارب عملائها. تتيح المنصة إدخال المراجعات يدويًا أو رفعها عبر ملفات CSV، ثم تحليلها وعرض نتائجها في لوحة تفاعلية تشمل توزيع المشاعر، واستعراض المراجعات وتصفيتها، مع دعم اللغتين العربية والإنجليزية وإمكانية تحميل النتائج.\n\nتعتمد المنصة على نموذج لغوي عربي جرى تحسينه لتصنيف المراجعات إلى إيجابية أو سلبية، إلى جانب دمج Gemini لإنشاء ملخصات ورؤى تساعد على فهم آراء العملاء بشكل أعمق. كما تربط كل استنتاج بالاقتباسات العربية ومعرّفات المراجعات التي تدعمه، ليتمكن المستخدم من الرجوع إلى مصدره. وهكذا تجمع AraInsights بين تحليل المشاعر وتجربة الاستخدام التفاعلية والرؤى المدعومة بآراء العملاء لمساعدة الشركات على اتخاذ قرارات أكثر وعيًا.",
         metricsSummary:
           "مجموعة بيانات من 5,000 مراجعة عربية نهائية عبر 12 شركة. أفضل نموذج مضبوط: Gemma-4-E2B-it مع SFT وLoRA. مقاييس الاختبار أدناه من مجموعة اختبار منفصلة.",
       },
     },
-    "KHOTAA — Smart Diabetic Foot Monitoring Platform": {
+    "KHOTAA — Diabetic Complications Monitoring & Prevention System": {
       en: {
-        title: "KHOTAA — Smart Diabetic Foot Monitoring Platform",
+        title: "KHOTAA — Diabetic Complications Monitoring & Prevention System",
         badge: "Graduation Project",
         desc:
           "People with diabetes are at increased risk of foot complications due to nerve damage and reduced blood circulation. Nerve damage can reduce the ability to feel pain, heat, or injuries, making it difficult to notice wounds, repeated pressure, or early signs of tissue damage. Poor circulation can also delay wound healing, increasing the risk of ulcers and infections that may lead to serious complications.\n\nTo address this challenge, KHOTAA was developed as a smart system for continuous foot health monitoring and early identification of potential warning signs. It uses a smart insole concept equipped with sensors that measure foot pressure, temperature, and blood perfusion index using PPG. Pressure readings help identify areas exposed to repeated stress, temperature changes may indicate potential inflammation, and perfusion measurements provide insight into blood circulation. These readings are analyzed through a rule-based expert system to identify conditions that may require attention and generate alerts.\n\nKHOTAA also integrates AI-based foot image analysis to support diabetic foot ulcer classification and assessment, alongside health monitoring plans and remote medical consultation booking. By combining sensor-based monitoring, intelligent analysis, and access to medical follow-up, the platform aims to support more proactive diabetic foot care.",
@@ -933,17 +937,17 @@
           "Six deep learning models were trained and evaluated for diabetic foot image classification. EfficientNetV2-S achieved the highest performance and was selected as the final model. Sensor monitoring was tested separately via simulation and is not part of these scores.",
       },
       ar: {
-        title: "خُطى — منصة ذكية لمراقبة صحة القدم لدى مرضى السكري",
-        badge: "مشروع تخرج",
+        title: "خطى — نظام المراقبة والوقاية من مضاعفات السكري",
+        badge: "مشروع التخرج",
         desc:
           "يُعدّ مرضى السكري أكثر عرضة لمضاعفات القدم نتيجة تأثير المرض على الأعصاب والأوعية الدموية؛ فقد يؤدي تلف الأعصاب إلى فقدان الإحساس بالألم والحرارة، مما يجعل المريض أقل قدرة على ملاحظة الجروح أو الإصابات أو الضغط المتكرر على مناطق معينة من القدم. كما قد يؤدي ضعف الدورة الدموية إلى تأخر التئام الجروح وزيادة احتمالية تطورها إلى تقرحات والتهابات قد تصل في الحالات المتقدمة إلى مضاعفات خطيرة.\n\nلمعالجة هذا التحدي، جاء مشروع خُطى كنظام ذكي يهدف إلى مراقبة صحة القدم بصورة مستمرة والمساعدة في اكتشاف المؤشرات المبكرة للمخاطر. يعتمد النظام على نعل ذكي مزود بحساسات لقياس ضغط القدم ودرجة حرارتها ومؤشر التروية الدموية باستخدام مستشعر PPG؛ إذ تساعد قراءات الضغط في تحديد المناطق التي تتعرض لإجهاد متكرر، وقد تشير التغيرات في درجة الحرارة إلى وجود التهاب محتمل، بينما يساهم مؤشر التروية في متابعة تدفق الدم إلى القدم. تُحلّل هذه القراءات باستخدام نظام خبير قائم على القواعد لتحديد الحالات التي تستدعي الانتباه وإصدار التنبيهات.\n\nويجمع خُطى بين مراقبة الحساسات وتحليل صور القدم باستخدام الذكاء الاصطناعي للمساعدة في تصنيف تقرحات القدم وتقييم حالتها، إلى جانب توفير خطة متابعة صحية وإمكانية حجز استشارات طبية عن بُعد. وبذلك يربط المشروع بين المراقبة المستمرة والتحليل الذكي والمتابعة الطبية في منصة واحدة.",
         metricsSummary:
           "دُرّبت ستة نماذج تعلّم عميق وقُيّمت لتصنيف حالات القدم من صور القدم ضمن مشروع خُطى. حقّق EfficientNetV2-S أعلى أداء بدقة اختبار 84.04٪ واختير النموذج النهائي. مسار الحساسات منفصل عن تقييم نموذج الصور، واختُبرت قراءاته وتدفّق البيانات بالمحاكاة.",
       },
     },
-    "AI-Based Collapse Detection in Hajj Crowds": {
+    "Hajj & Umrah Crowd Collapse Detection System": {
       en: {
-        title: "AI-Based Collapse Detection in Hajj Crowds",
+        title: "Hajj & Umrah Crowd Collapse Detection System",
         badge: "Computer Vision",
         desc:
           "During Hajj, large numbers of pilgrims gather in crowded areas, making continuous safety monitoring and rapid emergency response challenging. Some pilgrims may faint or collapse within dense crowds, where identifying them and reaching them quickly can be difficult, particularly when visibility is limited.\n\nTo address this challenge, this project uses computer vision to analyze crowd footage and automatically detect potential collapse incidents. By examining video frames and recognizing visual patterns associated with people falling, the system aims to identify and highlight potential incidents for monitoring teams, supporting crowd surveillance and helping responders locate individuals who may need assistance.",
@@ -951,7 +955,7 @@
           "YOLOv8 model evaluated on a held-out test set for detecting potential collapse incidents in Hajj crowd scenes. Trained to distinguish between passed-out individuals and normal persons in dense crowd conditions.",
       },
       ar: {
-        title: "نظام ذكي لرصد حالات السقوط في حشود الحج",
+        title: "نظام اكتشاف حالات السقوط في حشود الحج والعمرة",
         badge: "رؤية حاسوبية",
         desc:
           "خلال موسم الحج، تشهد المشاعر المقدسة تجمع أعداد كبيرة من الحجاج في مساحات محدودة، مما يجعل مراقبة سلامتهم والتعامل السريع مع الحالات الطارئة تحديًا كبيرًا. فقد يتعرض بعض الحجاج للإغماء أو السقوط وسط الحشود، ويصبح اكتشاف حالتهم والتدخل لمساعدتهم أمرًا صعبًا، خاصة عندما تكون الرؤية محدودة بسبب كثافة الأشخاص.\n\nلمعالجة هذه المشكلة، يهدف المشروع إلى تطوير نظام ذكي يستخدم الرؤية الحاسوبية لتحليل مشاهد الحشود واكتشاف حالات سقوط الأشخاص تلقائيًا. يعتمد النظام على تحليل مقاطع الفيديو والتعرف على الأنماط البصرية المرتبطة بالسقوط، بهدف تحديد الحالات المحتملة وإبرازها لفرق المتابعة، مما يساعد على تسهيل مراقبة الحشود وتسريع الوصول إلى الأشخاص الذين قد يحتاجون إلى المساعدة.",
@@ -959,48 +963,48 @@
           "قُيّم نموذج YOLOv8 على مجموعة اختبار منفصلة لرصد حالات السقوط المحتملة في مشاهد حشود الحج. النتائج الموثّقة: mAP@0.5 بنسبة 93.35٪، وmAP@0.5:0.95 بنسبة 76.44٪، وPrecision 88.96٪، وRecall 89.08٪، وF1-Score 89.02٪، مع أداء لكل فئة مثل Passed Out وNormal Person.",
       },
     },
-    "AI-Powered Early Skin Cancer Detection Platform": {
+    "Early Skin Cancer Detection System": {
       en: {
-        title: "AI-Powered Early Skin Cancer Detection Platform",
-        badge: "AI / Healthcare",
+        title: "Early Skin Cancer Detection System",
+        badge: "Computer Vision",
         desc:
           "Some forms of skin cancer appear as changes in the appearance of moles and skin lesions. Distinguishing normal skin changes from potentially concerning signs can be difficult, making early assessment and monitoring important for identifying cases that may require medical attention.\n\nThis platform uses artificial intelligence to analyze skin images, recognize visual patterns in skin lesions, and classify them according to the categories learned by the model. Users can upload an image and receive an initial analysis that may help identify cases requiring further medical evaluation. The platform also provides an interactive interface for presenting the analysis results in a clear and accessible way.",
         metricsSummary:
           "Multi-task deep learning system evaluated across three tasks: classification, segmentation, and detection. Best classification model (ResNet50) achieved 86.97% accuracy. SegFormer led segmentation with 92.57% Dice Score. YOLOv8 handled detection with 88.37% IoU.",
       },
       ar: {
-        title: "منصة ذكية للكشف المبكر عن سرطان الجلد",
-        badge: "ذكاء اصطناعي / رعاية صحية",
+        title: "نظام الكشف المبكر عن سرطان الجلد",
+        badge: "رؤية حاسوبية",
         desc:
           "تظهر بعض أنواع سرطان الجلد على شكل تغيرات في مظهر الشامات والآفات الجلدية، وقد يكون من الصعب التمييز بين العلامات الطبيعية والتغيرات التي تستدعي فحصًا طبيًا. وتزداد أهمية الانتباه لهذه التغيرات ومتابعتها، لأن اكتشاف الحالات المشتبه بها في مراحل مبكرة يساعد على توجيه المريض للحصول على التقييم الطبي المناسب.\n\nمن هنا جاءت فكرة هذه المنصة، التي تستخدم الذكاء الاصطناعي لتحليل صور الجلد والتعرف على الأنماط البصرية للآفات الجلدية وتصنيفها وفق الفئات التي تدرب عليها النموذج. تتيح المنصة للمستخدم رفع صورة للحصول على نتيجة تحليل أولية تساعد في التعرف على الحالات التي قد تستدعي مراجعة مختص. كما توفر واجهة تفاعلية لعرض نتائج التحليل بطريقة واضحة وسهلة الفهم.",
         metricsSummary:
           "قُيّم النظام عبر ثلاث مهام. أفضل نموذج تصنيف (ResNet50) حقّق دقة 86.97٪. تصدّر SegFormer التجزئة بدرجة Dice 92.57٪ ودقة بكسل 95.97٪. وتولّى YOLOv8 الكشف بمتوسط IoU بلغ 88.37٪ وmAP@0.5 بلغ 60.76٪.",
       },
     },
-    "ShipSmart — Shipment Management and Tracking Platform": {
+    "ShipSmart — Shipment Tracking & Management Platform": {
       en: {
-        title: "ShipSmart — Shipment Management and Tracking Platform",
+        title: "ShipSmart — Shipment Tracking & Management Platform",
         badge: "Web App",
         desc:
           "Tracking shipments can become difficult when delivery information is spread across different services and providers. Users may need to check shipment statuses, access delivery details, and manage related documents in one place, while administrators need an organized way to oversee shipments and manage operations.\n\nShipSmart addresses this challenge through a web platform that brings these tasks together. It allows users to track shipments through external tracking services, search and filter shipment records, and manage related documents. It also provides an administrative dashboard for organizing shipment data, users, and operations. My contribution covered frontend development, backend services, and API integration to connect the platform's functionality.",
       },
       ar: {
-        title: "ShipSmart — منصة إدارة وتتبع الشحنات",
+        title: "ShipSmart — منصة تتبع وإدارة الشحنات",
         badge: "تطبيق ويب",
         desc:
           "قد يواجه المستخدمون صعوبة في متابعة شحناتهم عندما تكون معلومات التوصيل موزعة بين خدمات وشركات مختلفة، خاصة عند الحاجة إلى معرفة حالة الشحنة وتفاصيلها وإدارة المستندات المرتبطة بها من مكان واحد. كما تحتاج الجهات المسؤولة عن إدارة الشحنات إلى وسيلة منظمة لمتابعة الطلبات والتحكم في العمليات الإدارية.\n\nتقدم ShipSmart منصة ويب تجمع هذه المهام في مكان واحد، حيث تتيح للمستخدمين متابعة الشحنات من خلال ربطها بخدمات التتبع الخارجية، والبحث عن الشحنات وتصفيتها، وإدارة المستندات المرتبطة بها. كما توفر لوحة تحكم إدارية لتنظيم البيانات والعمليات وإدارة المستخدمين والشحنات. شمل عملي تطوير الواجهات الأمامية والخدمات الخلفية، وربط واجهات البرمجة لضمان تكامل وظائف المنصة.",
       },
     },
-    "The Metropolitan Museum of Art App": {
+    "The Met Explorer — Metropolitan Museum of Art Mobile Application": {
       en: {
-        title: "The Metropolitan Museum of Art App",
+        title: "The Met Explorer — Metropolitan Museum of Art Mobile Application",
         badge: "Mobile App",
         desc:
           "Museums contain extensive collections of artworks, which can be difficult to explore without a digital experience that makes browsing and discovering information easier. Visitors may need to navigate through large collections to find specific artworks and learn more about their details.\n\nThis project provides an interactive application for exploring The Metropolitan Museum of Art's collection. It allows users to browse artworks, search for specific pieces, and access detailed information through an organized and user-friendly interface. The application is designed for mobile devices, making the museum's collection easier to explore and interact with.\n\nI developed this application during my training at SAUDIA Airlines using Angular, Ionic, and TypeScript, integrating APIs to retrieve and display artwork information.",
       },
       ar: {
-        title: "تطبيق متحف المتروبوليتان للفنون",
-        badge: "تطبيق جوال",
+        title: "The Met Explorer — تطبيق متحف المتروبوليتان للفنون",
+        badge: "تطوير تطبيقات",
         desc:
           "تضم المتاحف الفنية مجموعات ضخمة من الأعمال التي يصعب استكشافها والوصول إلى تفاصيلها دون وسيلة رقمية تسهّل البحث والتصفح. وقد يحتاج الزائر إلى التنقل بين عدد كبير من الأعمال الفنية لمعرفة معلوماتها واكتشاف القطع التي تهمه.\n\nيقدم هذا المشروع تطبيقًا تفاعليًا لاستكشاف مجموعة متحف المتروبوليتان للفنون، يتيح للمستخدمين تصفح الأعمال الفنية والبحث عنها والوصول إلى تفاصيل كل عمل من خلال واجهة منظمة وسهلة الاستخدام. كما يوفر تجربة مناسبة للأجهزة المحمولة، تساعد المستخدم على استكشاف المجموعة الفنية والتفاعل مع محتواها بصورة أكثر سهولة.\n\nطورت التطبيق خلال تدريبي في الخطوط السعودية باستخدام Angular وIonic وTypeScript، مع ربط واجهات البرمجة للحصول على بيانات الأعمال الفنية وعرضها داخل التطبيق.",
       },
