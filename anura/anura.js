@@ -1715,7 +1715,9 @@
 
     const dx = (to.left + to.width / 2) - (from.left + from.width / 2);
     const dy = (to.top + to.height / 2) - (from.top + from.height / 2);
-    const scale = to.width / from.width;
+    // Clamp so a bad layout measure can never blow the mascot up in the chat
+    const rawScale = to.width / from.width;
+    const scale = Math.min(1, Math.max(0.25, rawScale || 0.4));
     return { stageChar, dx, dy, scale };
   }
 
@@ -1778,12 +1780,47 @@
     });
   }
 
+  function syncMobileViewport() {
+    if (!els.root) return;
+    const vv = window.visualViewport;
+    if (!vv) {
+      els.root.style.setProperty("--anura-vv-height", `${window.innerHeight}px`);
+      els.root.style.setProperty("--anura-kb-inset", "0px");
+      return;
+    }
+    const kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+    els.root.style.setProperty("--anura-vv-height", `${Math.round(vv.height)}px`);
+    els.root.style.setProperty("--anura-kb-inset", `${Math.round(kb)}px`);
+  }
+
+  function bindMobileViewport() {
+    syncMobileViewport();
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", syncMobileViewport);
+      window.visualViewport.addEventListener("scroll", syncMobileViewport);
+    }
+    window.addEventListener("resize", syncMobileViewport);
+  }
+
+  function unbindMobileViewport() {
+    if (window.visualViewport) {
+      window.visualViewport.removeEventListener("resize", syncMobileViewport);
+      window.visualViewport.removeEventListener("scroll", syncMobileViewport);
+    }
+    window.removeEventListener("resize", syncMobileViewport);
+    if (els.root) {
+      els.root.style.removeProperty("--anura-vv-height");
+      els.root.style.removeProperty("--anura-kb-inset");
+    }
+  }
+
   function openChat(opts) {
     clearSleep();
     hideFeedbackPrompt({ resetForm: true });
     els.panel.hidden = false;
     els.root.classList.add("is-open");
     els.fab.setAttribute("aria-expanded", "true");
+    bindMobileViewport();
     const skipGreeting = Boolean(opts && opts.skipGreeting);
     const hasTranscript = Boolean(els.messages && els.messages.childElementCount > 0);
     if (!greetingPlayed && !skipGreeting) {
@@ -1838,6 +1875,7 @@
     if (els.suggestDock) els.suggestDock.classList.remove("is-suggest-intro");
     clearGreetingTimers();
     clearGreetingClasses();
+    unbindMobileViewport();
     els.root.classList.remove("is-open");
     els.fab.setAttribute("aria-expanded", "false");
     setCharState("idle");
