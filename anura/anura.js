@@ -1896,17 +1896,14 @@
   }
 
   function finishCloseChat() {
-    // Intentional close (X / Escape / after feedback): still soft-hide so history
-    // and intro flags survive reopen; only reset feedback session counters.
-    // Hide FAB until the visitor leaves Hero and returns (soft dismiss does not).
+    // Intentional close (X / Escape / after feedback): soft-hide the panel so
+    // history and intro flags survive reopen; only reset feedback session counters.
+    // Keep the Hero FAB visible while the visitor remains on Hero — they can
+    // reopen by tapping the avatar. Leaving Hero still hides via geometry sync.
     sessionUserMessages = 0;
     sessionAssistantReplies = 0;
     feedbackOfferedThisSession = false;
     softCloseChat();
-    if (shouldShowFab(document.getElementById("hero"))) {
-      fabSuppressedOnHero = true;
-      setFabHeroVisible(false);
-    }
   }
 
   // Legacy alias used by older call sites
