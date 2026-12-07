@@ -222,11 +222,17 @@ const metricsSVG  = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none"
 const overviewSVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>`;
 const demoSVG     = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>`;
 
+/* Nested controls that must keep their own action (not open the card modal). */
+const PROJECTS_NESTED_ACTIONS =
+  "a, button, input, textarea, select, label, summary, .card-action, [data-project-action]";
+
+/* Drag-scroll should also ignore footer chrome so swipes on tags don't fight buttons. */
 const PROJECTS_INTERACTIVE =
-  "a, button, input, textarea, select, label, summary, .card-action, .card-footer, .card-actions, [role='button'], [role='link']";
+  `${PROJECTS_NESTED_ACTIONS}, .card-footer, .card-actions, [role='button'], [role='link']`;
 
 let openMetricsModalFn = null;
 let closeMetricsModalFn = null;
+let resetMetricsTabFn = null;
 let openOverviewModalFn = null;
 let closeOverviewModalFn = null;
 let openVideoModalFn = null;
@@ -234,6 +240,20 @@ let openCertModalFn = null;
 let resetProjectsDragState = null;
 let syncProjectRouteFn = null;
 let clearProjectRouteFn = null;
+let suppressProjectCardClickUntil = 0;
+let lastProjectCardOpenAt = 0;
+let lastProjectCardOpenIdx = -1;
+
+function isProjectsNestedAction(target, card) {
+  const hit = target?.closest?.(PROJECTS_NESTED_ACTIONS);
+  if (!hit) return false;
+  if (card && (hit === card || !card.contains(hit))) return false;
+  return true;
+}
+
+function shouldSuppressProjectCardClick() {
+  return performance.now() < suppressProjectCardClickUntil;
+}
 
 function tt(key, fallback, vars) {
   if (window.PortfolioI18n && typeof window.PortfolioI18n.t === "function") {
@@ -498,9 +518,14 @@ function projectCardHTML(p, i) {
   const { footerHTML } = projectCardFooterHTML(p, i, display);
   const slug = String(p.slug || `project-${i}`).toLowerCase();
   const cardId = `project-${slug}`;
+  const openAria = tt(
+    "projects.openOverviewAria",
+    `Open overview for ${display.title}`,
+    { title: display.title }
+  );
 
   return `
-    <article class="project-card reveal" id="${cardId}" data-idx="${i}" data-slug="${slug}" style="transition-delay:${i * 100}ms" role="article">
+    <article class="project-card reveal" id="${cardId}" data-idx="${i}" data-slug="${slug}" style="transition-delay:${i * 100}ms" role="article" tabindex="0" aria-label="${escapeHtml(openAria)}">
       <div class="card-visual">
         <div class="card-visual-bg${p.image ? '' : ' card-grad'}" ${p.image ? `style="background-image:url('${p.image}');background-size:cover;background-position:center;background-blend-mode:normal;"` : ''}></div>
         ${p.image ? '' : `<div class="card-visual-icon" aria-hidden="true">${p.icon}</div>`}
@@ -2330,6 +2355,12 @@ function initMetricsModal() {
     if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
   });
 
+  resetMetricsTabFn = () => {
+    activeTab = "overview";
+    activeFilter = null;
+    if (hasBreakdownTab) switchTab("overview");
+  };
+
   openMetricsModalFn = openModal;
   closeMetricsModalFn = closeModal;
 }
@@ -2469,12 +2500,31 @@ function initVideoModal() {
   openVideoModalFn = openVideo;
 }
 
+function activateProjectCard(idx, opts = {}) {
+  const now = performance.now();
+  // Guard against touch ghost clicks that re-fire while the modal is opening/open.
+  if (idx === lastProjectCardOpenIdx && now - lastProjectCardOpenAt < 450) {
+    const overviewOpen = document.getElementById("overviewModal")?.classList.contains("open");
+    const metricsOpen = document.getElementById("metricsModal")?.classList.contains("open");
+    if (overviewOpen || metricsOpen) return false;
+  }
+  lastProjectCardOpenIdx = idx;
+  lastProjectCardOpenAt = now;
+  return openProjectDetails(idx, {
+    preferOverview: true,
+    resetTab: true,
+    routeMode: opts.routeMode || "push",
+    updateRoute: opts.updateRoute,
+  });
+}
+
 function initProjectCardClicks() {
   const grid = document.getElementById("projectsGrid");
   if (!grid) return;
 
   grid.addEventListener("pointerdown", e => {
-    if (e.target.closest(".card-metrics-btn, .card-overview-btn, .card-link-video, .card-action")) {
+    // Keep nested actions out of the horizontal drag gesture recognizer.
+    if (isProjectsNestedAction(e.target)) {
       e.stopPropagation();
     }
   });
@@ -2483,13 +2533,15 @@ function initProjectCardClicks() {
     const metricsBtn = e.target.closest(".card-metrics-btn");
     if (metricsBtn) {
       e.stopPropagation();
-      openMetricsModalFn?.(Number(metricsBtn.dataset.idx));
+      // Metrics button keeps its own action; always land on Metrics Overview tab.
+      openMetricsModalFn?.(Number(metricsBtn.dataset.idx), { preserveTab: false });
       return;
     }
 
     const overviewBtn = e.target.closest(".card-overview-btn");
     if (overviewBtn) {
       e.stopPropagation();
+      resetMetricsTabFn?.();
       openOverviewModalFn?.(Number(overviewBtn.dataset.idx));
       return;
     }
@@ -2502,13 +2554,25 @@ function initProjectCardClicks() {
       return;
     }
 
-    // Card body click → open project details (overview) + shareable URL
-    if (e.target.closest(PROJECTS_INTERACTIVE)) return;
     const card = e.target.closest(".project-card[data-idx]");
     if (!card || !grid.contains(card)) return;
+    // Nested links/buttons keep their own actions and must not open the modal.
+    if (isProjectsNestedAction(e.target, card)) return;
+    if (shouldSuppressProjectCardClick()) return;
+
     const idx = Number(card.dataset.idx);
     if (!Number.isFinite(idx)) return;
-    openProjectDetails(idx, { routeMode: "push" });
+    activateProjectCard(idx, { routeMode: "push" });
+  });
+
+  grid.addEventListener("keydown", e => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const card = e.target.closest?.(".project-card[data-idx]");
+    if (!card || e.target !== card || !grid.contains(card)) return;
+    e.preventDefault();
+    const idx = Number(card.dataset.idx);
+    if (!Number.isFinite(idx)) return;
+    activateProjectCard(idx, { routeMode: "push" });
   });
 }
 
@@ -2587,7 +2651,12 @@ function getProjectSlugFromLocation(loc = window.location) {
 function openProjectDetails(idx, opts = {}) {
   const project = projects[idx];
   if (!project) return false;
-  if (project.desc) {
+
+  const preferOverview = opts.preferOverview !== false;
+  if (opts.resetTab !== false) resetMetricsTabFn?.();
+
+  // Card / shared entry always prefers the Overview (نظرة عامة) surface.
+  if (preferOverview && project.desc) {
     openOverviewModalFn?.(idx, {
       updateRoute: opts.updateRoute,
       routeMode: opts.routeMode,
@@ -2596,6 +2665,14 @@ function openProjectDetails(idx, opts = {}) {
   }
   if (project.metrics) {
     openMetricsModalFn?.(idx, {
+      updateRoute: opts.updateRoute,
+      routeMode: opts.routeMode,
+      preserveTab: false,
+    });
+    return true;
+  }
+  if (project.desc) {
+    openOverviewModalFn?.(idx, {
       updateRoute: opts.updateRoute,
       routeMode: opts.routeMode,
     });
@@ -2921,6 +2998,11 @@ function initProjectsDrag() {
     document.removeEventListener("pointermove", onPointerMove);
     document.removeEventListener("pointerup", onPointerEnd);
     document.removeEventListener("pointercancel", onPointerEnd);
+
+    // After a drag, suppress the synthetic click so cards don't open accidentally.
+    if (dragging) {
+      suppressProjectCardClickUntil = performance.now() + 400;
+    }
 
     if (dragging && !reducedMotion && Math.abs(velocity) >= MIN_VELOCITY) {
       runMomentum();

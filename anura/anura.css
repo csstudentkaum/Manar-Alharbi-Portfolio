@@ -924,10 +924,17 @@ body:has(#anura-root.is-open)::before {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px 12px 12px 14px;
+  /* Logical padding keeps avatar/actions clear of rounded corners in LTR + RTL */
+  padding-block: 12px;
+  padding-inline: 16px;
   background: #4A2C3A;
   border-bottom: 1px solid rgba(216, 191, 198, 0.32);
   flex-shrink: 0;
+  /* Allow header to shrink to panel width (default min-width:auto overflows) */
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 [data-theme="light"] .anura-header {
@@ -965,10 +972,11 @@ body:has(#anura-root.is-open)::before {
 
 .anura-header-text {
   min-width: 0;
-  flex: 1;
+  flex: 1 1 auto;
   position: relative;
   padding-top: 1px;
   padding-inline-end: 4px;
+  overflow: hidden;
 }
 
 .anura-name {
@@ -979,6 +987,9 @@ body:has(#anura-root.is-open)::before {
   text-transform: uppercase;
   color: var(--anura-peach, #EADFD5);
   line-height: 1.15;
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
 }
 
 .anura-title {
@@ -1024,7 +1035,9 @@ body:has(#anura-root.is-open)::before {
   gap: 4px;
   position: relative;
   z-index: 5;
+  flex: 0 0 auto;
   flex-shrink: 0;
+  min-width: 0;
   padding-top: 0;
 }
 
@@ -2128,11 +2141,16 @@ html[dir="rtl"] .anura-root .anura-suggest-pop {
   }
   .anura-header {
     gap: 8px;
-    padding: 8px 8px 8px 10px;
+    /* Inline padding >= panel radius (18px) so avatar clears rounded overflow clip */
+    padding-block: 8px;
+    padding-inline: 18px;
   }
   .anura-header-avatar {
     width: 40px;
     height: 40px;
+    flex: 0 0 auto;
+    /* Let the orb render fully; panel overflow + padding contain it */
+    overflow: visible;
   }
   .anura-header-avatar .anura-character {
     width: 40px;
@@ -2157,10 +2175,12 @@ html[dir="rtl"] .anura-root .anura-suggest-pop {
     font-size: 10.5px;
     padding: 5px 8px;
     min-width: 0;
+    max-width: 100%;
   }
   .anura-close {
     width: 30px;
     height: 30px;
+    flex: 0 0 auto;
   }
   .anura-messages {
     padding: 10px 10px 6px;
@@ -2221,16 +2241,38 @@ html[dir="rtl"] .anura-root .anura-suggest-pop {
     border-radius: 16px;
   }
   .anura-header {
-    gap: 7px;
-    padding: 7px 7px 7px 9px;
+    gap: 6px;
+    /* Inline padding >= panel radius (16px) — required to clear corner clip */
+    padding-block: 8px;
+    padding-inline: 16px;
   }
   .anura-header-avatar {
     width: 36px;
     height: 36px;
+    flex: 0 0 auto;
+    overflow: visible;
   }
   .anura-header-avatar .anura-character {
     width: 36px;
     height: 36px;
+  }
+  .anura-header-text {
+    padding-inline-end: 2px;
+  }
+  .anura-name {
+    font-size: 12.5px;
+    letter-spacing: 0.03em;
+  }
+  .anura-root[data-lang="ar"] .anura-name {
+    letter-spacing: 0.01em;
+  }
+  .anura-lang {
+    font-size: 10px;
+    padding: 5px 7px;
+  }
+  .anura-close {
+    width: 28px;
+    height: 28px;
   }
   .anura-stage {
     padding-top: 40px;
