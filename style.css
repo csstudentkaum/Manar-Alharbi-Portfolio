@@ -4909,7 +4909,25 @@ html[data-lang="ar"] #site .cert-modal-meta dt {
   min-height: 100dvh;
   display: flex;
   align-items: center;
-  padding: calc(var(--nav-h) + 48px) 0 48px;
+  padding: calc(var(--nav-h) + 56px) 0 56px;
+}
+
+/* Skills heading — comfortable breathing room around label + title */
+#stack .section-label {
+  margin-bottom: clamp(22px, 2.8vw, 32px);
+}
+
+#stack .section-title {
+  margin-top: 0;
+  margin-bottom: clamp(28px, 3.6vw, 40px);
+  padding-block: clamp(2px, 0.6vw, 6px) clamp(6px, 1.2vw, 12px);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+html[data-lang="ar"] #site #stack .section-title {
+  max-width: 100%;
+  overflow-wrap: normal;
 }
 
 [data-theme="light"] #stack::before {
@@ -6164,7 +6182,14 @@ html[data-lang="en"] #site .footer-tagline {
   #stack {
     align-items: flex-start;
     align-content: start;
-    padding: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 12px) 0 32px;
+    padding: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 28px) 0 40px;
+  }
+  #stack .section-label {
+    margin-bottom: 24px;
+  }
+  #stack .section-title {
+    margin-bottom: 32px;
+    padding-block: 6px 10px;
   }
   .toolkit-grid { grid-template-columns: 1fr; gap: 16px; }
 
@@ -6413,6 +6438,12 @@ html[data-skill-hover="1"] .cursor-root .cursor-core {
   .container {
     padding-left: max(24px, env(safe-area-inset-left, 0px));
     padding-right: max(24px, env(safe-area-inset-right, 0px));
+  }
+
+  /* Skills title: a touch more inset so Arabic headings clear the edges */
+  #stack .container {
+    padding-left: max(28px, env(safe-area-inset-left, 0px));
+    padding-right: max(28px, env(safe-area-inset-right, 0px));
   }
 
   .nav-inner {
