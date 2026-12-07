@@ -16,44 +16,6 @@
 ───────────────────────────────────────────────────────── */
 const projects = [
 {
-    slug: "khotaa",
-    title: "KHOTAA — Diabetic Complications Monitoring & Prevention System",
-    categories: ["AI/ML", "Mobile"],
-    badge: "Graduation Project",
-    icon: "🩺",
-    image: "assets/khotaa.png",
-    desc: "People with diabetes are at increased risk of foot complications due to nerve damage and reduced blood circulation. Nerve damage can reduce the ability to feel pain, heat, or injuries, making it difficult to notice wounds, repeated pressure, or early signs of tissue damage. Poor circulation can also delay wound healing, increasing the risk of ulcers and infections that may lead to serious complications.\n\nTo address this challenge, KHOTAA was developed as a smart system for continuous foot health monitoring and early identification of potential warning signs. It uses a smart insole concept equipped with sensors that measure foot pressure, temperature, and blood perfusion index using PPG. Pressure readings help identify areas exposed to repeated stress, temperature changes may indicate potential inflammation, and perfusion measurements provide insight into blood circulation. These readings are analyzed through a rule-based expert system to identify conditions that may require attention and generate alerts.\n\nKHOTAA also integrates AI-based foot image analysis to support diabetic foot ulcer classification and assessment, alongside health monitoring plans and remote medical consultation booking. By combining sensor-based monitoring, intelligent analysis, and access to medical follow-up, the platform aims to support more proactive diabetic foot care.",
-    tags: ["Python", "Deep Learning", "Computer Vision", "Flutter", "Firebase", "REST API"],
-    github: "",
-    live: "",
-    video: "assets/khotaa-demo.mp4",
-    date: "Sep 2025 – May 2026",
-    metrics: {
-      layout: "khotaa",
-      summary: "Six deep learning models were trained and evaluated for diabetic foot image classification. EfficientNetV2-S achieved the highest performance and was selected as the final model.",
-      noteKey: "metrics.note.khotaa",
-      heroIndex: 1,
-      stats: [
-        { value: "84.04%", label: "Accuracy",        sub: "Test set",                 group: "eval" },
-        { value: "82.93%", label: "Macro F1",        sub: "Primary under imbalance",  group: "eval" },
-        { value: "81.64%", label: "Macro Precision", sub: "Macro average",            group: "eval" },
-        { value: "86.53%", label: "Macro Recall",    sub: "Macro average",            group: "eval" },
-        { value: "95.91%", label: "AUC-ROC",         sub: "Discrimination",           group: "discrimination" },
-      ],
-      groups: [
-        { id: "eval", titleKey: "metrics.group.classification", metaKey: "metrics.group.classificationMeta" },
-        { id: "discrimination", titleKey: "metrics.group.discrimination", metaKey: "metrics.group.discriminationMeta" },
-      ],
-      perClassMetricKey: "metrics.aucPerClass",
-      perClass: [
-        { label: "Ischaemia",  value: 99.84 },
-        { label: "Both",       value: 98.85 },
-        { label: "None",       value: 93.00 },
-        { label: "Infection",  value: 91.94 },
-      ],
-    },
-  },
-{
     slug: "arainsights",
     title: "AraInsights — Arabic Customer Review Analytics System",
     categories: ["AI/ML", "Web"],
@@ -98,13 +60,51 @@ const projects = [
     },
   },
 {
-    slug: "hajj-crowd-detection",
-    title: "Hajj & Umrah Crowd Collapse Detection System",
+    slug: "khotaa",
+    title: "KHOTAA — Diabetic Complications Monitoring & Prevention System",
+    categories: ["AI/ML", "Mobile"],
+    badge: "Graduation Project",
+    icon: "🩺",
+    image: "assets/khotaa.png",
+    desc: "People with diabetes are at increased risk of foot complications due to nerve damage and reduced blood circulation. Nerve damage can reduce the ability to feel pain, heat, or injuries, making it difficult to notice wounds, repeated pressure, or early signs of tissue damage. Poor circulation can also delay wound healing, increasing the risk of ulcers and infections that may lead to serious complications.\n\nTo address this challenge, KHOTAA was developed as a smart system for continuous foot health monitoring and early identification of potential warning signs. It uses a smart insole concept equipped with sensors that measure foot pressure, temperature, and blood perfusion index using PPG. Pressure readings help identify areas exposed to repeated stress, temperature changes may indicate potential inflammation, and perfusion measurements provide insight into blood circulation. These readings are analyzed through a rule-based expert system to identify conditions that may require attention and generate alerts.\n\nKHOTAA also integrates AI-based foot image analysis to support diabetic foot ulcer classification and assessment, alongside health monitoring plans and remote medical consultation booking. By combining sensor-based monitoring, intelligent analysis, and access to medical follow-up, the platform aims to support more proactive diabetic foot care.",
+    tags: ["Python", "Deep Learning", "Computer Vision", "Flutter", "Firebase", "REST API"],
+    github: "",
+    live: "",
+    video: "assets/khotaa-demo.mp4",
+    date: "Sep 2025 – May 2026",
+    metrics: {
+      layout: "khotaa",
+      summary: "Six deep learning models were trained and evaluated for diabetic foot image classification. EfficientNetV2-S achieved the highest performance and was selected as the final model.",
+      noteKey: "metrics.note.khotaa",
+      heroIndex: 1,
+      stats: [
+        { value: "84.04%", label: "Accuracy",        sub: "Test set",                 group: "eval" },
+        { value: "82.93%", label: "Macro F1",        sub: "Primary under imbalance",  group: "eval" },
+        { value: "81.64%", label: "Macro Precision", sub: "Macro average",            group: "eval" },
+        { value: "86.53%", label: "Macro Recall",    sub: "Macro average",            group: "eval" },
+        { value: "95.91%", label: "AUC-ROC",         sub: "Discrimination",           group: "discrimination" },
+      ],
+      groups: [
+        { id: "eval", titleKey: "metrics.group.classification", metaKey: "metrics.group.classificationMeta" },
+        { id: "discrimination", titleKey: "metrics.group.discrimination", metaKey: "metrics.group.discriminationMeta" },
+      ],
+      perClassMetricKey: "metrics.aucPerClass",
+      perClass: [
+        { label: "Ischaemia",  value: 99.84 },
+        { label: "Both",       value: 98.85 },
+        { label: "None",       value: 93.00 },
+        { label: "Infection",  value: 91.94 },
+      ],
+    },
+  },
+{
+    slug: "crowdvision",
+    title: "CrowdVision | AI-Based Crowd Fall Detection",
     category: "AI/ML",
     badge: "Computer Vision",
     icon: "🔍",
     image: "assets/yolo.png",
-    desc: "During Hajj, large numbers of pilgrims gather in crowded areas, making continuous safety monitoring and rapid emergency response challenging. Some pilgrims may faint or collapse within dense crowds, where identifying them and reaching them quickly can be difficult, particularly when visibility is limited.\n\nTo address this challenge, this project uses computer vision to analyze crowd footage and automatically detect potential collapse incidents. By examining video frames and recognizing visual patterns associated with people falling, the system aims to identify and highlight potential incidents for monitoring teams, supporting crowd surveillance and helping responders locate individuals who may need assistance.",
+    desc: "During Hajj, large numbers of pilgrims gather in crowded areas, making continuous safety monitoring and rapid emergency response challenging. Some pilgrims may faint or collapse within dense crowds, where identifying them and reaching them quickly can be difficult, particularly when visibility is limited.\n\nTo address this challenge, CrowdVision uses computer vision to analyze crowd footage and automatically detect potential collapse incidents. By examining video frames and recognizing visual patterns associated with people falling, the system aims to identify and highlight potential incidents for monitoring teams, supporting crowd surveillance and helping responders locate individuals who may need assistance.",
     tags: ["Python", "YOLO", "Computer Vision", "Deep Learning", "Object Detection"],
     github: "https://github.com/csstudentkaum/YOLOv26-Based-Deep-Learning-Approach-for-Detecting-Medical-Emergencies-in-Hajj-Crowd",
     live: "",
@@ -217,7 +217,7 @@ const projects = [
 ───────────────────────────────────────────────────────── */
 const githubSVG  = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>`;
 const liveSVG    = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
-const huggingFaceSVG = `<span class="card-action-brand-logo card-action-brand-logo--huggingface" aria-hidden="true"></span>`;
+const huggingFaceSVG = `<img class="card-action-brand-logo card-action-brand-logo--huggingface" src="assets/huggingface-logo.png?v=hf3" alt="" width="20" height="20" decoding="async" aria-hidden="true" />`;
 const metricsSVG  = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`;
 const overviewSVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>`;
 const demoSVG     = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>`;
@@ -2537,9 +2537,19 @@ function projectPathForSlug(slug) {
   return `${base}/#project-${key}`;
 }
 
+/* Legacy shareable slugs → current project slug (rename-safe deep links) */
+const PROJECT_SLUG_ALIASES = {
+  "hajj-crowd-detection": "crowdvision",
+};
+
+function resolveProjectSlug(slug) {
+  const key = String(slug || "").toLowerCase();
+  return PROJECT_SLUG_ALIASES[key] || key;
+}
+
 function findProjectIndexBySlug(slug) {
   if (!slug) return -1;
-  const key = String(slug).toLowerCase();
+  const key = resolveProjectSlug(slug);
   return projects.findIndex((p) => String(p.slug || "").toLowerCase() === key);
 }
 
@@ -2601,7 +2611,7 @@ function scrollToProjectsSection(behavior = "smooth") {
 }
 
 function scrollToProjectCard(slug, behavior = "smooth") {
-  const key = String(slug || "").toLowerCase();
+  const key = resolveProjectSlug(slug);
   if (!key) {
     scrollToProjectsSection(behavior);
     return null;

@@ -24,8 +24,8 @@ ShipSmart | Shipment Tracking Web Application                                   
 • Developed a full-stack shipment tracking web application using PHP, MySQL, JavaScript, and a public API. 
 • Implemented authentication, shipment management, search and filtering, document upload, and an administrative dashboard. 
 • Designed application functionality around structured data and database-driven workflows.  
-YOLO-Based Emergency Detection in Hajj Crowds                                                                                           Apr 2026 – Jun 2026  
-• Developed a computer vision model to detect potentially collapsed individuals in Hajj crowds, achieving 93.35% mAP@0.5.  
+CrowdVision | AI-Based Crowd Fall Detection                                                                                             Apr 2026 – Jun 2026  
+• Developed a computer vision model (CrowdVision) to detect potentially collapsed individuals in Hajj and Umrah crowds, achieving 93.35% mAP@0.5.  
 Skin Lesion Classification for Early Cancer Detection                                                                                             Oct 2025 – Dec 2025  
 • Developed and evaluated deep learning models for skin lesion classification, detection, and segmentation, achieving 86.97% 
 classification accuracy and an 88.04% Dice score for segmentation.  

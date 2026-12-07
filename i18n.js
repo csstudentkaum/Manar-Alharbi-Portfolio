@@ -945,20 +945,20 @@
           "دُرّبت ستة نماذج تعلّم عميق وقُيّمت لتصنيف حالات القدم من صور القدم ضمن مشروع خُطى. حقّق EfficientNetV2-S أعلى أداء بدقة اختبار 84.04٪ واختير النموذج النهائي. مسار الحساسات منفصل عن تقييم نموذج الصور، واختُبرت قراءاته وتدفّق البيانات بالمحاكاة.",
       },
     },
-    "Hajj & Umrah Crowd Collapse Detection System": {
+    "CrowdVision | AI-Based Crowd Fall Detection": {
       en: {
-        title: "Hajj & Umrah Crowd Collapse Detection System",
+        title: "CrowdVision | AI-Based Crowd Fall Detection",
         badge: "Computer Vision",
         desc:
-          "During Hajj, large numbers of pilgrims gather in crowded areas, making continuous safety monitoring and rapid emergency response challenging. Some pilgrims may faint or collapse within dense crowds, where identifying them and reaching them quickly can be difficult, particularly when visibility is limited.\n\nTo address this challenge, this project uses computer vision to analyze crowd footage and automatically detect potential collapse incidents. By examining video frames and recognizing visual patterns associated with people falling, the system aims to identify and highlight potential incidents for monitoring teams, supporting crowd surveillance and helping responders locate individuals who may need assistance.",
+          "During Hajj, large numbers of pilgrims gather in crowded areas, making continuous safety monitoring and rapid emergency response challenging. Some pilgrims may faint or collapse within dense crowds, where identifying them and reaching them quickly can be difficult, particularly when visibility is limited.\n\nTo address this challenge, CrowdVision uses computer vision to analyze crowd footage and automatically detect potential collapse incidents. By examining video frames and recognizing visual patterns associated with people falling, the system aims to identify and highlight potential incidents for monitoring teams, supporting crowd surveillance and helping responders locate individuals who may need assistance.",
         metricsSummary:
           "YOLOv8 model evaluated on a held-out test set for detecting potential collapse incidents in Hajj crowd scenes. Trained to distinguish between passed-out individuals and normal persons in dense crowd conditions.",
       },
       ar: {
-        title: "نظام اكتشاف حالات السقوط في حشود الحج والعمرة",
+        title: "CrowdVision | نظام اكتشاف حالات السقوط في حشود الحج والعمرة",
         badge: "رؤية حاسوبية",
         desc:
-          "خلال موسم الحج، تشهد المشاعر المقدسة تجمع أعداد كبيرة من الحجاج في مساحات محدودة، مما يجعل مراقبة سلامتهم والتعامل السريع مع الحالات الطارئة تحديًا كبيرًا. فقد يتعرض بعض الحجاج للإغماء أو السقوط وسط الحشود، ويصبح اكتشاف حالتهم والتدخل لمساعدتهم أمرًا صعبًا، خاصة عندما تكون الرؤية محدودة بسبب كثافة الأشخاص.\n\nلمعالجة هذه المشكلة، يهدف المشروع إلى تطوير نظام ذكي يستخدم الرؤية الحاسوبية لتحليل مشاهد الحشود واكتشاف حالات سقوط الأشخاص تلقائيًا. يعتمد النظام على تحليل مقاطع الفيديو والتعرف على الأنماط البصرية المرتبطة بالسقوط، بهدف تحديد الحالات المحتملة وإبرازها لفرق المتابعة، مما يساعد على تسهيل مراقبة الحشود وتسريع الوصول إلى الأشخاص الذين قد يحتاجون إلى المساعدة.",
+          "خلال موسم الحج، تشهد المشاعر المقدسة تجمع أعداد كبيرة من الحجاج في مساحات محدودة، مما يجعل مراقبة سلامتهم والتعامل السريع مع الحالات الطارئة تحديًا كبيرًا. فقد يتعرض بعض الحجاج للإغماء أو السقوط وسط الحشود، ويصبح اكتشاف حالتهم والتدخل لمساعدتهم أمرًا صعبًا، خاصة عندما تكون الرؤية محدودة بسبب كثافة الأشخاص.\n\nلمعالجة هذه المشكلة، يهدف CrowdVision إلى تطوير نظام ذكي يستخدم الرؤية الحاسوبية لتحليل مشاهد الحشود واكتشاف حالات سقوط الأشخاص تلقائيًا. يعتمد النظام على تحليل مقاطع الفيديو والتعرف على الأنماط البصرية المرتبطة بالسقوط، بهدف تحديد الحالات المحتملة وإبرازها لفرق المتابعة، مما يساعد على تسهيل مراقبة الحشود وتسريع الوصول إلى الأشخاص الذين قد يحتاجون إلى المساعدة.",
         metricsSummary:
           "قُيّم نموذج YOLOv8 على مجموعة اختبار منفصلة لرصد حالات السقوط المحتملة في مشاهد حشود الحج. النتائج الموثّقة: mAP@0.5 بنسبة 93.35٪، وmAP@0.5:0.95 بنسبة 76.44٪، وPrecision 88.96٪، وRecall 89.08٪، وF1-Score 89.02٪، مع أداء لكل فئة مثل Passed Out وNormal Person.",
       },

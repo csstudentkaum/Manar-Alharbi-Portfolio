@@ -13,7 +13,7 @@
    *           only EfficientNetV2-S named — unnamed peers not invented)
    *   Skin: ResNet50, ConvNeXt-Tiny, InceptionV3, VGG19, ANN, KNN, SVM,
    *         SegFormer, DeepLabV3+, MiniViT-Unet, YOLOv8
-   *   Hajj: YOLOv8 (same architecture — counted once)
+   *   CrowdVision: YOLOv8 (same architecture — counted once)
    *   AraInsights: Qwen 2.5 3B (SFT), Gemma 4 E2B (SFT+LoRA)
    *   Llama 3.2 notebook present but no run outputs → excluded
    *
@@ -48,7 +48,7 @@
         labelKey: "highlights.metric.aiModels",
         descKey: "highlights.desc.aiModels",
         notes:
-          "Unique named architectures: EfficientNetV2-S, ResNet50, ConvNeXt-Tiny, InceptionV3, VGG19, ANN, KNN, SVM, SegFormer, DeepLabV3+, MiniViT-Unet, YOLOv8, Qwen 2.5 3B, Gemma 4 E2B. Fine-tuned SLMs counted; pretrained-for-inference-only excluded; YOLOv8 not double-counted across skin/Hajj.",
+          "Unique named architectures: EfficientNetV2-S, ResNet50, ConvNeXt-Tiny, InceptionV3, VGG19, ANN, KNN, SVM, SegFormer, DeepLabV3+, MiniViT-Unet, YOLOv8, Qwen 2.5 3B, Gemma 4 E2B. Fine-tuned SLMs counted; pretrained-for-inference-only excluded; YOLOv8 not double-counted across skin/CrowdVision.",
       },
       {
         id: "dataSamples",
@@ -66,7 +66,7 @@
         labelKey: "highlights.metric.technologies",
         descKey: "highlights.desc.technologies",
         notes:
-          "Floor 28+ unique project-use count. Languages: Python, JavaScript, TypeScript, Dart, PHP, HTML, CSS, SCSS. Frameworks/libs/integrations: Flutter, Firebase, Angular, Ionic, Capacitor, RxJS, Flask, REST APIs, MySQL, TrackingMore API. Tools: Figma, Git/GitHub, Cloudflare Workers, Node.js. AI libs: PyTorch, TensorFlow, Keras, YOLO, OpenCV, Hugging Face Transformers. Evidence: KHOTAA, Hajj YOLO, Skin+Flask, ShipSmart, Met Museum/SAUDIA, AraInsights, portfolio/ANURA. Excluded: Java, Power BI, bare SQL (coursework/mentioned-only), Scikit-learn (no named project-pipeline note), domain labels.",
+          "Floor 28+ unique project-use count. Languages: Python, JavaScript, TypeScript, Dart, PHP, HTML, CSS, SCSS. Frameworks/libs/integrations: Flutter, Firebase, Angular, Ionic, Capacitor, RxJS, Flask, REST APIs, MySQL, TrackingMore API. Tools: Figma, Git/GitHub, Cloudflare Workers, Node.js. AI libs: PyTorch, TensorFlow, Keras, YOLO, OpenCV, Hugging Face Transformers. Evidence: KHOTAA, CrowdVision YOLO, Skin+Flask, ShipSmart, Met Museum/SAUDIA, AraInsights, portfolio/ANURA. Excluded: Java, Power BI, bare SQL (coursework/mentioned-only), Scikit-learn (no named project-pipeline note), domain labels.",
       },
     ],
 

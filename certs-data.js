@@ -187,7 +187,7 @@
         L("Practical Computer Vision Applications", "تطبيقات عملية في الرؤية الحاسوبية"),
       ],
       project: {
-        slug: "hajj-crowd-detection",
+        slug: "crowdvision",
         label: L("See the project", "الانتقال للمشروع"),
       },
     },

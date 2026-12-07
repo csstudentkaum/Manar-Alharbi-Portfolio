@@ -2051,25 +2051,45 @@ html[dir="rtl"] .anura-root .anura-suggest-pop {
     right: 0;
     left: 0;
   }
+  /*
+   * Compact centered floating chat (not a bottom sheet).
+   * Anchors to the visualViewport center so the keyboard cannot shove it off-screen.
+   */
   .anura-root.is-open .anura-panel {
-    left: max(10px, env(safe-area-inset-left, 0px));
-    right: max(10px, env(safe-area-inset-right, 0px));
-    width: auto;
-    max-width: none;
-    bottom: calc(max(8px, env(safe-area-inset-bottom, 0px)) + var(--anura-kb-inset, 0px));
+    left: 50%;
+    right: auto;
+    top: calc(var(--anura-vv-offset-top, 0px) + (var(--anura-vv-height, 100dvh) * 0.5));
+    bottom: auto;
+    width: min(94vw, 400px);
+    max-width: calc(100vw - (2 * max(12px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))));
     height: min(
-      62dvh,
-      calc(var(--anura-vv-height, 100dvh) - max(12px, env(safe-area-inset-top, 0px)) - 20px)
+      70dvh,
+      calc(var(--anura-vv-height, 100dvh) * 0.72)
     );
-    max-height: calc(var(--anura-vv-height, 100dvh) - 16px);
+    max-height: calc(
+      var(--anura-vv-height, 100dvh)
+      - (2 * max(14px, env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)))
+    );
     border-radius: 18px;
-    transform-origin: 50% 100%;
+    /* Re-assert open visibility here so mobile geometry cannot inherit a closed frame */
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+    transform-origin: center center;
+  }
+  .anura-root.is-open .anura-panel[hidden] {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, -46%) scale(0.96);
   }
   html[data-lang="ar"] .anura-root.is-open .anura-panel,
   html[dir="rtl"] .anura-root.is-open .anura-panel {
-    left: max(10px, env(safe-area-inset-left, 0px));
-    right: max(10px, env(safe-area-inset-right, 0px));
-    transform-origin: 50% 100%;
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, -50%) scale(1);
+    transform-origin: center center;
   }
   .anura-fab {
     max-width: min(168px, calc(100vw - 20px));
@@ -2176,9 +2196,11 @@ html[dir="rtl"] .anura-root .anura-suggest-pop {
     padding: 0 10px 6px;
     font-size: 9px;
   }
-  .anura-input {
+  .anura-input,
+  .anura-feedback-comment {
     padding: 8px 12px;
-    font-size: 13px;
+    /* ≥16px prevents iOS Safari focus zoom */
+    font-size: 16px;
     border-radius: 12px;
   }
   .anura-send {
@@ -2191,9 +2213,10 @@ html[dir="rtl"] .anura-root .anura-suggest-pop {
 /* iPhone-class widths: slightly shorter sheet, denser chrome */
 @media (max-width: 430px) {
   .anura-root.is-open .anura-panel {
+    width: min(92vw, 380px);
     height: min(
-      58dvh,
-      calc(var(--anura-vv-height, 100dvh) - max(10px, env(safe-area-inset-top, 0px)) - 18px)
+      68dvh,
+      calc(var(--anura-vv-height, 100dvh) * 0.7)
     );
     border-radius: 16px;
   }

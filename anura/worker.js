@@ -25,9 +25,9 @@ const NAMES_EN =
 const NAMES_AR =
   "يمكنني مشاركة المعلومات المتعلقة بأعمال منار ومشاريعها، لكنني لا أفصح عن المعلومات الشخصية للأفراد الآخرين.";
 const MISSING_EN =
-  "I don’t have that in Manar’s documented materials, so I won’t guess. Ask about her education, experience, skills, certifications, or projects such as KHOTAA, AraInsights, the skin lesion work, the Hajj YOLO detector, ShipSmart, or the Metropolitan Museum app.";
+  "I don’t have that in Manar’s documented materials, so I won’t guess. Ask about her education, experience, skills, certifications, or projects such as KHOTAA, AraInsights, CrowdVision, the skin lesion work, ShipSmart, or the Metropolitan Museum app.";
 const MISSING_AR =
-  "لا تتوفر هذه المعلومة في مواد منار الموثّقة، لذلك لن أخمن. يمكنني الحديث عن تعليمها وخبراتها ومهاراتها وشهاداتها أو مشاريع مثل خطى وAraInsights وتصنيف آفات الجلد وكاشف YOLO في الحج وShipSmart وتطبيق متحف المتروبوليتان.";
+  "لا تتوفر هذه المعلومة في مواد منار الموثّقة، لذلك لن أخمن. يمكنني الحديث عن تعليمها وخبراتها ومهاراتها وشهاداتها أو مشاريع مثل خطى وAraInsights وCrowdVision وتصنيف آفات الجلد وShipSmart وتطبيق متحف المتروبوليتان.";
 
 const BLOCKED_NAMES = [
   "Reema Mohammed Alghamdi", "Reema Alghamdi", "Reema",
@@ -591,8 +591,10 @@ Do not overwhelm visitors with technical lists unless they explicitly request a 
 - AI-based classification, detection, and segmentation when documented.
 - Not clinical diagnosis or medical approval.
 
-### Hajj Crowd Emergency Detection
-- Computer Vision for falls/emergencies in crowded scenes when documented.
+### CrowdVision | AI-Based Crowd Fall Detection
+- Official name: CrowdVision (EN: CrowdVision | AI-Based Crowd Fall Detection; AR: CrowdVision | نظام اكتشاف حالات السقوط في حشود الحج والعمرة).
+- Computer Vision for falls/emergencies in crowded Hajj and Umrah scenes when documented.
+- YOLO-family detection metrics only when documented; do not describe mAP as classification accuracy.
 - No real-world deployment claims without evidence.
 
 For all projects, retrieved documentation is the source of truth.
