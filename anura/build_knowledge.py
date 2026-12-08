@@ -469,6 +469,30 @@ def build_chunks() -> list[dict]:
         ["recruiter", "storytelling", "technical"],
     ))
 
+    # ── Latest project pointer (AraInsights) ─────────────────────
+    c.append(chunk(
+        "latest-project-en", "en", "arainsights", "Manar's latest project",
+        [
+            "latest", "most recent", "recently", "newest", "last project", "latest project",
+            "worked on most recently", "what has manar worked on", "current project",
+            "recent work", "most recent project", "last thing",
+        ],
+        "Manar’s latest documented project is AraInsights — Intelligent Arabic Review Analytics for Business Insights (portfolio card: AraInsights — Arabic Customer Review Analytics System). It is her Samsung Innovation Campus × Misk AI Capstone (CV dates Oct 2026 – Dec 2026) and is the most recent Capstone project on her latest CV. AraInsights turns Arabic customer reviews into business insights using Arabic sentiment analysis (fine-tuned Qwen 2.5 3B and Gemma-4-E2B-it with SFT and LoRA), an interactive analytics dashboard (manual entry or CSV upload; sentiment distribution, filters, individual feedback; Arabic/English with RTL; downloadable results), and AI-powered business insights via Gemini 3.5 Flash-Lite with evidence linked to Arabic quotes and review IDs. Portfolio stack also includes FastAPI and Hugging Face Hub. Verified held-out evaluation (binary Positive/Negative on 5,000 reviews / 12 companies): fine-tuned Gemma test Accuracy 93.40% / Macro-F1 93.40%. Fine-tuned Gemma published at https://huggingface.co/Manarbhhh/arainsights-gemma4-sentiment-lora. Manar’s documented role: model training and backend within the team (additional data cleaning during experiments, Qwen/Gemma fine-tuning and evaluation, Hugging Face publishing). Do not say this information is unavailable. Do not invent production commercial deployment. Prefer verified binary metrics; CV three-class wording must not invent three-class results.",
+        ["arainsights-2026", "cv-2026-12", "portfolio-live"],
+        ["recruiter", "storytelling", "technical"],
+    ))
+    c.append(chunk(
+        "latest-project-ar", "ar", "arainsights", "آخر مشروع لمنار",
+        [
+            "آخر", "احدث", "أحدث", "اخير", "أخير", "مؤخرًا", "مؤخرا", "حاليا", "حاليًا",
+            "آخر مشروع", "احدث مشروع", "أحدث مشروع", "إيش آخر", "وش آخر", "آخر شيء",
+            "سوت", "اشتغلت", "اشتغل عليها", "المشروع الأخير", "آخر شغل",
+        ],
+        "آخر مشروع موثّق اشتغلت عليه منار هو AraInsights — Intelligent Arabic Review Analytics for Business Insights (عنوان البطاقة في المعرض: AraInsights — نظام تحليل مراجعات العملاء العربية). وهو مشروع Capstone ضمن Samsung Innovation Campus × Misk (تواريخ السيرة أكتوبر–ديسمبر 2026)، وهو أحدث مشروع Capstone في أحدث سيرتها. يحوّل AraInsights مراجعات العملاء العربية إلى رؤى أعمال عبر تحليل مشاعر عربية (ضبط Qwen 2.5 3B و Gemma-4-E2B-it بـ SFT و LoRA)، ولوحة تحليلات تفاعلية (إدخال يدوي أو رفع CSV؛ توزيع المشاعر والتصفية وعرض المراجعات؛ عربي/إنجليزي مع RTL؛ وتنزيل النتائج)، ورؤى أعمال بالذكاء الاصطناعي عبر Gemini 3.5 Flash-Lite مع ربط كل استنتاج باقتباسات عربية ومعرّفات المراجعات. تقنيات المعرض تشمل أيضًا FastAPI و Hugging Face Hub. التقييم الموثّق على مجموعة الاختبار (ثنائي Positive/Negative؛ 5,000 مراجعة / 12 شركة): Gemma المضبوط Accuracy ‏93.40٪ و Macro-F1 ‏93.40٪. النموذج منشور على https://huggingface.co/Manarbhhh/arainsights-gemma4-sentiment-lora. دور منار الموثّق: تدريب النماذج والـ Backend ضمن الفريق (تنظيف إضافي أثناء التجارب، ضبط وتقييم Qwen/Gemma، ونشر Hugging Face). لا تقل إن المعلومة غير متوفرة. لا تخترع نشرًا تجاريًا إنتاجيًا. فضّل المقاييس الثنائية الموثّقة؛ لا تخترع نتائج ثلاثية الفئات من صياغة السيرة.",
+        ["arainsights-2026", "cv-2026-12", "portfolio-live"],
+        ["recruiter", "storytelling", "technical"],
+    ))
+
     # ── AraInsights (SIC × Misk AI capstone) ──────────────────────
     c.append(chunk(
         "arainsights-overview-en", "en", "arainsights", "AraInsights overview and status",
@@ -476,8 +500,9 @@ def build_chunks() -> list[dict]:
             "arainsights", "ara insights", "arabic review", "sentiment", "nlp", "slm", "llm",
             "samsung", "misk", "sic", "customer review", "business insights", "platform",
             "what is arainsights", "problem", "under development", "complete",
+            "intelligent arabic", "dashboard", "gemini", "fastapi", "csv",
         ],
-        "AraInsights | Arabic Customer Review Analytics is an AI Capstone in Samsung Innovation Campus (Samsung × Misk; CV dates Oct 2026 – Dec 2026). Portfolio EN title: AraInsights — Arabic Customer Review Analytics System; AR: AraInsights — نظام تحليل مراجعات العملاء العربية. It is an AI-powered platform concept that helps businesses understand customers through Arabic review analysis using AI and NLP. The latest CV summarizes fine-tuning/evaluation for three-class Arabic customer review sentiment classification, with data cleaning, preprocessing, class-imbalance handling, architecture comparison, and selecting Gemma 4 E2B via SFT at 93.40% accuracy. IMPORTANT: verified indexed experiments, presentation metrics, and the published Hugging Face model remain binary Positive/Negative; prefer those verified binary metrics and do not invent three-class results. Broader vision: connect SLM outputs to an LLM for summaries and business recommendations. Status: still under development — dataset prep, cleaning, SLM experimentation/fine-tuning/evaluation, and Hugging Face publishing completed; full platform and recommendation workflow not finished. Do not describe AraInsights as a finished production product or as only a notebook experiment.",
+        "AraInsights — Intelligent Arabic Review Analytics for Business Insights is Manar’s latest documented AI Capstone in Samsung Innovation Campus (Samsung × Misk; CV dates Oct 2026 – Dec 2026). Portfolio EN card title: AraInsights — Arabic Customer Review Analytics System; AR: AraInsights — نظام تحليل مراجعات العملاء العربية. It is an AI-powered platform that helps businesses understand customers through Arabic review analysis. Portfolio-verified capabilities: Arabic sentiment classification with fine-tuned SLMs; interactive analytics dashboard (manual entry or CSV upload; sentiment distribution, filters, individual feedback; Arabic/English with RTL; downloadable results); Gemini 3.5 Flash-Lite integration for summaries and deeper business insights with evidence linked to Arabic quotes and review IDs; FastAPI and Hugging Face Hub. Latest CV summarizes fine-tuning/evaluation for three-class Arabic customer review sentiment classification, with data cleaning, preprocessing, class-imbalance handling, architecture comparison, and selecting Gemma 4 E2B via SFT at 93.40% accuracy. IMPORTANT: verified indexed experiments, presentation metrics, and the published Hugging Face model remain binary Positive/Negative; prefer those verified binary metrics and do not invent three-class results. Status: most recent Capstone on the latest CV; dataset prep, SLM fine-tuning/evaluation, Hugging Face publishing, and portfolio-documented dashboard/Gemini capabilities are available in sources — do not invent commercial production deployment or claim the project is unknown.",
         ["arainsights-2026", "cv-2026-12", "portfolio-live"],
         ["recruiter", "storytelling", "technical"],
     ))
@@ -486,8 +511,9 @@ def build_chunks() -> list[dict]:
         [
             "arainsights", "مراجعات", "عملاء", "مشاعر", "nlp", "slm", "llm", "سامسونج",
             "مسك", "sic", "منصة", "قيد التطوير", "مكتملة", "إيش فكرة", "وش فكرة",
+            "لوحة", "dashboard", "gemini", "fastapi", "csv",
         ],
-        "AraInsights | Arabic Customer Review Analytics مشروع Capstone ضمن Samsung Innovation Campus (Samsung × Misk؛ تواريخ السيرة أكتوبر–ديسمبر 2026). عنوان المعرض عربيًا: AraInsights — نظام تحليل مراجعات العملاء العربية. الفكرة منصة ذكية تساعد الشركات على فهم آراء عملائها عبر تحليل المراجعات العربية بالـ AI و NLP. أحدث سيرة تلخّص ضبط وتقييم نماذج لتصنيف مشاعر ثلاثي الفئات، مع تنظيف البيانات والمعالجة ومعالجة عدم توازن الفئات ومقارنة المعماريات واختيار Gemma 4 E2B عبر SFT بدقة 93.40٪. مهم: التجارب والمقاييس الموثّقة ونموذج Hugging Face المنشور تبقى ثنائية Positive/Negative؛ فضّل المقاييس الثنائية الموثّقة ولا تخترع نتائج ثلاثية الفئات. التصور الأوسع يربط مخرجات الـ SLM بـ LLM للتلخيص وتوصيات الأعمال. الحالة: قيد التطوير — اكتمل تجهيز البيانات والتنظيف وتجارب الـ SLM والضبط والتقييم والنشر على Hugging Face؛ المنصة المتكاملة ومسار التوصيات لم تكتمل. لا توصف كمنتج إنتاجي مكتمل ولا كمجرد تجربة notebook.",
+        "AraInsights — Intelligent Arabic Review Analytics for Business Insights هو أحدث مشروع Capstone موثّق لمنار ضمن Samsung Innovation Campus (Samsung × Misk؛ تواريخ السيرة أكتوبر–ديسمبر 2026). عنوان البطاقة في المعرض: AraInsights — نظام تحليل مراجعات العملاء العربية. المنصة تساعد الشركات على فهم آراء عملائها عبر تحليل المراجعات العربية. القدرات الموثّقة في المعرض: تصنيف مشاعر عربية بنماذج SLM مضبوطة؛ لوحة تحليلات تفاعلية (إدخال يدوي أو رفع CSV؛ توزيع المشاعر والتصفية وعرض المراجعات؛ عربي/إنجليزي مع RTL؛ وتنزيل النتائج)؛ تكامل Gemini 3.5 Flash-Lite لتلخيص ورؤى أعمال أعمق مع ربط الاستنتاجات باقتباسات عربية ومعرّفات المراجعات؛ وFastAPI و Hugging Face Hub. أحدث سيرة تلخّص ضبط وتقييم نماذج لتصنيف مشاعر ثلاثي الفئات، مع تنظيف البيانات والمعالجة ومعالجة عدم توازن الفئات ومقارنة المعماريات واختيار Gemma 4 E2B عبر SFT بدقة 93.40٪. مهم: التجارب والمقاييس الموثّقة ونموذج Hugging Face المنشور تبقى ثنائية Positive/Negative؛ فضّل المقاييس الثنائية الموثّقة ولا تخترع نتائج ثلاثية الفئات. الحالة: أحدث Capstone في السيرة؛ تجهيز البيانات وضبط/تقييم الـ SLM والنشر على Hugging Face وقدرات اللوحة وGemini موثّقة في المصادر — لا تخترع نشرًا تجاريًا إنتاجيًا ولا تقل إن المشروع غير معروف.",
         ["arainsights-2026", "cv-2026-12", "portfolio-live"],
         ["recruiter", "storytelling", "technical"],
     ))
@@ -557,23 +583,24 @@ def build_chunks() -> list[dict]:
     ))
 
     c.append(chunk(
-        "arainsights-llm-en", "en", "arainsights", "AraInsights LLM recommendations vision",
+        "arainsights-llm-en", "en", "arainsights", "AraInsights dashboard and Gemini insights",
         [
             "llm", "recommendation", "business insights", "summarize", "complaints",
             "pipeline", "stage", "classification then llm", "actionable", "insights",
+            "gemini", "dashboard", "fastapi", "csv", "interactive",
         ],
-        "AraInsights platform vision has two complementary AI stages. Stage 1 — Sentiment Classification: a fine-tuned SLM classifies individual Arabic reviews as Positive or Negative, producing structured sentiment outputs. Stage 2 — LLM Analysis and Recommendation Generation (planned / developing): classification outputs are intended to be passed to an LLM component to analyze collected results, identify recurring complaints, highlight positive patterns, summarize key observations, identify improvement areas, generate actionable business recommendations, and present findings clearly for businesses. The classification SLMs (Qwen and Gemma) are not the same as the separate recommendation LLM. Sentiment classification has documented training and evaluation; the full LLM recommendation pipeline must be described as planned or developing unless independently documented as complete. Do not invent which LLM powers recommendations. Do not claim the recommendation pipeline is completed, deployed, or business-validated.",
-        ["arainsights-2026"],
+        "AraInsights combines two complementary AI stages documented in the portfolio. Stage 1 — Sentiment Classification: a fine-tuned SLM (Qwen 2.5 3B / Gemma-4-E2B-it with SFT and LoRA) classifies individual Arabic reviews as Positive or Negative. Stage 2 — Business insights: the portfolio documents Gemini integration (Gemini 3.5 Flash-Lite) to generate summaries and deeper insights, with each insight linked to supporting Arabic quotes and review IDs. Users can enter reviews manually or upload CSV files and explore results in an interactive analytics dashboard (sentiment distribution, filters, individual feedback; Arabic/English with RTL; downloadable results). Portfolio technologies also include FastAPI and Hugging Face Hub. The classification SLMs are not the same component as Gemini. Held-out model evaluation scores are separate from platform integration and business validation — do not invent commercial deployment or unverified customer outcomes. Do not invent LLM identities other than the documented Gemini 3.5 Flash-Lite.",
+        ["arainsights-2026", "portfolio-live"],
         ["recruiter", "storytelling", "technical"],
     ))
     c.append(chunk(
-        "arainsights-llm-ar", "ar", "arainsights", "تصور توصيات الـLLM في AraInsights",
+        "arainsights-llm-ar", "ar", "arainsights", "لوحة AraInsights ورؤى Gemini",
         [
             "llm", "توصيات", "رؤى", "أعمال", "تلخيص", "شكاوى", "مرحلتين", "pipeline",
-            "وش دور", "دور الـllm",
+            "وش دور", "دور الـllm", "gemini", "لوحة", "dashboard", "fastapi", "csv",
         ],
-        "تصور منصة AraInsights يقوم على مرحلتين متكاملتين. المرحلة 1 — تصنيف المشاعر: SLM مضبوط يصنّف كل مراجعة عربية إلى Positive أو Negative ويعطي مخرجات منظمة. المرحلة 2 — تحليل الـLLM وتوليد التوصيات (مخطط / قيد التطوير): نتائج التصنيف يُفترض أن تُمرَّر لمكوّن LLM يحلّل النتائج، ويحدّد الشكاوى المتكررة، ويبرز نقاط القوة، ويلخّص أهم الملاحظات، ويقترح توصيات عملية للشركات. نماذج التصنيف (Qwen وGemma) ليست نفس مكوّن توصيات الـLLM. تصنيف المشاعر لديه تدريب وتقييم موثّق؛ مسار التوصيات الكامل يجب وصفه كمخطط أو قيد التطوير ما لم يُوثَّق اكتماله بشكل مستقل. لا تخترع اسم الـLLM المستخدم للتوصيات، ولا تدّعِ أن المسار مكتمل أو منشور أو مُتحقَّق مع أعمال حقيقية.",
-        ["arainsights-2026"],
+        "يجمع AraInsights مرحلتين متكاملتين موثّقتين في المعرض. المرحلة 1 — تصنيف المشاعر: SLM مضبوط (Qwen 2.5 3B / Gemma-4-E2B-it بـ SFT و LoRA) يصنّف كل مراجعة عربية إلى Positive أو Negative. المرحلة 2 — رؤى الأعمال: يوثّق المعرض تكامل Gemini (Gemini 3.5 Flash-Lite) لتوليد ملخصات ورؤى أعمق مع ربط كل استنتاج باقتباسات عربية ومعرّفات المراجعات. يمكن إدخال المراجعات يدويًا أو رفعها عبر CSV واستكشاف النتائج في لوحة تحليلات تفاعلية (توزيع المشاعر والتصفية وعرض المراجعات؛ عربي/إنجليزي مع RTL؛ وتنزيل النتائج). تقنيات المعرض تشمل أيضًا FastAPI و Hugging Face Hub. نماذج التصنيف ليست نفس مكوّن Gemini. درجات تقييم النموذج المنفصلة تختلف عن تكامل المنصة والتحقق مع الأعمال — لا تخترع نشرًا تجاريًا أو نتائج عملاء غير موثّقة. لا تخترع هويات LLM غير Gemini 3.5 Flash-Lite الموثّق.",
+        ["arainsights-2026", "portfolio-live"],
         ["recruiter", "storytelling", "technical"],
     ))
 

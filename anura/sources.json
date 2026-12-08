@@ -92,14 +92,14 @@
     },
     {
       "id": "arainsights-2026",
-      "title": "AraInsights — Arabic Review Analytics",
+      "title": "AraInsights — Intelligent Arabic Review Analytics for Business Insights",
       "type": "project-notes",
       "path": "source-docs/arainsights.txt",
       "original": null,
       "status": "indexed",
       "languages": ["en", "ar"],
-      "topics": ["arainsights", "nlp", "slm", "sentiment"],
-      "notes": "Samsung × Misk Capstone (CV: Oct 2026 – Dec 2026). CV summary mentions three-class sentiment; verified experiments/HF model remain binary Positive/Negative with Gemma 93.40% test accuracy. Prefer verified metrics; do not invent three-class results."
+      "topics": ["arainsights", "nlp", "slm", "sentiment", "latest-project"],
+      "notes": "Manar’s latest documented Capstone (Samsung × Misk; CV Oct–Dec 2026). Portfolio-verified: Arabic sentiment, Qwen/Gemma SFT+LoRA, interactive dashboard, Gemini 3.5 Flash-Lite insights, FastAPI, HF publish. CV summary mentions three-class sentiment; verified experiments/HF model remain binary Positive/Negative with Gemma 93.40% test accuracy. Prefer verified metrics; do not invent three-class results."
     }
   ],
   "pending": [

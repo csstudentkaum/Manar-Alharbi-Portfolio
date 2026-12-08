@@ -1,9 +1,12 @@
 AraInsights | Arabic Customer Review Analytics
-Also referred to as: AraInsights — Intelligent Arabic Review Analytics for Business Insights; AraInsights — Arabic Customer Review Analytics System (portfolio EN); AraInsights — نظام تحليل مراجعات العملاء العربية (portfolio AR)
+Also referred to as:
+- AraInsights — Intelligent Arabic Review Analytics for Business Insights (repo / full product name)
+- AraInsights — Arabic Customer Review Analytics System (portfolio EN card title)
+- AraInsights — نظام تحليل مراجعات العملاء العربية (portfolio AR)
 Program: Samsung Innovation Campus (SIC), Samsung × Misk Capstone
 Type: AI Capstone Project
 CV dates: Oct 2026 – Dec 2026
-Status: Under development (dataset prep, cleaning, SLM fine-tuning/evaluation completed; full platform and LLM recommendation pipeline still in progress)
+Status: Latest documented project Manar worked on (by CV Capstone dates Oct–Dec 2026 and portfolio ordering). Capstone period completed per CV/training record; portfolio presents the platform concept and demo capabilities. Do not invent production business deployment or commercial launch.
 
 CV summary (latest):
 - Fine-tuned and evaluated language models for three-class Arabic customer review sentiment classification
@@ -17,8 +20,10 @@ IMPORTANT reconciliation:
 - Prefer verified binary metrics when stating results. Do not invent three-class metrics, labels, or confusion matrices.
 - If asked about three-class vs binary: explain that the CV summarizes a three-class framing, while the indexed verified evaluation and published Gemma model are binary Positive/Negative at 93.40% test accuracy.
 
-Platform concept:
-AI-powered platform for analyzing Arabic customer reviews and generating actionable business insights. Focus on Arabic NLP challenges (dialects, informal expressions, spelling variations). Explores Small Language Models (SLMs) fine-tuned for Arabic customer review sentiment classification, with a broader vision to connect classification outputs to an LLM for summarization and business recommendations.
+Platform (portfolio-verified):
+AI-powered platform that turns Arabic customer reviews into clear business insights. Users can enter reviews manually or upload CSV files, then explore results through an interactive analytics dashboard featuring sentiment distribution, review filters, and individual feedback. The platform supports Arabic and English, including RTL layout, and allows downloading analysis results.
+At its core: a fine-tuned Arabic language model classifies reviews as positive or negative, alongside Gemini integration (portfolio tag: Gemini 3.5 Flash-Lite) to generate summaries and deeper insights. Each insight is linked to supporting Arabic quotes and review IDs so conclusions can be traced to original feedback.
+Portfolio technologies: Gemma-4-E2B-it, SFT, LoRA, Gemini 3.5 Flash-Lite, FastAPI, Hugging Face Hub, Arabic NLP, CSV.
 
 Dataset (documented binary experiments):
 - 5,000 Arabic customer reviews covering 12 companies
@@ -36,8 +41,8 @@ Models:
 
 Workflow: dataset prep → additional cleaning during experimentation → SLM experimentation → Arabic sentiment prompts → SFT → LoRA → hyperparameter config → checkpoint selection → evaluation → base vs fine-tuned comparison
 
-LLM recommendation stage (platform vision; not fully implemented):
-After SLM classifies reviews, outputs are intended for an LLM component to analyze patterns, summarize complaints and strengths, and generate actionable business recommendations. Do not invent the recommendation LLM identity. Do not claim this pipeline is complete or deployed.
+Business insights stage (portfolio-verified Gemini integration):
+After SLM classification, the portfolio documents Gemini integration (Gemini 3.5 Flash-Lite) to generate summaries and deeper business insights with evidence linked to Arabic quotes and review IDs. Do not invent other LLM identities. Do not claim commercial deployment or business-customer validation beyond the documented portfolio demo/capstone context. Portfolio metrics note: platform integration and business validation are separate from held-out model evaluation scores.
 
 Hugging Face:
 - Manar published fine-tuned Gemma on Hugging Face Hub
@@ -45,7 +50,13 @@ Hugging Face:
 - Base: google/gemma-4-E2B-it; SFT+LoRA; Positive/Negative; License Apache-2.0
 - Publicly accessible for exploration and experimentation; not the same as deploying the full platform
 
+GitHub (portfolio):
+- https://github.com/csstudentkaum/Intelligent-Arabic-Review-Analytics-for-Business-Insights-
+
 Manar's role:
 Assigned: model training and backend development within the team.
 Key contributions: additional data cleaning during experimentation; Qwen 2.5 3B and Gemma 4 E2B experiments with SFT and LoRA; model comparison/evaluation; publishing fine-tuned Gemma on Hugging Face Hub.
 Do not attribute all dataset prep, all training, or the full platform to her alone. She did not develop original Qwen/Gemma architectures.
+
+Latest-project rule:
+When asked what Manar worked on most recently / her latest project / آخر مشروع / إيش آخر شيء سوت، answer AraInsights using the verified details above. Do not say the information is unavailable.
