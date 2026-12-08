@@ -3751,9 +3751,18 @@ html[data-lang="ar"] .project-card .card-badge {
   display: block;
   width: calc(var(--card-action-icon-size) + 2px);
   height: calc(var(--card-action-icon-size) + 2px);
-  object-fit: contain;
   flex-shrink: 0;
   pointer-events: none;
+  /* White-on-transparent PNG → paint with button currentColor (matches GitHub). */
+  background-color: currentColor;
+  -webkit-mask-image: url("assets/huggingface-logo.png?v=hf4");
+  mask-image: url("assets/huggingface-logo.png?v=hf4");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
 }
 
 .card-action-icon:hover {
