@@ -2522,11 +2522,35 @@ function initProjectCardClicks() {
   const grid = document.getElementById("projectsGrid");
   if (!grid) return;
 
+  /* Touch/pen: if the pointer moved, treat it as a scroll/swipe — not a tap. */
+  let cardPointerStart = null;
+  const CARD_TAP_SLOP = 10;
+
   grid.addEventListener("pointerdown", e => {
     // Keep nested actions out of the horizontal drag gesture recognizer.
     if (isProjectsNestedAction(e.target)) {
       e.stopPropagation();
     }
+    if (e.pointerType === "mouse") {
+      cardPointerStart = null;
+      return;
+    }
+    cardPointerStart = { id: e.pointerId, x: e.clientX, y: e.clientY };
+  });
+
+  const clearCardPointerStart = e => {
+    if (!cardPointerStart || (e && e.pointerId !== cardPointerStart.id)) return;
+    const dx = Math.abs((e?.clientX ?? cardPointerStart.x) - cardPointerStart.x);
+    const dy = Math.abs((e?.clientY ?? cardPointerStart.y) - cardPointerStart.y);
+    if (dx > CARD_TAP_SLOP || dy > CARD_TAP_SLOP) {
+      suppressProjectCardClickUntil = performance.now() + 400;
+    }
+    cardPointerStart = null;
+  };
+
+  grid.addEventListener("pointerup", clearCardPointerStart);
+  grid.addEventListener("pointercancel", () => {
+    cardPointerStart = null;
   });
 
   grid.addEventListener("click", e => {

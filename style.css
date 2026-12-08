@@ -3429,7 +3429,9 @@ dd.cert-date {
   overscroll-behavior-x: contain;
   cursor: grab;
   scrollbar-width: none;     /* Firefox */
-  touch-action: pan-x;
+  /* Allow vertical page scroll when the gesture starts on a card;
+     keep horizontal carousel panning available too. */
+  touch-action: pan-x pan-y;
 }
 .projects-scroll-wrap::-webkit-scrollbar { display: none; }
 .projects-scroll-wrap.is-dragging {
