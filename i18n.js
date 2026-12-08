@@ -369,7 +369,7 @@
       "about.p2":
         "My technical interests include Machine Learning, Deep Learning, Computer Vision, Natural Language Processing, and Large Language Models, alongside web and mobile application development. I am interested in the full software development lifecycle, from requirements analysis and system design to implementation, testing, and evaluation.",
       "about.p3":
-        "Through my training at SAUDIA Airlines and academic projects, I gained experience in software development, as well as developing and evaluating Machine Learning and Deep Learning models for various tasks, including medical image classification, emergency incident detection, and Arabic sentiment analysis.",
+        "Through my training at SAUDIA Airlines and academic projects, I gained experience in software development, as well as developing and evaluating Machine Learning and Deep Learning models for various tasks, including image classification, emergency incident detection, and Arabic sentiment analysis.",
       "about.p4":
         "I aspire to further develop my expertise in Artificial Intelligence, Data Science, and Software Engineering, applying my technical knowledge to build innovative, practical solutions with meaningful impact.",
       "about.statsAria": "Professional statistics",
@@ -660,7 +660,7 @@
       "about.p2":
         "تشمل اهتماماتي التقنية تعلم الآلة، والتعلم العميق، والرؤية الحاسوبية، ومعالجة اللغات الطبيعية، والنماذج اللغوية الكبيرة، إلى جانب تطوير تطبيقات الويب والهاتف. كما أهتم بمختلف مراحل تطوير الحلول البرمجية، بدءًا من تحليل المتطلبات وتصميم الأنظمة، وصولًا إلى التنفيذ والاختبار والتقييم.",
       "about.p3":
-        "خلال تدريبي في شركة الخطوط السعودية ومشاريعي الأكاديمية، اكتسبت خبرة في تطوير البرمجيات، إلى جانب تطوير وتقييم نماذج تعلم الآلة والتعلم العميق لمهام متنوعة، شملت تصنيف الصور الطبية، واكتشاف الحالات الطارئة، وتحليل المشاعر باللغة العربية.",
+        "خلال تدريبي في شركة الخطوط السعودية ومشاريعي الأكاديمية، اكتسبت خبرة في تطوير البرمجيات، إلى جانب تطوير وتقييم نماذج تعلم الآلة والتعلم العميق لمهام متنوعة، شملت تصنيف الصور، واكتشاف الحالات الطارئة، وتحليل المشاعر باللغة العربية.",
       "about.p4":
         "أسعى إلى تنمية مسيرتي في مجالات الذكاء الاصطناعي وعلم البيانات وهندسة البرمجيات، وتطبيق معرفتي التقنية في بناء حلول مبتكرة وعملية ذات أثر ملموس.",
       "about.statsAria": "إحصاءات مهنية",
