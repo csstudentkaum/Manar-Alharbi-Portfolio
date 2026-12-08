@@ -154,14 +154,14 @@ def build_chunks() -> list[dict]:
         "profile-en", "en", "profile", "Personal profile",
         ["manar", "alharbi", "about", "who", "background", "bio", "summary", "graduate", "introduce", "yourself", "tell", "nlp"],
         "Who is Manar? Manar is a Computer Science graduate from King Abdulaziz University, specializing in Artificial Intelligence and graduating with First-Class Honours. She has a multidisciplinary background spanning Artificial Intelligence, Software Engineering, and Data Analytics, with hands-on project experience in web and mobile application development, AI model development, Computer Vision, Deep Learning, and Natural Language Processing (NLP). Throughout her academic journey and practical training, she has worked on diverse projects addressing real technical challenges, from data analysis and intelligent model development to integrating technical solutions into practical applications. She has also gained experience in teamwork, team leadership, and contributing to different stages of project development. What distinguishes Manar is her ability to connect different areas of technology and understand how intelligent solutions are built and applied. She is passionate about continuous learning and professional growth, with a strong interest in deepening her expertise in Artificial Intelligence. Do not list programming languages, frameworks, platforms, or tools in this profile answer — use the technical-skills chunk for stack questions.",
-        ["cv-2026-11", "portfolio-live"],
+        ["cv-2026-12", "portfolio-live"],
         ["recruiter", "storytelling"],
     ))
     c.append(chunk(
         "profile-ar", "ar", "profile", "الملف الشخصي",
         ["منار", "الحربي", "خلفية", "نبذة", "خريجة", "عني", "عرفيني", "عرفني", "حدثيني", "مين", "nlp"],
         "مين منار؟ منار خريجة علوم حاسب من جامعة الملك عبدالعزيز، بتخصص الذكاء الاصطناعي، وحاصلة على مرتبة الشرف الأولى. تمتلك خلفية متعددة التخصصات تجمع بين الذكاء الاصطناعي وهندسة البرمجيات وتحليل البيانات، وطبّقت معرفتها من خلال مشاريع عملية في تطوير تطبيقات الويب والجوال، وبناء نماذج الذكاء الاصطناعي، والرؤية الحاسوبية، والتعلّم العميق، ومعالجة اللغات الطبيعية (NLP). خلال رحلتها الأكاديمية وتدريبها العملي، عملت على مشاريع متنوعة عالجت فيها تحديات تقنية حقيقية، بدءًا من تحليل البيانات وتطوير النماذج الذكية، وصولًا إلى دمج الحلول التقنية في تطبيقات عملية. كما اكتسبت خبرة في العمل الجماعي وقيادة الفرق والمساهمة في مختلف مراحل تطوير المشاريع. ما يميز منار هو قدرتها على الربط بين مجالات التقنية المختلفة، واهتمامها بفهم كيفية بناء الحلول الذكية وتطبيقها، إلى جانب شغفها المستمر بالتعلّم والتطور، وطموحها للتعمق أكثر في مجال الذكاء الاصطناعي. في إجابة التعريف هذي لا تُذكر لغات البرمجة أو الأطر أو الأدوات كقائمة — أسئلة التقنيات تُجاب من مقطع المهارات التقنية.",
-        ["cv-2026-11", "portfolio-live"],
+        ["cv-2026-12", "portfolio-live"],
         ["recruiter", "storytelling"],
     ))
 
@@ -169,44 +169,44 @@ def build_chunks() -> list[dict]:
         "education-en", "en", "education", "Education",
         ["education", "university", "kau", "degree", "computer science", "jeddah", "honours", "honors", "graduate", "graduation", "specialization", "artificial intelligence"],
         "If asked about her degree: Manar Alharbi graduated with a Bachelor of Science in Computer Science from King Abdulaziz University in Jeddah, Saudi Arabia, in June 2026, specializing in Artificial Intelligence, with First-Class Honours. Study period: January 2021 – June 2026. Academic distinction: First-Class Honours. Numerical GPA, private grades, and transcripts are never disclosed by ANURA.",
-        ["cv-2026-11"],
+        ["cv-2026-12"],
         ["recruiter"],
     ))
     c.append(chunk(
         "education-ar", "ar", "education", "التعليم",
         ["تعليم", "جامعة", "علوم الحاسب", "عبدالعزيز", "جدة", "شرف", "مرتبة", "تخصص", "ذكاء", "تخرج"],
         "لو سألت عن شهادتها: تخرجت منار في يونيو 2026 ببكالوريوس علوم الحاسب من جامعة الملك عبدالعزيز في جدة، مسار الذكاء الاصطناعي، وحصلت على مرتبة الشرف الأولى. فترة الدراسة من يناير 2021 إلى يونيو 2026. أنورا ما تفصح عن المعدل الرقمي ولا عن الدرجات الخاصة ولا كشف الدرجات.",
-        ["cv-2026-11"],
+        ["cv-2026-12"],
         ["recruiter"],
     ))
 
     c.append(chunk(
         "skills-en", "en", "skills", "Technical skills",
-        ["skills", "programming", "stack", "frontend", "python", "angular", "strongest", "evidence", "languages", "typescript", "flutter", "javascript", "tools", "technologies", "pytorch", "tensorflow", "nlp", "llm", "huggingface", "opencv"],
-        "What programming languages, technologies, and tools does Manar work with? Manar has a diverse technical skill set spanning Artificial Intelligence, Machine Learning, Deep Learning, Computer Vision, Natural Language Processing (NLP), Large Language Models (LLMs), Data Analytics, and Software Development. Her AI toolkit includes PyTorch, TensorFlow, Keras, Scikit-learn, YOLO, OpenCV, and Hugging Face Transformers for NLP and language model workflows, including SLM fine-tuning (SFT, LoRA) evidenced by AraInsights with Qwen 2.5 3B and Gemma 4 E2B and a published Hugging Face model. For application development, she has worked with Angular, Ionic, Flutter, JavaScript, TypeScript, Python, and Java. Her data and integration skills include SQL, Power BI, Firebase, and REST APIs. Evidence notes: TensorFlow, Keras, PyTorch, and OpenCV appear in the skin-lesion deep-learning pipeline; YOLO in skin detection and CrowdVision crowd fall detection; Hugging Face Transformers/NLP and LLMs align with her Generative AI / LLM training and Arabic NLP/sentiment work; Angular, Ionic, TypeScript, Firebase, and REST APIs with SAUDIA/Metropolitan training; Flutter in KHOTAA’s software plan; SQL and Power BI from coursework/analytics practice. Do not invent extra NLP frameworks or claim equal mastery of every tool.",
-        ["cv-2026-11", "saudia-2025", "khotaa-report-2025-12", "skin-cpcs432", "portfolio-live"],
+        ["skills", "programming", "stack", "frontend", "python", "angular", "strongest", "evidence", "languages", "typescript", "flutter", "javascript", "tools", "technologies", "pytorch", "tensorflow", "nlp", "llm", "huggingface", "opencv", "capacitor", "pandas", "numpy"],
+        "What programming languages, technologies, and tools does Manar work with? Latest CV technical skills — Programming: Python, Java, JavaScript, TypeScript, PHP, SQL. Software Development: Angular, Ionic, Capacitor, REST APIs, Firebase, HTML, CSS. AI & Machine Learning: Machine Learning, Deep Learning, Computer Vision, Generative AI, LLMs. Data & Frameworks: Power BI, MySQL, PyTorch, TensorFlow, Keras, scikit-learn, Pandas, NumPy, OpenCV. Broader verified project evidence also includes Natural Language Processing (NLP), Hugging Face Transformers, YOLO, SLM fine-tuning (SFT, LoRA) via AraInsights (Qwen 2.5 3B and Gemma 4 E2B; published Hugging Face model), Flutter in KHOTAA’s software plan, and RxJS/SCSS/Figma/Git/GitHub from SAUDIA/Metropolitan work. Do not invent extra NLP frameworks or claim equal mastery of every tool.",
+        ["cv-2026-12", "saudia-2025", "khotaa-report-2025-12", "skin-cpcs432", "portfolio-live", "arainsights-2026"],
         ["recruiter", "technical"],
     ))
     c.append(chunk(
         "skills-ar", "ar", "skills", "المهارات التقنية",
-        ["مهارات", "برمجة", "تقنيات", "واجهات", "أدلة", "خبرة", "لغات", "أبرز", "أدوات", "pytorch", "tensorflow", "nlp", "llm"],
-        "ما التقنيات ولغات البرمجة والأدوات اللي تستخدمها منار؟ منار تمتلك مجموعة متنوعة من المهارات التقنية التي تشمل الذكاء الاصطناعي، وتعلّم الآلة، والتعلّم العميق، والرؤية الحاسوبية، ومعالجة اللغات الطبيعية (NLP)، والنماذج اللغوية الكبيرة (LLMs)، بالإضافة إلى تطوير تطبيقات الويب والجوال وتحليل البيانات. في الذكاء الاصطناعي، تعاملت مع PyTorch وTensorFlow وKeras وScikit-learn، بالإضافة إلى YOLO وOpenCV للرؤية الحاسوبية، وHugging Face Transformers في مجال معالجة اللغات الطبيعية والنماذج اللغوية، بما فيها ضبط SLMs (SFT وLoRA) في AraInsights مع Qwen 2.5 3B وGemma 4 E2B ونشر نموذج على Hugging Face. وفي تطوير التطبيقات، استخدمت Angular وIonic وFlutter، إلى جانب JavaScript وTypeScript وPython وJava. أما في تحليل البيانات، فلديها خبرة في SQL وPower BI، بالإضافة إلى التعامل مع Firebase وواجهات REST APIs. الأدلة: TensorFlow وKeras وPyTorch وOpenCV في خط أنابيب آفات الجلد؛ YOLO في الكشف ومشروع CrowdVision؛ Hugging Face Transformers وNLP وLLMs مع تدريبها في الذكاء الاصطناعي التوليدي وعملها في فهم النصوص/تحليل المشاعر العربية؛ Angular وIonic وTypeScript وFirebase وREST APIs من تدريب السعودية ومتحف المتروبوليتان؛ Flutter من خطة «خطى»؛ وSQL وPower BI من التحليل والمقررات. لا تُختَرع أطر NLP إضافية ولا يُدّعى إتقان متساوٍ لكل أداة.",
-        ["cv-2026-11", "saudia-2025", "khotaa-report-2025-12", "skin-cpcs432", "portfolio-live"],
+        ["مهارات", "برمجة", "تقنيات", "واجهات", "أدلة", "خبرة", "لغات", "أبرز", "أدوات", "pytorch", "tensorflow", "nlp", "llm", "capacitor", "pandas", "numpy"],
+        "ما التقنيات ولغات البرمجة والأدوات اللي تستخدمها منار؟ حسب أحدث سيرة: البرمجة — Python وJava وJavaScript وTypeScript وPHP وSQL. تطوير البرمجيات — Angular وIonic وCapacitor وREST APIs وFirebase وHTML وCSS. الذكاء الاصطناعي وتعلّم الآلة — Machine Learning وDeep Learning وComputer Vision وGenerative AI وLLMs. البيانات والأطر — Power BI وMySQL وPyTorch وTensorFlow وKeras وscikit-learn وPandas وNumPy وOpenCV. وأدلة المشاريع الموثّقة تضيف أيضًا NLP وHugging Face Transformers وYOLO وضبط SLMs (SFT وLoRA) عبر AraInsights (Qwen 2.5 3B وGemma 4 E2B ونموذج منشور)، وFlutter في خطة «خطى»، وRxJS وSCSS وFigma وGit وGitHub من عمل السعودية/متحف المتروبوليتان. لا تُختَرع أطر NLP إضافية ولا يُدّعى إتقان متساوٍ لكل أداة.",
+        ["cv-2026-12", "saudia-2025", "khotaa-report-2025-12", "skin-cpcs432", "portfolio-live", "arainsights-2026"],
         ["recruiter", "technical"],
     ))
 
     c.append(chunk(
         "certs-en", "en", "certifications", "Certifications and courses",
         ["certification", "nvidia", "sdaia", "ibm", "datacamp", "llm", "samsung", "misk", "course", "generative", "nca-genl"],
-        "If asked about certifications or AI credentials: Completed certification — NVIDIA Certified Associate – Generative AI and LLMs (NCA-GENL), validity July 2026 through July 2028. Additional learning: Samsung Innovation Campus (SIC) — Misk Skills 2026 (Ongoing — not completed); Professional Training Program in Large Language Models (LLMs) — SDAIA Academy in partnership with NVIDIA; Computer Vision for Developers — SDAIA Academy; Neural Networks and Deep Learning — DeepLearning.AI; Exploratory Data Analysis for Machine Learning — IBM; Introduction to Power BI — DataCamp. Do not mark in-progress programs as completed, and do not invent extra credential dates.",
-        ["cv-2026-11"],
+        "If asked about certifications or training: Completed certification — NVIDIA Certified Associate – Generative AI and LLMs (NCA-GENL), validity July 2026 through July 2028. CV Training section: KAUST Academy Artificial Intelligence Specialization (Stage 1) — KAUST Academy (Nov 2026 – Dec 2026); Samsung Innovation Campus AI Program — Misk Foundation (Oct 2026 – Dec 2026; portfolio certifications UI lists Completed, Oct 5 – Dec 5, 2026); Professional Training Program in Large Language Models (LLMs) — SDAIA Academy × NVIDIA (Jun 2026 – Jul 2026); Computer Vision for Developers — SDAIA Academy (Mar 2026 – Jul 2026). Additional completed courses verified in the portfolio certifications UI but not listed under Training on the latest CV: Neural Networks and Deep Learning — DeepLearning.AI; Exploratory Data Analysis for Machine Learning — IBM; Introduction to Power BI — DataCamp. Do not invent extra credential dates or claim undocumented program details for KAUST beyond title, Stage 1, and dates.",
+        ["cv-2026-12", "portfolio-live"],
         ["recruiter"],
     ))
     c.append(chunk(
         "certs-ar", "ar", "certifications", "الشهادات والدورات",
-        ["شهادة", "شهادات", "nvidia", "سدايا", "دورات", "توليدي", "مكتملة", "جار"],
-        "لو سألت عن شهاداتها: عندها شهادة مكتملة NVIDIA Certified Associate – Generative AI and LLMs (NCA-GENL)، صلاحيتها من يوليو 2026 إلى يوليو 2028. وعندها برامج ودورات ثانية: Samsung Innovation Campus مع Misk Skills 2026 (لسه جاري، مو مكتمل)، وبرنامج النماذج اللغوية الكبيرة من أكاديمية سدايا بالشراكة مع NVIDIA، والرؤية الحاسوبية للمطوّرين من سدايا، والشبكات العصبية والتعلم العميق من DeepLearning.AI، والتحليل الاستكشافي للبيانات لتعلم الآلة من IBM، ومقدمة Power BI من DataCamp. المهم: البرامج الجارية ما نعتبرها مكتملة، وما نخترع تواريخ أو شهادات زيادة.",
-        ["cv-2026-11"],
+        ["شهادة", "شهادات", "nvidia", "سدايا", "دورات", "توليدي", "مكتملة", "كاوست", "kaust", "تدريب"],
+        "لو سألت عن شهاداتها وتدريبها: عندها شهادة مكتملة NVIDIA Certified Associate – Generative AI and LLMs (NCA-GENL)، صلاحيتها من يوليو 2026 إلى يوليو 2028. برامج التدريب في أحدث سيرة: تخصص الذكاء الاصطناعي في أكاديمية كاوست (المرحلة 1) — نوفمبر إلى ديسمبر 2026؛ برنامج Samsung Innovation Campus للذكاء الاصطناعي مع مؤسسة مسك — أكتوبر إلى ديسمبر 2026 (واجهة الشهادات في المعرض تعرضه كمكتمل من ٥ أكتوبر إلى ٥ ديسمبر ٢٠٢٦)؛ البرنامج التدريبي المهني في النماذج اللغوية الكبيرة — أكاديمية سدايا × NVIDIA (يونيو–يوليو 2026)؛ الرؤية الحاسوبية للمطوّرين — أكاديمية سدايا (مارس–يوليو 2026). دورات مكتملة موثّقة في واجهة شهادات المعرض وغير مدرجة تحت التدريب في أحدث سيرة: الشبكات العصبية والتعلم العميق من DeepLearning.AI، والتحليل الاستكشافي للبيانات لتعلم الآلة من IBM، ومقدمة Power BI من DataCamp. ما نخترع تفاصيل إضافية لكاوست غير العنوان والمرحلة والتواريخ، وما نخترع تواريخ أو شهادات زيادة.",
+        ["cv-2026-12", "portfolio-live"],
         ["recruiter"],
     ))
 
@@ -214,30 +214,30 @@ def build_chunks() -> list[dict]:
         "contact-en", "en", "contact", "Contact",
         ["contact", "email", "linkedin", "github", "hire", "reach", "available", "opportunity", "portfolio"],
         "If asked how to contact Manar or whether she is open to opportunities: she is open to full-time roles, internships, and professional collaborations. Approved public contact details — Email: alharbiii.manar@gmail.com. LinkedIn: https://www.linkedin.com/in/manar-alharbiii. GitHub: https://github.com/csstudentkaum. Portfolio: this portfolio website. References and recommendation letters are available upon request. Phone numbers, student IDs, and other private identifiers are never disclosed by ANURA.",
-        ["cv-2026-11", "portfolio-live"],
+        ["cv-2026-12", "portfolio-live"],
         ["recruiter"],
     ))
     c.append(chunk(
         "contact-ar", "ar", "contact", "التواصل",
         ["تواصل", "بريد", "لينكدإن", "github", "فرص", "متاحة", "معرض"],
         "لو تبي تتواصل معها أو تسأل إذا هي متاحة لفرص: منار منفتحة على دوام كامل، وتدريب، وتعاون مهني. تقدر تتواصل معها عبر البريد: alharbiii.manar@gmail.com، ولينكدإن: https://www.linkedin.com/in/manar-alharbiii، وGitHub: https://github.com/csstudentkaum، ومعرض أعمالها هو موقع المعرض هذا. المراجع وخطابات التوصية متاحة عند الطلب. أنورا ما تفصح عن رقم الجوال ولا أرقام الطلاب ولا أي معرّفات خاصة.",
-        ["cv-2026-11", "portfolio-live"],
+        ["cv-2026-12", "portfolio-live"],
         ["recruiter"],
     ))
 
     # ── SAUDIA experience ────────────────────────────────────────
     c.append(chunk(
         "experience-saudia-en", "en", "experience", "SAUDIA cooperative training overview",
-        ["experience", "saudia", "internship", "trainee", "cooperative", "airlines", "training", "agile", "scrum"],
-        "If asked about her SAUDIA experience: Manar completed a Summer Training Program at SAUDIA Airlines within the Digital Products and Services department. The training covered Agile and Scrum methodologies, governance, UI/UX design using Figma, and frontend and application development with Angular, Ionic, TypeScript, Capacitor, Android Studio, GitHub, and Firebase. It provided practical exposure to software development workflows and collaboration in a professional environment. She applied this by building a Metropolitan Museum of Art mobile application with live API integration and interactive features. Do not mention how long the training lasted or any training start or end dates.",
-        ["cv-2026-11", "saudia-2025"],
+        ["experience", "saudia", "internship", "trainee", "cooperative", "airlines", "training", "agile", "scrum", "software developer intern", "intern"],
+        "If asked about her SAUDIA experience: Manar worked as a Software Developer Intern in Digital Products & Services at SAUDIA Airlines (CV title; Jun 2025 – Jul 2025). Documented CV contributions: analyzed business requirements and translated them into user stories, acceptance criteria, and test cases following Agile/Scrum; designed UI wireframes and interactive prototypes in Figma; developed a mobile web application using Angular, Ionic, and TypeScript with search, filtering, data retrieval, and interactive features; integrated REST APIs for data retrieval and submission. Broader training-report evidence also covers governance, Capacitor, Android Studio, GitHub, Firebase, and building the Metropolitan Museum of Art mobile application with live API integration. Do not invent undocumented production deployments.",
+        ["cv-2026-12", "saudia-2025"],
         ["recruiter", "storytelling"],
     ))
     c.append(chunk(
-        "experience-saudia-ar", "ar", "experience", "التدريب التعاوني في الخطوط السعودية",
-        ["خبرة", "السعودية", "تدريب", "تعاوني", "خطوط", "منتجات", "رقمية"],
-        "لو سألت عن تجربتها في الخطوط السعودية: منار أكملت تدريب صيفي في إدارة المنتجات والخدمات الرقمية. وشمل التدريب منهجيات Agile وScrum، والحوكمة، وتصميم الواجهات وتجربة المستخدم بـ Figma، وتطوير الواجهات والتطبيقات بـ Angular وIonic وTypeScript وCapacitor وAndroid Studio وGitHub وFirebase. اللي استفادته عملياً: فهمت دورة تطوير البرمجيات والشغل داخل بيئة مهنية، وطبّقت هذا على تطبيق متحف المتروبوليتان مع ربط بيانات حية وميزات تفاعلية. أنورا ما تذكر طول فترة التدريب ولا تواريخ بدايته ونهايته.",
-        ["cv-2026-11", "saudia-2025"],
+        "experience-saudia-ar", "ar", "experience", "التدريب / التدريب التطبيقي في الخطوط السعودية",
+        ["خبرة", "السعودية", "تدريب", "تعاوني", "خطوط", "منتجات", "رقمية", "متدربة", "مطورة"],
+        "لو سألت عن تجربتها في الخطوط السعودية: عملت منار كـ Software Developer Intern في إدارة المنتجات والخدمات الرقمية (عنوان أحدث سيرة؛ يونيو–يوليو 2025). مساهمات السيرة الموثّقة: تحليل متطلبات الأعمال وتحويلها إلى قصص مستخدم ومعايير قبول وحالات اختبار وفق Agile/Scrum؛ تصميم وايرفريم ونماذج تفاعلية في Figma؛ تطوير تطبيق ويب للجوال بـ Angular وIonic وTypeScript مع بحث وتصفية واسترجاع بيانات وميزات تفاعلية؛ وربط REST APIs لاسترجاع البيانات وإرسالها. تقرير التدريب يضيف أيضًا الحوكمة وCapacitor وAndroid Studio وGitHub وFirebase وبناء تطبيق متحف المتروبوليتان مع ربط بيانات حية. لا تُختَرع عمليات نشر إنتاجية غير موثّقة.",
+        ["cv-2026-12", "saudia-2025"],
         ["recruiter", "storytelling"],
     ))
 
@@ -260,14 +260,14 @@ def build_chunks() -> list[dict]:
         "metro-en", "en", "metropolitan", "Metropolitan Museum of Art app",
         ["metropolitan", "museum", "metro", "ionic", "angular", "capacitor", "art", "frontend", "rxjs", "typescript"],
         "Manar worked on a mobile web application for The Metropolitan Museum of Art during her SAUDIA summer training. The application used Angular 18, Ionic 8, TypeScript 5, RxJS 7, SCSS, Capacitor, Firebase, REST APIs, and Figma for UI/UX design. Documented features include a museum header, artwork browsing and cards, an artwork details modal, likes and comments, search, department browsing, splash screen, audio, and push notifications. The project provided practical experience in frontend and mobile application development, API integration, and user-interface implementation. GitHub: https://github.com/csstudentkaum/The-Metropolitan-Museum-of-Art. Do not mention SAUDIA training duration or dates.",
-        ["saudia-2025", "cv-2026-11", "portfolio-live"],
+        ["saudia-2025", "cv-2026-12", "portfolio-live"],
         ["recruiter", "technical", "storytelling"],
     ))
     c.append(chunk(
         "metro-ar", "ar", "metropolitan", "تطبيق متحف المتروبوليتان",
         ["متروبوليتان", "متحف", "تطبيق", "جوال", "واجهات", "angular", "ionic"],
         "خلال تدريب الخطوط السعودية، اشتغلت منار على تطبيق ويب للجوال خاص بمتحف المتروبوليتان للفنون. التقنيات: Angular 18 وIonic 8 وTypeScript 5 وRxJS 7 وSCSS وCapacitor وFirebase وREST APIs وFigma للتصميم. الميزات تشمل تصفح الأعمال، عرض التفاصيل، البحث، التصفية حسب الأقسام، الإعجاب، التعليقات، والإشعارات، مع شاشة افتتاح وصوت. المشروع قوّى خبرتها في تطوير الواجهات وتطبيقات الجوال وربط الخدمات الخارجية. المستودع: https://github.com/csstudentkaum/The-Metropolitan-Museum-of-Art. ما نذكر طول التدريب ولا تواريخه.",
-        ["saudia-2025", "cv-2026-11", "portfolio-live"],
+        ["saudia-2025", "cv-2026-12", "portfolio-live"],
         ["recruiter", "technical", "storytelling"],
     ))
 
@@ -275,14 +275,14 @@ def build_chunks() -> list[dict]:
         "frontend-en", "en", "frontend", "Frontend technologies",
         ["frontend", "angular", "ionic", "flutter", "typescript", "figma", "capacitor", "rxjs", "scss", "html", "css"],
         "If asked about frontend experience, Angular, TypeScript, or mobile apps: Manar has experience in frontend and application development through academic projects and practical training. Her experience includes building user interfaces with Angular; developing mobile and web applications with Ionic and Flutter; working with JavaScript and TypeScript; using HTML, CSS, and SCSS; managing application data and asynchronous operations with RxJS; integrating REST APIs; working with Firebase; and using Figma for interface design and prototyping. Strongest documented frontend evidence comes from SAUDIA training and the Metropolitan Museum app; Flutter appears in KHOTAA’s documented software plan; ShipSmart adds web UI work alongside backend contributions.",
-        ["cv-2026-11", "saudia-2025", "khotaa-report-2025-12", "portfolio-live"],
+        ["cv-2026-12", "saudia-2025", "khotaa-report-2025-12", "portfolio-live"],
         ["recruiter", "technical"],
     ))
     c.append(chunk(
         "frontend-ar", "ar", "frontend", "تقنيات تطوير الواجهات",
         ["واجهات", "تصميم", "تطبيق", "جوال", "مواقع", "ويب", "فيجما", "angular", "ionic"],
         "إذا سُئلت عن خبرتها في تطوير الواجهات أو Angular وTypeScript: نعم، لديها خبرة من مشاريع أكاديمية وتدريب عملي. بنت واجهات بـ Angular، وطوّرت تطبيقات ويب وجوال بـ Ionic وFlutter، واشتغلت بـ JavaScript وTypeScript، واستخدمت HTML وCSS وSCSS، وتعاملت مع البيانات والعمليات غير المتزامنة بـ RxJS، وربطت تطبيقات بـ REST APIs، واستخدمت Firebase، وصمّمت بـ Figma. أقوى الأدلة من تدريب السعودية وتطبيق متحف المتروبوليتان، وFlutter ظاهر في خطة «خُطى»، وفي «شيب سمارت» لديها عمل على واجهات الويب مع مساهمة في الـ Backend أيضًا.",
-        ["cv-2026-11", "saudia-2025", "khotaa-report-2025-12", "portfolio-live"],
+        ["cv-2026-12", "saudia-2025", "khotaa-report-2025-12", "portfolio-live"],
         ["recruiter", "technical"],
     ))
 
@@ -290,15 +290,15 @@ def build_chunks() -> list[dict]:
     c.append(chunk(
         "khotaa-overview-en", "en", "khotaa", "KHOTAA overview",
         ["khotaa", "خطى", "خُطى", "diabetic", "foot", "dfu", "graduation", "ulcer", "shield", "what", "overview", "project", "proud", "capstone", "iot", "healthcare", "prevention"],
-        "KHOTAA (خُطى) is a smart healthcare system designed to help people with diabetes monitor their foot health and reduce the risk of diabetic foot ulcers. It is built around a smart foot liner that collects readings such as temperature and pressure, then analyzes those signals to detect unusual changes early. The app also includes an AI model that analyzes foot images and classifies wounds, and it shows patients their results, alerts, and recommendations, with the option to contact a doctor and book consultations. The core goal is to move from reacting after complications appear to continuous monitoring and earlier risk detection. KHOTAA is not just a wound-image classification app — it is an integrated system that combines IoT, AI, and digital healthcare to support prevention of diabetic foot complications. Do not claim that a physical medical device was manufactured, clinically approved, or commercially deployed, and it does not replace doctors or provide medical diagnoses. Other collaborators’ names are private and never disclosed.",
-        ["khotaa-report-2025-12", "cv-2026-11", "portfolio-live"],
+        "KHOTAA (خُطى) — Diabetic Complications Monitoring & Prevention System — is Manar’s graduation project (CV dates Sep 2025 – May 2026). Per the latest CV, she led development of a multimodal AI-based system integrating sensor-based monitoring, rule-based alerts, computer vision, and telemedicine capabilities for diabetic foot assessment and remote patient care. She analyzed and preprocessed the image dataset (including class imbalance), trained and compared six deep learning models, selected EfficientNetV2-S for hyperparameter tuning, and achieved 84.04% accuracy in ulcer classification. The system is built around a smart foot liner that collects readings such as temperature and pressure, then analyzes those signals to detect unusual changes early; the app shows patients results, alerts, and recommendations, with consultation booking when documented. KHOTAA is not just a wound-image classification app — it combines IoT, AI, and digital healthcare for prevention. Do not claim that a physical medical device was manufactured, clinically approved, or commercially deployed, and it does not replace doctors or provide medical diagnoses. Other collaborators’ names are private and never disclosed.",
+        ["khotaa-report-2025-12", "cv-2026-12", "portfolio-live"],
         ["recruiter", "storytelling", "technical"],
     ))
     c.append(chunk(
         "khotaa-overview-ar", "ar", "khotaa", "نظرة على مشروع خطى",
         ["خطى", "خُطى", "khotaa", "سكري", "قدم", "قرحة", "تخرج", "ما هو", "نظرة", "مشروع", "فخور", "إنترنت", "وقاية", "رعاية"],
-        "مشروع خُطى هو نظام صحي ذكي يهدف إلى مساعدة مرضى السكري على مراقبة صحة أقدامهم والوقاية من قرح القدم السكرية. الفكرة تعتمد على بطانة قدم ذكية تجمع قراءات مثل درجة الحرارة والضغط، ثم تُحلّل هذه البيانات لاكتشاف أي تغيرات غير طبيعية. بالإضافة إلى ذلك، يوفر التطبيق نموذج ذكاء اصطناعي لتحليل صور القدم وتصنيف الجروح، ويعرض للمريض النتائج والتنبيهات والتوصيات، مع إمكانية التواصل مع الطبيب وحجز الاستشارات. هدف المشروع الأساسي هو الانتقال من التعامل مع مضاعفات القدم السكرية بعد حدوثها إلى المراقبة المستمرة والكشف المبكر عن مؤشرات الخطر. خُطى ليس مجرد تطبيق لتصنيف صور الجروح، بل منظومة متكاملة تجمع بين IoT وAI والرعاية الصحية الرقمية لدعم الوقاية من مضاعفات القدم السكرية.",
-        ["khotaa-report-2025-12", "cv-2026-11", "portfolio-live"],
+        "خُطى (KHOTAA) — نظام المراقبة والوقاية من مضاعفات السكري — مشروع تخرج منار (تواريخ السيرة سبتمبر 2025 – مايو 2026). بحسب أحدث سيرة، قادت تطوير نظام متعدد الوسائط بالذكاء الاصطناعي يدمج مراقبة بالحساسات وتنبيهات قائمة على القواعد ورؤية حاسوبية وقدرات طب عن بُعد لتقييم القدم السكرية والرعاية عن بُعد. حلّلت وهيّأت مجموعة صور القدم (مع معالجة عدم توازن الفئات)، ودرّبت وقارنت ستة نماذج تعلم عميق، واختارت EfficientNetV2-S لضبط المعاملات وحققت دقة 84.04٪ في تصنيف القرح. النظام يعتمد على بطانة قدم ذكية تجمع قراءات مثل الحرارة والضغط، ويعرض التطبيق النتائج والتنبيهات والتوصيات مع حجز الاستشارات عند التوثيق. خُطى ليس مجرد تطبيق لتصنيف صور الجروح، بل منظومة تجمع IoT وAI والرعاية الصحية الرقمية للوقاية. لا تدّعِ تصنيع جهاز طبي أو اعتمادًا سريريًا أو طرحًا تجاريًا، ولا تستبدل الأطباء. أسماء المتعاونين الآخرين خاصة ولا تُذكر.",
+        ["khotaa-report-2025-12", "cv-2026-12", "portfolio-live"],
         ["recruiter", "storytelling", "technical"],
     ))
 
@@ -306,14 +306,14 @@ def build_chunks() -> list[dict]:
         "khotaa-architecture-en", "en", "khotaa", "How KHOTAA works",
         ["architecture", "how", "works", "system", "insole", "app", "mobile", "sensor", "rule", "alert", "flutter", "firebase", "python", "esp32", "features", "booking"],
         "How KHOTAA works: the system brings three parts together. First, a smart medical insole monitors pressure under the foot and skin temperature; sensor readings and data flow were tested through simulation (a simulated insole / prototype path in the indexed materials). Second, a rule-based expert system reviews those readings and generates alerts when the conditions indicate a potential concern. Third, a computer vision model analyzes foot images to classify the foot’s condition; the selected model is EfficientNetV2-S with 84.04% test accuracy. A mobile application connects these features so patients can follow monitoring information, see alerts, and access support such as medical consultation booking. Documented software/design stack from the project report also includes Flutter, Firebase, Python, and Figma, with an ESP32-based smart-insole concept for the sensing path. Do not claim physical medical-device manufacturing, clinical approval, or that KHOTAA replaces doctors.",
-        ["khotaa-report-2025-12", "portfolio-live", "cv-2026-11"],
+        ["khotaa-report-2025-12", "portfolio-live", "cv-2026-12"],
         ["technical", "storytelling", "recruiter"],
     ))
     c.append(chunk(
         "khotaa-architecture-ar", "ar", "khotaa", "كيف يعمل مشروع خطى",
         ["كيف", "يعمل", "نظام", "بطانة", "حساسات", "تطبيق", "تنبيه", "صور", "متابعة", "ميزات", "حجز"],
         "كيف يشتغل مشروع خطى؟ النظام على ثلاثة أجزاء. أولاً: «بطانة قدم ذكية مزوّدة بحساسات تقيس ضغط باطن القدم ودرجة حرارة الجلد». ثانياً: مراجعة القراءات بقواعد محددة، وتنبيه إذا صار فيه شي غير طبيعي. ثالثاً: نموذج ذكاء اصطناعي يحلّل صور القدم ويصنّف حالتها — EfficientNetV2-S بدقة اختبار 84.04٪. تطبيق الجوال يجمع الميزات هذي: متابعة، تنبيهات، وحجز استشارات. وثائق المشروع تذكر كمان Flutter وFirebase وPython وFigma، مع مفهوم بطانة تعتمد على ESP32. قراءات الحساسات وتدفّق البيانات انختبرت بالمحاكاة، بدون ادعاء تصنيع جهاز طبي أو اعتماد سريري. والمشروع ما ينوصف كمنتج طبي معتمد أو بديل عن الطبيب.",
-        ["khotaa-report-2025-12", "portfolio-live", "cv-2026-11"],
+        ["khotaa-report-2025-12", "portfolio-live", "cv-2026-12"],
         ["technical", "storytelling", "recruiter"],
     ))
 
@@ -321,14 +321,14 @@ def build_chunks() -> list[dict]:
         "khotaa-app-en", "en", "khotaa", "KHOTAA mobile application features",
         ["mobile", "application", "app", "features", "booking", "consultation", "alerts", "monitoring", "patient", "provide"],
         "KHOTAA’s mobile application brings the project’s monitoring features together in one place for the patient. It lets users follow their foot-monitoring information from the smart medical insole path (sensor readings and data flow tested through simulation), see alerts when rule-based checks flag a potential concern, and access additional support such as medical consultation booking. The app is the patient-facing layer that connects sensor-based monitoring and AI image analysis — it does not replace doctors or provide medical diagnoses, and KHOTAA is not presented as a clinically approved or commercially deployed product.",
-        ["khotaa-report-2025-12", "portfolio-live", "cv-2026-11"],
+        ["khotaa-report-2025-12", "portfolio-live", "cv-2026-12"],
         ["storytelling", "recruiter", "technical"],
     ))
     c.append(chunk(
         "khotaa-app-ar", "ar", "khotaa", "ميزات تطبيق خطى للهاتف",
         ["تطبيق", "هاتف", "ميزات", "حجز", "استشارة", "تنبيهات", "متابعة", "مريض"],
         "تطبيق خطى يجمع ميزات المتابعة في مكان واحد للمريض: يتابع معلومات القدم من مسار «بطانة قدم ذكية مزوّدة بحساسات تقيس ضغط باطن القدم ودرجة حرارة الجلد»، يشوف التنبيهات، ويقدر يحجز استشارات طبية. قراءات الحساسات وتدفّق البيانات انختبرت بالمحاكاة. التطبيق ما يستبدل الدكتور وما يعطي تشخيص طبي، وخطى مو منتج طبي معتمد أو مطروح تجارياً.",
-        ["khotaa-report-2025-12", "portfolio-live", "cv-2026-11"],
+        ["khotaa-report-2025-12", "portfolio-live", "cv-2026-12"],
         ["storytelling", "recruiter", "technical"],
     ))
 
@@ -336,14 +336,14 @@ def build_chunks() -> list[dict]:
         "khotaa-simulation-en", "en", "khotaa", "KHOTAA simulated smart insole",
         ["simulation", "simulated", "insole", "hardware", "pressure", "temperature", "monitor", "smart"],
         "KHOTAA uses a smart medical insole concept for monitoring pressure under the foot and skin temperature, with rule-based alerts when readings suggest a potential concern. Sensor readings and data flow were tested through simulation as part of the project prototype. It is acceptable to refer to this as a simulated insole or simulated prototype when describing that testing. Do not claim that a physical medical device was manufactured, clinically approved, clinically validated, or commercially deployed. Do not invent extra sensors beyond the documented pressure and temperature monitoring concept. The 84.04% figure belongs to the image classification model’s test accuracy, not to the insole itself.",
-        ["khotaa-report-2025-12", "cv-2026-11", "portfolio-live"],
+        ["khotaa-report-2025-12", "cv-2026-12", "portfolio-live"],
         ["technical", "storytelling"],
     ))
     c.append(chunk(
         "khotaa-simulation-ar", "ar", "khotaa", "محاكاة قراءات بطانة القدم الذكية في خطى",
         ["محاكاة", "بطانة", "حساسات", "ضغط", "حرارة", "متابعة", "ذكي", "نعل"],
         "مشروع خطى يعتمد على «بطانة قدم ذكية مزوّدة بحساسات تقيس ضغط باطن القدم ودرجة حرارة الجلد»، مع تنبيهات بقواعد محددة إذا صارت القراءات غير طبيعية. قراءات الحساسات وتدفّق البيانات انختبرت بالمحاكاة داخل المشروع. المهم نفرّق: المحاكاة تخص اختبار القراءات وتدفّق البيانات، مو إننا نوصف البطانة نفسها كمكوّن محاكى وخلاص. وما يصح ندّعي إن جهاز طبي مادي انصنع أو انعتمد سريرياً أو اننشر في بيئة طبية حقيقية. ورقم 84.04٪ يخص دقة اختبار نموذج تصنيف صور القدم، مو مسار الحساسات.",
-        ["khotaa-report-2025-12", "cv-2026-11", "portfolio-live"],
+        ["khotaa-report-2025-12", "cv-2026-12", "portfolio-live"],
         ["technical", "storytelling"],
     ))
 
@@ -351,14 +351,14 @@ def build_chunks() -> list[dict]:
         "khotaa-ai-portfolio-en", "en", "khotaa", "KHOTAA AI model and accuracy",
         ["efficientnet", "efficientnetv2", "accuracy", "macro", "f1", "auc", "evaluation", "model", "84.04", "image", "test", "classification", "computer", "vision"],
         "KHOTAA’s AI image analysis uses a computer vision model that analyzes foot images and classifies their condition. The selected model is EfficientNetV2-S. It achieved 84.04% accuracy on the test dataset. Portfolio materials also report that six deep learning models were trained and evaluated, with EfficientNetV2-S performing best; additional test metrics listed include 82.93% Macro F1, 81.64% macro precision, 86.53% macro recall, and 95.91% AUC-ROC. The 84.04% figure refers specifically to test accuracy of the image classification model. Do not invent undocumented training details, and do not present the model as a medical diagnosis system.",
-        ["portfolio-live", "cv-2026-11"],
+        ["portfolio-live", "cv-2026-12"],
         ["technical", "recruiter", "storytelling"],
     ))
     c.append(chunk(
         "khotaa-ai-portfolio-ar", "ar", "khotaa", "نموذج الذكاء الاصطناعي ودقته في خطى",
         ["دقة", "تقييم", "نموذج", "تصنيف", "صور", "84.04", "اختبار", "ذكاء"],
         "جزء الذكاء الاصطناعي في خطى يعتمد على نموذج يحلّل صور القدم ويصنّف حالتها. النموذج المختار EfficientNetV2-S، وحقق دقة 84.04٪ على بيانات الاختبار. مواد المعرض تذكر إن ستة نماذج تدربت واتقيّمت، وكان EfficientNetV2-S الأفضل، مع مقاييس إضافية مثل 82.93٪ و81.64٪ و86.53٪ و95.91٪ حسب بطاقة المشروع. 84.04٪ تخص دقة اختبار نموذج تصنيف الصور تحديداً. ما نخترع تفاصيل تدريب غير موثّقة، وما نقدّم النموذج كنظام تشخيص طبي.",
-        ["portfolio-live", "cv-2026-11"],
+        ["portfolio-live", "cv-2026-12"],
         ["technical", "recruiter", "storytelling"],
     ))
 
@@ -366,14 +366,14 @@ def build_chunks() -> list[dict]:
         "khotaa-contribution-en", "en", "khotaa", "KHOTAA leadership and contributions",
         ["contribution", "role", "team", "manar", "responsibility", "individual", "leader", "leadership", "led", "only", "efficientnet"],
         "Manar was the team leader, and at the same time she contributed to the technical aspects of the project — from developing system components and integrating them through to testing. Among her key technical contributions was comparing different deep learning models and selecting EfficientNetV2-S for foot-condition classification. Sensor readings and the data flow were tested through simulation.\n\nThe project reflects Manar’s interest in applying artificial intelligence to solutions with real-world impact, bringing together data analysis, computer vision, and systems and application development. Do not imply that a physical smart insole was manufactured or clinically validated. Never disclose other individuals’ names.",
-        ["khotaa-report-2025-12", "cv-2026-11", "portfolio-live"],
+        ["khotaa-report-2025-12", "cv-2026-12", "portfolio-live"],
         ["recruiter", "storytelling", "technical"],
     ))
     c.append(chunk(
         "khotaa-contribution-ar", "ar", "khotaa", "قيادة منار ومساهماتها في خطى",
         ["مساهمة", "دور", "دورك", "فريق", "منار", "قيادة", "قائدة", "تنسيق", "ساهمت", "قائد", "فقط", "خطى"],
         "منار كانت قائدة الفريق، وبنفس الوقت شاركت في الجوانب التقنية للمشروع، من تطوير مكونات النظام وربطها إلى الاختبار. ومن أبرز الجوانب التقنية عملها على مقارنة نماذج مختلفة للتعلّم العميق واختيار نموذج EfficientNetV2-S لتصنيف حالات القدم. وتم اختبار قراءات الحساسات ومسار البيانات من خلال المحاكاة.\n\nالمشروع يعكس اهتمام منار بتوظيف الذكاء الاصطناعي في حلول لها أثر واقعي، ويجمع بين تحليل البيانات، والرؤية الحاسوبية، وتطوير الأنظمة والتطبيقات.",
-        ["khotaa-report-2025-12", "cv-2026-11", "portfolio-live"],
+        ["khotaa-report-2025-12", "cv-2026-12", "portfolio-live"],
         ["recruiter", "storytelling", "technical"],
     ))
 
@@ -381,14 +381,14 @@ def build_chunks() -> list[dict]:
         "khotaa-story-en", "en", "khotaa", "Why KHOTAA was developed",
         ["problem", "story", "walk", "journey", "why", "idea", "solution", "need", "challenge"],
         "Why KHOTAA was developed: people with diabetes may face foot problems without noticing early warning signs. A small wound, a change in skin temperature, or unusual pressure under the foot can become more serious if it is not noticed early. Regular attention and monitoring are hard to sustain without support. KHOTAA’s idea was to bring monitoring capabilities together in one intelligent patient-focused system: smart medical insole monitoring (with sensor readings and data flow tested through simulation), rule-based alerts, AI image analysis, and a mobile app that also supports consultation booking. The goal is earlier awareness and smarter follow-up — not to replace doctors or claim clinical approval.",
-        ["khotaa-report-2025-12", "cv-2026-11", "portfolio-live"],
+        ["khotaa-report-2025-12", "cv-2026-12", "portfolio-live"],
         ["storytelling", "recruiter"],
     ))
     c.append(chunk(
         "khotaa-story-ar", "ar", "khotaa", "لماذا طُوّر مشروع خطى",
         ["مشكلة", "قصة", "رحلة", "حل", "فكرة", "لماذا", "هدف"],
         "ليش انطوّر مشروع خطى؟ لأن مريض السكري ممكن يجيه جرح صغير أو تغير بحرارة القدم أو ضغط غير طبيعي وما يلاحظ، والمشكلة تكبر إذا ما انكشفت بدري. والمتابعة المستمرة مو سهلة بدون دعم. عشان كذا جات الفكرة: نظام واحد يركّز على المريض، فيه «بطانة قدم ذكية مزوّدة بحساسات تقيس ضغط باطن القدم ودرجة حرارة الجلد»، وقواعد تنبيه، وتحليل صور بالذكاء الاصطناعي، وتطبيق للمتابعة وحجز الاستشارات. قراءات الحساسات وتدفّق البيانات انختبرت بالمحاكاة. الهدف دعم الانتباه المبكر والمتابعة الأذكى — مو استبدال الطبيب ولا ادعاء اعتماد طبي أو طرح تجاري.",
-        ["khotaa-report-2025-12", "cv-2026-11", "portfolio-live"],
+        ["khotaa-report-2025-12", "cv-2026-12", "portfolio-live"],
         ["storytelling", "recruiter"],
     ))
 
@@ -397,14 +397,14 @@ def build_chunks() -> list[dict]:
         "skin-overview-en", "en", "skin", "Skin lesion project overview",
         ["skin", "lesion", "cancer", "classification", "segmentation", "detection", "cpcs432", "resnet", "flask"],
         "This project focuses on skin lesion analysis using artificial intelligence and deep learning. Goal: build a unified computer-vision pipeline for classification, detection and localization, and segmentation. It combines classical machine-learning methods and deep-learning approaches. Documented models and methods include ResNet50, SegFormer, YOLOv8, CNN architectures, DeepLabV3, HOG, LBP, ORB, SVM, KNN, and ANN. The work involved image processing, model training, evaluation, and decision fusion. A web GUI and website interface were implemented for interacting with the pipeline; portfolio materials also mention Flask deployment. CV dates the work Oct 2025–Dec 2025 (CPCS-432 Artificial Intelligence II, 1st Semester 2026). Course instructor and other individuals’ names are private and never disclosed by ANURA.",
-        ["skin-cpcs432", "cv-2026-11", "portfolio-live"],
+        ["skin-cpcs432", "cv-2026-12", "portfolio-live"],
         ["recruiter", "storytelling", "technical"],
     ))
     c.append(chunk(
         "skin-overview-ar", "ar", "skin", "نظرة على مشروع آفات الجلد",
         ["جلد", "آفات", "سرطان", "تصنيف", "تجزئة", "كشف", "resnet"],
         "مشروع تصنيف آفات الجلد يحلّل صور الجلد بالذكاء الاصطناعي والتعلم العميق. هدفه نظام رؤية حاسوبية متكامل يسوي: تصنيف الآفات، اكتشافها وتحديد مكانها، وتجزئة حدودها في الصورة. يجمع بين أساليب تعلم آلة تقليدية وتعلم عميق. من النماذج والأساليب: ResNet50 وSegFormer وYOLOv8 وCNN وDeepLabV3 وHOG وLBP وORB وSVM وKNN وANN. الشغل شمل معالجة الصور، تدريب النماذج، التقييم، ودمج النتائج، مع واجهة ويب للتفاعل، وذكر المعرض نشر بـ Flask. تواريخ السيرة: أكتوبر–ديسمبر 2025. أسماء المدرّسين والآخرين ما تنذكر.",
-        ["skin-cpcs432", "cv-2026-11", "portfolio-live"],
+        ["skin-cpcs432", "cv-2026-12", "portfolio-live"],
         ["recruiter", "storytelling", "technical"],
     ))
 
@@ -412,14 +412,14 @@ def build_chunks() -> list[dict]:
         "skin-results-en", "en", "skin", "Skin lesion results and best models",
         ["resnet50", "segformer", "yolov8", "dice", "map", "iou", "86.97", "accuracy", "fusion", "results", "metrics"],
         "Exact reported metrics from the detailed CPCS432 project report (primary reference). Classification — ResNet50: Accuracy 86.97%, Precision 87.45%, Recall 86.97%, F1-score 86.69%. Segmentation — SegFormer: Dice score 92.57%, Pixel accuracy 95.97%. Detection — YOLOv8: mAP@0.5 = 0.6076, Mean IoU = 0.8837. Classification fusion: weighted classification fusion accuracy 88.67%. Segmentation fusion: Dice score 91.65%. Do not describe mAP as classification accuracy. NOTE: the CV summary cites an 88.04% Dice figure for segmentation, which differs from the project-report SegFormer Dice 92.57%; prefer the detailed project-report metrics, and explain the difference only if asked about the CV wording.",
-        ["skin-cpcs432", "cv-2026-11", "portfolio-live"],
+        ["skin-cpcs432", "cv-2026-12", "portfolio-live"],
         ["technical", "recruiter", "storytelling"],
     ))
     c.append(chunk(
         "skin-results-ar", "ar", "skin", "نتائج مشروع آفات الجلد وأفضل النماذج",
         ["resnet50", "segformer", "yolov8", "dice", "دقة", "نتائج", "مقاييس"],
         "لو سألت عن نتائج مشروع آفات الجلد: المرجع الأساسي تقرير المشروع التفصيلي. التصنيف — ResNet50: Accuracy ‏86.97٪، Precision ‏87.45٪، Recall ‏86.97٪، F1-score ‏86.69٪. تجزئة الصور — SegFormer: Dice ‏92.57٪، ودقة البكسلات ‏95.97٪. اكتشاف الأجسام — YOLOv8: mAP@0.5 ‏0.6076، وMean IoU ‏0.8837. دمج التصنيف: دقة ‏88.67٪. دمج التجزئة: Dice ‏91.65٪. مهم: قيمة mAP مو «دقة تصنيف». ملخص السيرة يذكر Dice ‏88.04٪ ويختلف عن ‏92.57٪ في التقرير؛ نفضّل مقاييس التقرير، ونشرح الفرق بس إذا انسألنا عن صياغة السيرة.",
-        ["skin-cpcs432", "cv-2026-11", "portfolio-live"],
+        ["skin-cpcs432", "cv-2026-12", "portfolio-live"],
         ["technical", "recruiter", "storytelling"],
     ))
 
@@ -441,31 +441,31 @@ def build_chunks() -> list[dict]:
     # ── Other CV projects (lighter until docs arrive) ─────────────
     c.append(chunk(
         "yolo-en", "en", "yolo", "CrowdVision | AI-Based Crowd Fall Detection",
-        ["yolo", "hajj", "crowd", "crowdvision", "fall", "emergency", "collapsed", "map", "detection", "yolov8"],
-        "CrowdVision | AI-Based Crowd Fall Detection focuses on detecting potentially collapsed individuals in Hajj and Umrah crowds using computer vision and object-detection models from the YOLO family (CV dates Apr 2026–Jun 2026). Reported YOLOv8 results include mAP@0.5 93.35%, mAP@0.5:0.95 76.44%, Precision 88.96%, Recall 89.08%, and F1-score 89.02% (portfolio also lists per-class figures such as Passed Out 84.46 and Normal Person 68.43). The official project name is CrowdVision; do not use outdated titles such as “Hajj & Umrah Crowd Collapse Detection System” except if asked about historical naming. Do not describe mAP as classification accuracy. Preserve the distinction between the CV project description and the portfolio’s reported model metrics. Full project report is not yet indexed, so additional experiments must not be invented.",
-        ["cv-2026-11", "portfolio-live"],
+        ["yolo", "hajj", "crowd", "crowdvision", "fall", "emergency", "collapsed", "map", "detection", "yolov8", "tuwaiq"],
+        "CrowdVision | AI-Based Crowd Fall Detection is a Tuwaiq Academy Capstone (CV dates Apr 2026–Jun 2026; formerly referenced under similar crowd-fall naming). Official EN name: CrowdVision | AI-Based Crowd Fall Detection. Official AR name: CrowdVision | نظام اكتشاف حالات السقوط في حشود الحج والعمرة. Manar coordinated project development and trained a YOLO-based computer vision model to detect potential collapse incidents in Hajj crowds. Reported YOLOv8 results include mAP@0.5 93.35%, mAP@0.5:0.95 76.44%, Precision 88.96%, Recall 89.08%, and F1-score 89.02% (portfolio also lists per-class figures such as Passed Out 84.46 and Normal Person 68.43). Do not attribute CrowdVision itself to SDAIA Academy — SDAIA’s Computer Vision for Developers is a separate training program. Do not use outdated titles such as “Hajj & Umrah Crowd Collapse Detection System” except if asked about historical naming. Do not describe mAP as classification accuracy. Full project report is not yet indexed, so additional experiments must not be invented.",
+        ["cv-2026-12", "portfolio-live"],
         ["recruiter", "technical", "storytelling"],
     ))
     c.append(chunk(
         "yolo-ar", "ar", "yolo", "CrowdVision | نظام اكتشاف حالات السقوط في حشود الحج والعمرة",
-        ["حج", "عمرة", "طوارئ", "ازدحام", "سقوط", "كشف", "يولو", "crowdvision", "map"],
-        "CrowdVision | نظام اكتشاف حالات السقوط في حشود الحج والعمرة يركّز على اكتشاف الأشخاص اللي يُحتمل إنهم سقطوا أو انهاروا وسط الزحمة، باستخدام الرؤية الحاسوبية وعائلة YOLO (تواريخ السيرة: أبريل–يونيو 2026). الاسم الرسمي للمشروع هو CrowdVision؛ لا تستخدم العناوين القديمة إلا إذا سُئلت عن التسمية التاريخية. نتائج YOLOv8: mAP@0.5 ‏93.35٪، وmAP@0.5:0.95 ‏76.44٪، وPrecision ‏88.96٪، وRecall ‏89.08٪، وF1-score ‏89.02٪. المهم: mAP مو دقة تصنيف. نفرّق بين وصف المشروع في السيرة ومقاييس المعرض. تقرير المشروع الكامل لسه مو مفهرس، فما نضيف تجارب غير موثّقة.",
-        ["cv-2026-11", "portfolio-live"],
+        ["حج", "عمرة", "طوارئ", "ازدحام", "سقوط", "كشف", "يولو", "crowdvision", "map", "طويق", "tuwaiq"],
+        "CrowdVision | نظام اكتشاف حالات السقوط في حشود الحج والعمرة هو مشروع Capstone في أكاديمية طويق (تواريخ السيرة: أبريل–يونيو 2026). الاسم الرسمي إنجليزيًا CrowdVision | AI-Based Crowd Fall Detection، وعربيًا CrowdVision | نظام اكتشاف حالات السقوط في حشود الحج والعمرة. نسّقت منار تطوير المشروع ودرّبت نموذج رؤية حاسوبية من عائلة YOLO لاكتشاف حالات الانهيار المحتملة وسط حشود الحج. نتائج YOLOv8 الموثّقة: mAP@0.5 ‏93.35٪، وmAP@0.5:0.95 ‏76.44٪، وPrecision ‏88.96٪، وRecall ‏89.08٪، وF1-score ‏89.02٪. لا تُنسب CrowdVision لأكاديمية سدايا — برنامج الرؤية الحاسوبية للمطوّرين في سدايا تدريب منفصل. لا تستخدم العناوين القديمة إلا إذا سُئلت عن التسمية التاريخية. mAP مو دقة تصنيف. تقرير المشروع الكامل لسه مو مفهرس، فما نضيف تجارب غير موثّقة.",
+        ["cv-2026-12", "portfolio-live"],
         ["recruiter", "technical", "storytelling"],
     ))
 
     c.append(chunk(
         "shipsmart-en", "en", "shipsmart", "ShipSmart",
         ["shipsmart", "shipment", "tracking", "php", "mysql", "fullstack", "frontend", "backend", "api", "full-stack", "server", "experience"],
-        "If asked about backend or full-stack experience: yes — through ShipSmart, a shipment-tracking web application (Apr 2026–Jun 2026). The project uses PHP, MySQL, JavaScript, and TrackingMore API. Features include authentication, shipment management, search and filtering, document uploads, and an administrative dashboard. Manar contributed to frontend development, backend / server-side development, and API integration. Do not claim production deployment, live carrier coverage, or undocumented API endpoints.",
-        ["cv-2026-11", "portfolio-live"],
+        "ShipSmart | Shipment Tracking Web is an academic course project (CV dates Apr 2026–Jun 2026; portfolio EN: ShipSmart — Shipment Tracking & Management Platform; AR: ShipSmart — منصة تتبع وإدارة الشحنات). Per the latest CV, Manar developed a shipment tracking platform integrating the TrackingMore API to centralize tracking across multiple carriers, and implemented frontend and backend features using JavaScript, PHP, and MySQL, including authentication, shipment management, and an administrative dashboard. Portfolio materials also document search/filtering and document upload. Do not claim production deployment, live carrier coverage, or undocumented API endpoints.",
+        ["cv-2026-12", "portfolio-live"],
         ["recruiter", "storytelling", "technical"],
     ))
     c.append(chunk(
         "shipsmart-ar", "ar", "shipsmart", "شيب سمارت",
         ["شحن", "تتبع", "شيب", "سمارت", "واجهات", "خلفية", "backend", "fullstack", "خبرة", "خادم"],
-        "إذا سُئلت عن خبرتها في Backend أو Full-Stack: نعم، من خلال «شيب سمارت»، تطبيق ويب لمتابعة الشحنات (أبريل–يونيو 2026). التقنيات: PHP وMySQL وJavaScript وTrackingMore API. الميزات: تسجيل المستخدمين، إدارة الشحنات، بحث وتصفية، رفع مستندات، ولوحة إدارة. ساهمت منار في الواجهات والبرمجة الخلفية وربط الـ API — أي عمل يشمل الواجهة والخادم والخدمات الخارجية. لا تدّعِ نشرًا إنتاجيًا ولا تغطية شركات شحن حية ولا نقاط API غير موثّقة.",
-        ["cv-2026-11", "portfolio-live"],
+        "ShipSmart | Shipment Tracking Web مشروع مقرر أكاديمي (تواريخ السيرة أبريل–يونيو 2026؛ عنوان المعرض: ShipSmart — منصة تتبع وإدارة الشحنات). بحسب أحدث سيرة، طوّرت منار منصة تتبع شحنات بربط TrackingMore API لتوحيد التتبع عبر شركات متعددة، ونفّذت واجهات ووظائف خلفية بـ JavaScript وPHP وMySQL تشمل المصادقة وإدارة الشحنات ولوحة إدارة. مواد المعرض توثّق أيضًا البحث/التصفية ورفع المستندات. لا تدّعِ نشرًا إنتاجيًا ولا تغطية شركات شحن حية ولا نقاط API غير موثّقة.",
+        ["cv-2026-12", "portfolio-live"],
         ["recruiter", "storytelling", "technical"],
     ))
 
@@ -477,8 +477,8 @@ def build_chunks() -> list[dict]:
             "samsung", "misk", "sic", "customer review", "business insights", "platform",
             "what is arainsights", "problem", "under development", "complete",
         ],
-        "AraInsights — Intelligent Arabic Review Analytics for Business Insights — is an AI Capstone Project in the Samsung Innovation Campus (SIC) as part of the Samsung × Misk program. It is an AI-powered platform concept that helps businesses understand customers through Arabic review analysis using Artificial Intelligence and Natural Language Processing (NLP). It addresses Arabic-text challenges such as dialects, informal expressions, spelling variations, and writing-style differences, and explores Small Language Models (SLMs) fine-tuned for Arabic customer review sentiment classification. The broader vision goes beyond classification: connect SLM sentiment outputs to a Large Language Model (LLM) to summarize feedback, identify recurring complaints and strengths, and generate actionable business recommendations. Project status: still under development. Completed stages include dataset preparation, additional data cleaning, SLM experimentation, fine-tuning, evaluation, and publishing a fine-tuned Gemma model on Hugging Face Hub. The complete platform — including the full analysis and recommendation workflow — is not finished. Do not describe AraInsights as a finished production product or as only a notebook sentiment experiment.",
-        ["arainsights-2026", "cv-2026-11", "portfolio-live"],
+        "AraInsights | Arabic Customer Review Analytics is an AI Capstone in Samsung Innovation Campus (Samsung × Misk; CV dates Oct 2026 – Dec 2026). Portfolio EN title: AraInsights — Arabic Customer Review Analytics System; AR: AraInsights — نظام تحليل مراجعات العملاء العربية. It is an AI-powered platform concept that helps businesses understand customers through Arabic review analysis using AI and NLP. The latest CV summarizes fine-tuning/evaluation for three-class Arabic customer review sentiment classification, with data cleaning, preprocessing, class-imbalance handling, architecture comparison, and selecting Gemma 4 E2B via SFT at 93.40% accuracy. IMPORTANT: verified indexed experiments, presentation metrics, and the published Hugging Face model remain binary Positive/Negative; prefer those verified binary metrics and do not invent three-class results. Broader vision: connect SLM outputs to an LLM for summaries and business recommendations. Status: still under development — dataset prep, cleaning, SLM experimentation/fine-tuning/evaluation, and Hugging Face publishing completed; full platform and recommendation workflow not finished. Do not describe AraInsights as a finished production product or as only a notebook experiment.",
+        ["arainsights-2026", "cv-2026-12", "portfolio-live"],
         ["recruiter", "storytelling", "technical"],
     ))
     c.append(chunk(
@@ -487,8 +487,8 @@ def build_chunks() -> list[dict]:
             "arainsights", "مراجعات", "عملاء", "مشاعر", "nlp", "slm", "llm", "سامسونج",
             "مسك", "sic", "منصة", "قيد التطوير", "مكتملة", "إيش فكرة", "وش فكرة",
         ],
-        "AraInsights — Intelligent Arabic Review Analytics for Business Insights — مشروع Capstone في الذكاء الاصطناعي ضمن Samsung Innovation Campus (SIC) كجزء من برنامج Samsung × Misk. الفكرة منصة ذكية تساعد الشركات على فهم آراء عملائها عبر تحليل المراجعات العربية باستخدام الـ AI و NLP. تركّز على تحديات النص العربي مثل اللهجات والتعبيرات العامية واختلاف أساليب الكتابة والأخطاء الإملائية، وتستكشف استخدام Small Language Models (SLMs) وضبطها لمهمة تصنيف مشاعر مراجعات العملاء. والتصور الأوسع لا يتوقف عند التصنيف؛ الهدف ربط نتائج التصنيف بـ LLM لتلخيص الملاحظات وتحديد الشكاوى ونقاط القوة المتكررة وتوليد توصيات عملية للأعمال. حالة المشروع: لا يزال قيد التطوير. تم إنجاز تجهيز البيانات والتنظيف الإضافي وتجربة الـ SLMs والضبط والتقييم ونشر نموذج Gemma المضبوط على Hugging Face Hub. أما المنصة المتكاملة ومسار التحليل والتوصيات فلم تكتمل بعد. لا توصف كمنتج إنتاجي مكتمل، ولا كمجرد تجربة notebook لتصنيف المشاعر.",
-        ["arainsights-2026", "cv-2026-11", "portfolio-live"],
+        "AraInsights | Arabic Customer Review Analytics مشروع Capstone ضمن Samsung Innovation Campus (Samsung × Misk؛ تواريخ السيرة أكتوبر–ديسمبر 2026). عنوان المعرض عربيًا: AraInsights — نظام تحليل مراجعات العملاء العربية. الفكرة منصة ذكية تساعد الشركات على فهم آراء عملائها عبر تحليل المراجعات العربية بالـ AI و NLP. أحدث سيرة تلخّص ضبط وتقييم نماذج لتصنيف مشاعر ثلاثي الفئات، مع تنظيف البيانات والمعالجة ومعالجة عدم توازن الفئات ومقارنة المعماريات واختيار Gemma 4 E2B عبر SFT بدقة 93.40٪. مهم: التجارب والمقاييس الموثّقة ونموذج Hugging Face المنشور تبقى ثنائية Positive/Negative؛ فضّل المقاييس الثنائية الموثّقة ولا تخترع نتائج ثلاثية الفئات. التصور الأوسع يربط مخرجات الـ SLM بـ LLM للتلخيص وتوصيات الأعمال. الحالة: قيد التطوير — اكتمل تجهيز البيانات والتنظيف وتجارب الـ SLM والضبط والتقييم والنشر على Hugging Face؛ المنصة المتكاملة ومسار التوصيات لم تكتمل. لا توصف كمنتج إنتاجي مكتمل ولا كمجرد تجربة notebook.",
+        ["arainsights-2026", "cv-2026-12", "portfolio-live"],
         ["recruiter", "storytelling", "technical"],
     ))
 
@@ -499,18 +499,18 @@ def build_chunks() -> list[dict]:
             "balanced", "train", "validation", "test", "labels", "quality", "neutral",
             "manar cleaning", "data quality",
         ],
-        "AraInsights documented experiments used 5,000 Arabic customer reviews covering 12 companies for binary sentiment classification: Positive and Negative (balanced 2,500 each). Split: training 4,000 (80%), validation 500 (10%), test 500 (10%). Team data preparation included removing neutral reviews from the binary experiments, correcting mislabeled reviews, removing incomplete, irrelevant, and English-only reviews, removing duplicates, cleaning noisy text, validating sentiment labels, and creating balanced splits. Manar's additional contribution during model experimentation: she reviewed the dataset and performed further cleaning to address data-quality issues that appeared during experiments; this refinement improved training/evaluation data quality and contributed to stronger model results — do not claim it was the sole cause of improvement without controlled evidence. Distinguish team dataset preparation from Manar's additional cleaning. Do not describe the documented final experiments as three-class (positive/negative/neutral); they were binary. A broader platform concept may later include more categories, but evaluated models support Positive/Negative only.",
-        ["arainsights-2026"],
+        "AraInsights documented evaluation experiments used 5,000 Arabic customer reviews covering 12 companies for binary sentiment classification: Positive and Negative (balanced 2,500 each). Split: training 4,000 (80%), validation 500 (10%), test 500 (10%). Team data preparation included removing neutral reviews from the binary experiments, correcting mislabeled reviews, removing incomplete, irrelevant, and English-only reviews, removing duplicates, cleaning noisy text, validating sentiment labels, and creating balanced splits. Manar's additional contribution during model experimentation: she reviewed the dataset and performed further cleaning to address data-quality issues that appeared during experiments; this refinement improved training/evaluation data quality and contributed to stronger model results — do not claim it was the sole cause of improvement without controlled evidence. Distinguish team dataset preparation from Manar's additional cleaning. Latest CV wording mentions three-class sentiment and class-imbalance handling; verified indexed evaluation metrics and the published Hugging Face model remain binary Positive/Negative. Do not invent three-class metrics. If asked about the mismatch, state that CV framing mentions three-class while verified documented evaluation results are binary.",
+        ["arainsights-2026", "cv-2026-12"],
         ["recruiter", "technical", "storytelling"],
     ))
     c.append(chunk(
         "arainsights-dataset-ar", "ar", "arainsights", "بيانات AraInsights وتنظيفها",
         [
             "بيانات", "تنظيف", "dataset", "إيجابي", "سلبي", "متوازن", "تدريب", "اختبار",
-            "جودة", "محايد", "منار", "تنظيف إضافي",
+            "جودة", "محايد", "منار", "تنظيف إضافي", "ثلاث",
         ],
-        "تجارب AraInsights الموثّقة استخدمت 5,000 مراجعة عملاء عربية تغطي 12 شركة، لتصنيف مشاعر ثنائي: Positive و Negative (متوازن 2,500 لكل فئة). التقسيم: تدريب 4,000 (80٪)، تحقق 500 (10٪)، اختبار 500 (10٪). تجهيز الفريق شمل إزالة المراجعات المحايدة من تجارب التصنيف الثنائي، وتصحيح التسميات الخاطئة، وحذف المراجعات الناقصة وغير ذات الصلة والمكتوبة بالإنجليزية فقط، وحذف المكرر، وتنظيف النص الضوضائي، والتحقق من تسميات المشاعر، وإنشاء تقسيمات متوازنة. مساهمة منار الإضافية أثناء تجارب النماذج: راجعت البيانات وأجرت تنظيفًا إضافيًا لمعالجة مشكلات جودة ظهرت خلال التجارب؛ أسهم هذا التحسين في رفع جودة بيانات التدريب والتقييم ونتائج أقوى — دون ادعاء أنه السبب الوحيد للتحسّن دون دليل مضبوط. فرّق بين تجهيز الفريق والتنظيف الإضافي من منار. التجارب النهائية الموثّقة ثنائية (وليست ثلاث فئات إيجابي/سلبي/محايد). التصور الأوسع للمنصة قد يتوسع لاحقًا، لكن النماذج المقيّمة تدعم Positive/Negative فقط.",
-        ["arainsights-2026"],
+        "تجارب AraInsights الموثّقة للتقييم استخدمت 5,000 مراجعة عملاء عربية تغطي 12 شركة، لتصنيف مشاعر ثنائي: Positive و Negative (متوازن 2,500 لكل فئة). التقسيم: تدريب 4,000 (80٪)، تحقق 500 (10٪)، اختبار 500 (10٪). تجهيز الفريق شمل إزالة المراجعات المحايدة من تجارب التصنيف الثنائي، وتصحيح التسميات الخاطئة، وحذف المراجعات الناقصة وغير ذات الصلة والمكتوبة بالإنجليزية فقط، وحذف المكرر، وتنظيف النص الضوضائي، والتحقق من تسميات المشاعر، وإنشاء تقسيمات متوازنة. مساهمة منار الإضافية أثناء تجارب النماذج: راجعت البيانات وأجرت تنظيفًا إضافيًا لمعالجة مشكلات جودة ظهرت خلال التجارب؛ أسهم هذا التحسين في رفع جودة بيانات التدريب والتقييم ونتائج أقوى — دون ادعاء أنه السبب الوحيد للتحسّن دون دليل مضبوط. أحدث سيرة تذكر تصنيفًا ثلاثي الفئات ومعالجة عدم توازن الفئات؛ لكن مقاييس التقييم الموثّقة ونموذج Hugging Face المنشور يبقيان ثنائيين Positive/Negative. لا تخترع مقاييس ثلاثية. إذا سُئلت عن التعارض: وضّح أن صياغة السيرة تذكر ثلاث فئات بينما نتائج التقييم الموثّقة ثنائية.",
+        ["arainsights-2026", "cv-2026-12"],
         ["recruiter", "technical", "storytelling"],
     ))
 
@@ -606,7 +606,7 @@ def build_chunks() -> list[dict]:
             "what did manar", "her role", "responsibilities",
         ],
         "Manar worked on AraInsights within Samsung Innovation Campus with assigned responsibilities in model training and backend development. Key documented contributions: (1) improving data quality during model experimentation through additional review and cleaning of issues that appeared during experiments — contributing to better data quality and stronger evaluation results; (2) participating in Qwen 2.5 3B and Gemma 4 E2B experiments, working with SFT and LoRA, and comparing/evaluating performance; (3) publishing the fine-tuned Gemma model on Hugging Face Hub for public access. This reflects interest in NLP and SLMs, understanding that model performance depends on data quality as well as architecture/training, and involvement across data refinement, training, evaluation, and public model publishing. Accuracy: distinguish her assigned areas from full team work; do not claim she independently completed every backend or platform component; do not attribute all dataset preparation or all training to her alone; do not invent undocumented backend technologies.",
-        ["arainsights-2026", "cv-2026-11"],
+        ["arainsights-2026", "cv-2026-12"],
         ["recruiter", "storytelling", "technical"],
     ))
     c.append(chunk(
@@ -615,7 +615,7 @@ def build_chunks() -> list[dict]:
             "دور", "مساهمة", "منار", "backend", "تدريب", "تنظيف", "إيش كان دور",
         ],
         "شاركت منار في AraInsights ضمن Samsung Innovation Campus، ودورها ضمن الفريق في تدريب النماذج والعمل على الـ Backend. من أبرز مساهماتها الموثّقة: (1) تحسين جودة البيانات أثناء تجارب النماذج بمراجعة وتنظيف إضافي للمشكلات التي ظهرت خلال التجارب — وأسهم هذا في رفع جودة البيانات ونتائج تقييم أقوى؛ (2) المشاركة في تجارب Qwen 2.5 3B و Gemma 4 E2B والعمل مع SFT و LoRA ومقارنة الأداء وتقييمه؛ (3) نشر نموذج Gemma المضبوط على Hugging Face Hub ليكون متاحًا للآخرين. تعكس هذه التجربة اهتمامها بـ NLP والـ SLMs، وفهمها أن أداء النموذج يعتمد على جودة البيانات وليس فقط على المعمارية والتدريب، ومشاركتها في مراحل من التحسين والتدريب والتقييم وصولًا للنشر العام. الدقة: فرّق مسؤولياتها عن عمل الفريق كاملًا؛ لا تدّعِ أنها أنجزت كل مكوّن Backend أو المنصة بمفردها؛ لا تنسب لها كل تجهيز البيانات أو كل التدريب؛ لا تخترع تقنيات Backend غير موثّقة.",
-        ["arainsights-2026", "cv-2026-11"],
+        ["arainsights-2026", "cv-2026-12"],
         ["recruiter", "storytelling", "technical"],
     ))
 
@@ -623,14 +623,14 @@ def build_chunks() -> list[dict]:
         "models-en", "en", "ai-models", "AI models across projects",
         ["model", "models", "efficientnet", "resnet", "yolo", "segformer", "llm", "trained", "evaluation", "qwen", "gemma", "slm", "lora"],
         "If asked which AI models she has used: connect each model to its project. KHOTAA: EfficientNetV2-S, selected among six deep-learning models, for diabetic foot ulcer / foot-image classification (84.04% test accuracy). Skin lesion: ResNet50 (classification), SegFormer (segmentation), YOLOv8 (detection), plus ANN, KNN, SVM, and other documented CNN variants. CrowdVision: YOLO family, with portfolio YOLOv8 metrics including 93.35% mAP@0.5. AraInsights (Samsung Innovation Campus): Small Language Models Qwen 2.5 3B (SFT) and Gemma-4-E2B-it (SFT + LoRA) for Arabic customer review sentiment classification; fine-tuned Gemma test Accuracy 93.40% / Macro-F1 93.40%; published on Hugging Face as Manarbhhh/arainsights-gemma4-sentiment-lora. Generative AI credential: NVIDIA Certified Associate – Generative AI and LLMs. Do not assign models without source support, invent results, or call mAP classification accuracy. Do not claim she authored the original Qwen or Gemma architectures.",
-        ["portfolio-live", "skin-cpcs432", "cv-2026-11", "arainsights-2026"],
+        ["portfolio-live", "skin-cpcs432", "cv-2026-12", "arainsights-2026"],
         ["recruiter", "technical"],
     ))
     c.append(chunk(
         "models-ar", "ar", "ai-models", "نماذج الذكاء الاصطناعي عبر المشاريع",
         ["نماذج", "تصنيف", "تجزئة", "كشف", "ذكاء", "تدريب", "تقييم", "استخدمت", "استخدمتِها", "نماذجك", "qwen", "gemma", "slm"],
         "إذا سُئلت عن النماذج التي استخدمتها: كل نموذج مربوط بمشروعه. خُطى: EfficientNetV2-S من بين ستة نماذج تعلم عميق، لتصنيف صور القدم / قرح القدم السكرية (دقة اختبار 84.04٪). آفات الجلد: ResNet50 للتصنيف، SegFormer للتجزئة، YOLOv8 للكشف، مع ANN وKNN وSVM ومتغيرات CNN أخرى. CrowdVision: عائلة YOLO، ومقاييس المعرض لـ YOLOv8 تتضمن mAP@0.5 ‏93.35٪. AraInsights (Samsung Innovation Campus): نماذج لغوية صغيرة Qwen 2.5 3B (SFT) و Gemma-4-E2B-it (SFT + LoRA) لتصنيف مشاعر مراجعات العملاء بالعربية؛ Gemma المضبوط Accuracy ‏93.40٪ وMacro-F1 ‏93.40٪ على الاختبار، ومنشور على Hugging Face باسم Manarbhhh/arainsights-gemma4-sentiment-lora. ولديها شهادة NVIDIA في الذكاء الاصطناعي التوليدي والنماذج اللغوية الكبيرة. لا تنسب نماذج لمشاريع بدون سند، ولا تخترع نتائج، ولا تسمّي mAP دقة تصنيف، ولا تدّعِ أنها طوّرت معماريات Qwen أو Gemma الأصلية.",
-        ["portfolio-live", "skin-cpcs432", "cv-2026-11", "arainsights-2026"],
+        ["portfolio-live", "skin-cpcs432", "cv-2026-12", "arainsights-2026"],
         ["recruiter", "technical"],
     ))
 
@@ -638,14 +638,14 @@ def build_chunks() -> list[dict]:
         "role-fit-en", "en", "role-fit", "Role relevance (evidence-based)",
         ["role", "frontend", "ai engineer", "software", "analyst", "suitable", "hire", "fullstack", "full-stack", "looking", "interested", "position"],
         "If asked what roles she is interested in or why she fits a position: use evidence-based role relevance — never claim automatic qualification for every job. Frontend Developer: Angular, Ionic, TypeScript, JavaScript, HTML/CSS, SCSS, RxJS, Capacitor, REST API integration, Figma, and mobile/web application development evidenced by SAUDIA training and the Metropolitan Museum app. AI / Machine Learning / NLP: Machine Learning, Deep Learning, Computer Vision, NLP, SLM fine-tuning (SFT, LoRA), model training and evaluation, image classification, segmentation, object detection, Generative AI and LLMs — evidenced by KHOTAA, skin-lesion classification, CrowdVision, AraInsights (Qwen/Gemma Arabic sentiment, Hugging Face publish), and the NVIDIA Generative AI LLMs certification. Software Developer: Python, Java, JavaScript, TypeScript, PHP, Dart, frontend and backend contributions, database and API integration — especially ShipSmart and AraInsights backend responsibilities. Data Analyst: Python, SQL, exploratory data analysis, Power BI, data preparation, model evaluation, and data interpretation. She is interested in software development and AI opportunities; map fit to the specific job requirements using this evidence.",
-        ["cv-2026-11", "saudia-2025", "skin-cpcs432", "khotaa-report-2025-12", "arainsights-2026", "portfolio-live"],
+        ["cv-2026-12", "saudia-2025", "skin-cpcs432", "khotaa-report-2025-12", "arainsights-2026", "portfolio-live"],
         ["recruiter", "storytelling"],
     ))
     c.append(chunk(
         "role-fit-ar", "ar", "role-fit", "ملاءمة الأدوار (مبنية على الأدلة)",
         ["وظيفة", "دور", "مطور", "مهندس", "واجهات", "ذكاء", "تحليل", "تبحثين", "مناسبة"],
         "لو سألت وش نوع الوظائف المناسبة لها أو ليش نختارها لوظيفة معينة: الجواب يعتمد على الأدلة، مو تأهل تلقائي لأي مسمى. تطوير الواجهات: Angular وIonic وTypeScript وCapacitor وJavaScript وHTML/CSS وSCSS وRxJS وFigma وربط الخدمات — واضحة من تدريب السعودية ومتحف المتروبوليتان. الذكاء الاصطناعي وNLP: رؤية حاسوبية، تعلم عميق، NLP، ضبط SLMs (SFT وLoRA)، تصنيف صور، اكتشاف أجسام، وتقييم نماذج — عبر خطى وآفات الجلد وCrowdVision وAraInsights (Qwen/Gemma وتحليل المشاعر العربية ونشر Hugging Face)، مع شهادة الذكاء الاصطناعي التوليدي. تطوير البرمجيات: واجهات وBackend وقواعد بيانات وربط خدمات — خصوصاً في «شيب سمارت» ومسؤوليات Backend في AraInsights، مع Python وJava وJavaScript وTypeScript وPHP وDart. تحليل البيانات: Python وSQL والتحليل الاستكشافي وPower BI وتقييم النماذج. هي مهتمة بفرص تطوير البرمجيات والذكاء الاصطناعي، ونربط ملاءمتها بمتطلبات الوظيفة المحددة من واقع مشاريعها.",
-        ["cv-2026-11", "saudia-2025", "skin-cpcs432", "khotaa-report-2025-12", "arainsights-2026", "portfolio-live"],
+        ["cv-2026-12", "saudia-2025", "skin-cpcs432", "khotaa-report-2025-12", "arainsights-2026", "portfolio-live"],
         ["recruiter", "storytelling"],
     ))
 
@@ -657,7 +657,7 @@ def build_chunks() -> list[dict]:
             "junior", "why consider", "fit", "candidate", "hiring manager",
         ],
         "Recruiter positioning: Manar is a Computer Science graduate from King Abdulaziz University specializing in Artificial Intelligence with First-Class Honours. She has a multidisciplinary background spanning Artificial Intelligence, Software Engineering, and Data Analytics. Present her as a promising recent graduate / early-career technical candidate — persuasive but factual, never a senior engineer. Value to a technical team: multi-angle problem solving; practical work in data preparation, model experimentation/evaluation; web/mobile development and backend integration; collaboration and responsibility shown by leading the KHOTAA team while contributing technically. AI + Software Engineering: Deep Learning, Computer Vision, NLP (classification, detection, segmentation, Arabic sentiment); Angular, Ionic, Flutter, REST APIs, Firebase, backend services; KHOTAA combines AI/CV with a mobile app and simulated sensor data. Projects evidencing applied skills: KHOTAA (team lead; develop/integrate/test components; compared DL models and selected EfficientNetV2-S; sensor/data-flow simulation); Metropolitan Museum app at SAUDIA (Angular, Ionic, TypeScript, REST APIs); Skin Lesion Analysis (ResNet50, YOLOv8, SegFormer); AraInsights — SIC × Misk AI platform concept for Arabic review analytics (SLMs Qwen 2.5 3B and Gemma 4 E2B with SFT/LoRA; binary Positive/Negative; Manar: additional data cleaning, model training/evaluation, backend responsibilities, Hugging Face publish Manarbhhh/arainsights-gemma4-sentiment-lora; full platform still under development); ShipSmart (PHP, MySQL, JavaScript, TrackingMore API). Distinguishing as a recent graduate: First-Class Honours + AI specialization + multidisciplinary project practice + KHOTAA leadership with technical contribution. Early-career titles that may align depending on requirements: Junior AI/ML/CV/NLP Engineer; Junior Software Engineer; Frontend / Junior Web / Junior Application Developer; Junior Data Analyst; Junior BI Analyst. Accuracy: distinguish individual vs team work; project experience vs employment; simulation vs manufactured devices; no invented metrics, commercial deployment, or hiring guarantees.",
-        ["cv-2026-11", "saudia-2025", "khotaa-report-2025-12", "portfolio-live"],
+        ["cv-2026-12", "saudia-2025", "khotaa-report-2025-12", "portfolio-live"],
         ["recruiter", "storytelling"],
     ))
     c.append(chunk(
@@ -667,7 +667,7 @@ def build_chunks() -> list[dict]:
             "مناسبة", "لماذا", "ترشح", "مسؤول توظيف",
         ],
         "تموضع لمسؤولي التوظيف: منار خريجة علوم حاسب من جامعة الملك عبدالعزيز بتخصص الذكاء الاصطناعي ومرتبة الشرف الأولى. خلفيتها متعددة التخصصات تجمع الذكاء الاصطناعي وهندسة البرمجيات وتحليل البيانات. قدّمها كحديثة تخرج / مرشحة مبكرة واعدة — بأسلوب مقنع وواقعي، لا كمهندسة أولى أو خبيرة. عند الرد بالعربية: استخدم أسلوب سعودي مهني طبيعي ومتّزن (اللهجة السعودية البيضاء)، دون مبالغة في العامية أو الحماس التسويقي. قيمتها لفريق تقني: فهم المشكلات من زوايا متعددة؛ تجارب عملية في إعداد البيانات وتجربة النماذج وتقييمها؛ تطوير ويب/جوال وربط خدمات خلفية؛ تعاون ومسؤولية عبر قيادة فريق خُطى مع مساهمة تقنية. الجمع بين الذكاء الاصطناعي وهندسة البرمجيات: تعلّم عميق ورؤية حاسوبية وNLP؛ Angular وIonic وFlutter وREST APIs وFirebase وخدمات خلفية؛ خُطى يدمج AI/CV مع تطبيق جوال وبيانات حساسات بالمحاكاة. مشاريع تثبت التطبيق العملي: خُطى؛ تطبيق متحف المتروبوليتان في تدريب السعودية؛ Skin Lesion Analysis؛ AraInsights (SIC × Misk؛ Qwen/Gemma؛ Hugging Face Manarbhhh/arainsights-gemma4-sentiment-lora؛ المنصة قيد التطوير)؛ ShipSmart. ما يميزها كحديثة تخرج: مرتبة الشرف الأولى + تخصص AI + مشاريع متعددة المجالات + قيادة خُطى مع عمل تقني. مسميات مبكرة قد تتوافق حسب المتطلبات: Junior AI/ML/CV/NLP؛ Junior Software Engineer؛ Frontend / Junior Web / Junior Application Developer؛ Junior Data Analyst؛ Junior BI Analyst. الدقة: فرّق مساهمتها عن عمل الفريق؛ الخبرة بالمشاريع عن التوظيف؛ المحاكاة عن تصنيع جهاز؛ لا تخترع مقاييس أو نشرًا تجاريًا أو ضمان توظيف.",
-        ["cv-2026-11", "saudia-2025", "khotaa-report-2025-12", "portfolio-live"],
+        ["cv-2026-12", "saudia-2025", "khotaa-report-2025-12", "portfolio-live"],
         ["recruiter", "storytelling"],
     ))
 

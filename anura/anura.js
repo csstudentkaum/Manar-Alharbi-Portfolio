@@ -162,7 +162,7 @@
         "Tell me more about AraInsights.":
           "AraInsights is one of Manar's projects within Samsung Innovation Campus (SIC), a Samsung program in partnership with Misk. It aims to help businesses understand Arabic customer reviews without having to read large numbers of comments manually. Manar worked on training Small Language Models to classify reviews as positive or negative, experimenting with different models, and comparing their results. She also published the Gemma model she worked on through Hugging Face, allowing others to explore and try it. The project is still under development.",
         "Tell me more about CrowdVision.":
-          "CrowdVision | AI-Based Crowd Fall Detection is a computer vision project that analyzes crowd footage to automatically detect potential fall and collapse incidents, with a focus on dense Hajj and Umrah scenes. Manar worked with YOLO-family object detection models to distinguish passed-out individuals from normal persons in crowded conditions. Documented YOLOv8 results include 93.35% mAP@0.5, 76.44% mAP@0.5:0.95, and balanced Precision, Recall, and F1 around 89%. The project was developed as part of SDAIA Academy work and aims to support monitoring teams in locating people who may need assistance.",
+          "CrowdVision | AI-Based Crowd Fall Detection is a Tuwaiq Academy Capstone computer vision project that analyzes crowd footage to automatically detect potential fall and collapse incidents, with a focus on dense Hajj and Umrah scenes. Manar coordinated project development and trained YOLO-family object detection models to distinguish passed-out individuals from normal persons in crowded conditions. Documented YOLOv8 results include 93.35% mAP@0.5, 76.44% mAP@0.5:0.95, and balanced Precision, Recall, and F1 around 89%. The project aims to support monitoring teams in locating people who may need assistance.",
         "What were some of the challenges Manar faced in her projects?":
           "Some of the challenges Manar faced included working with different types of data, choosing suitable models for each problem, and making sure the different parts of a system worked together. In her AI projects, she also experimented with multiple models and compared their results to find the most suitable option.",
         "Which project combined multiple technical fields?":
@@ -318,7 +318,7 @@
         "احكي لي أكثر عن مشروع AraInsights.":
           "AraInsights هو أحد مشاريع منار ضمن Samsung Innovation Campus (SIC)، وهو برنامج من Samsung بالشراكة مع Misk. يهدف المشروع إلى مساعدة الشركات على فهم تقييمات عملائها باللغة العربية بدلًا من قراءة عدد كبير من التعليقات يدويًا. عملت منار على تدريب نماذج لغوية صغيرة لتحديد ما إذا كان التقييم إيجابيًا أو سلبيًا، كما جرّبت نماذج مختلفة وقارنت نتائجها. ومن أبرز خطواتها نشر نموذج Gemma الذي عملت عليه على Hugging Face ليتمكن الآخرون من استكشافه وتجربته. المشروع لا يزال قيد التطوير.",
         "احكي لي أكثر عن مشروع CrowdVision.":
-          "CrowdVision | نظام اكتشاف حالات السقوط في حشود الحج والعمرة هو مشروع رؤية حاسوبية يحلّل مشاهد الحشود لاكتشاف حالات السقوط والانهيار المحتملة تلقائيًا، مع التركيز على البيئات الكثيفة في الحج والعمرة. عملت منار مع نماذج من عائلة YOLO للتمييز بين الأشخاص الذين سقطوا والأشخاص الطبيعيين وسط الزحام. النتائج الموثّقة لـ YOLOv8 تشمل mAP@0.5 بنسبة 93.35٪ وmAP@0.5:0.95 بنسبة 76.44٪، مع Precision وRecall وF1 حوالي 89٪. طُوّر المشروع ضمن أعمال أكاديمية سدايا، ويهدف إلى دعم فرق المتابعة في الوصول إلى من قد يحتاجون المساعدة.",
+          "CrowdVision | نظام اكتشاف حالات السقوط في حشود الحج والعمرة هو مشروع Capstone في أكاديمية طويق، ويحلّل مشاهد الحشود لاكتشاف حالات السقوط والانهيار المحتملة تلقائيًا، مع التركيز على البيئات الكثيفة في الحج والعمرة. نسّقت منار تطوير المشروع ودرّبت نماذج من عائلة YOLO للتمييز بين الأشخاص الذين سقطوا والأشخاص الطبيعيين وسط الزحام. النتائج الموثّقة لـ YOLOv8 تشمل mAP@0.5 بنسبة 93.35٪ وmAP@0.5:0.95 بنسبة 76.44٪، مع Precision وRecall وF1 حوالي 89٪. ويهدف المشروع إلى دعم فرق المتابعة في الوصول إلى من قد يحتاجون المساعدة.",
         "إيش أبرز التحديات اللي واجهتها منار في مشاريعها؟":
           "من التحديات اللي واجهتها منار التعامل مع أنواع مختلفة من البيانات، واختيار النموذج المناسب لكل مشكلة، والتأكد من أن أجزاء المشروع تعمل مع بعضها بشكل صحيح. وفي مشاريع الذكاء الاصطناعي، احتاجت إلى تجربة نماذج متعددة ومقارنة نتائجها للوصول إلى الخيار الأنسب.",
         "أي مشروع جمع بين أكثر من مجال تقني؟":
@@ -2974,13 +2974,13 @@
 
   async function loadKnowledge() {
     try {
-      const res = await fetch(asset("anura/knowledge.json?v=kb16"));
+      const res = await fetch(asset("anura/knowledge.json?v=kb17"));
       if (res.ok) knowledge = await res.json();
     } catch (_) {
       knowledge = { chunks: [] };
     }
     try {
-      const sres = await fetch(asset("anura/sources.json?v=kb13"));
+      const sres = await fetch(asset("anura/sources.json?v=kb14"));
       if (sres.ok) sourcesManifest = await sres.json();
     } catch (_) {}
 

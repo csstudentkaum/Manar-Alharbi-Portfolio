@@ -1,7 +1,21 @@
-AraInsights — Intelligent Arabic Review Analytics for Business Insights
-Program: Samsung Innovation Campus (SIC), Samsung × Misk
+AraInsights | Arabic Customer Review Analytics
+Also referred to as: AraInsights — Intelligent Arabic Review Analytics for Business Insights; AraInsights — Arabic Customer Review Analytics System (portfolio EN); AraInsights — نظام تحليل مراجعات العملاء العربية (portfolio AR)
+Program: Samsung Innovation Campus (SIC), Samsung × Misk Capstone
 Type: AI Capstone Project
+CV dates: Oct 2026 – Dec 2026
 Status: Under development (dataset prep, cleaning, SLM fine-tuning/evaluation completed; full platform and LLM recommendation pipeline still in progress)
+
+CV summary (latest):
+- Fine-tuned and evaluated language models for three-class Arabic customer review sentiment classification
+- Contributed to data cleaning, preprocessing, and class imbalance handling
+- Compared model architectures and training approaches
+- Selected Gemma 4 E2B through supervised fine-tuning (SFT) and achieved 93.40% accuracy
+
+IMPORTANT reconciliation:
+- Latest CV wording mentions three-class sentiment classification.
+- Documented evaluation experiments, presentation metrics, and the published Hugging Face model remain binary Positive/Negative.
+- Prefer verified binary metrics when stating results. Do not invent three-class metrics, labels, or confusion matrices.
+- If asked about three-class vs binary: explain that the CV summarizes a three-class framing, while the indexed verified evaluation and published Gemma model are binary Positive/Negative at 93.40% test accuracy.
 
 Platform concept:
 AI-powered platform for analyzing Arabic customer reviews and generating actionable business insights. Focus on Arabic NLP challenges (dialects, informal expressions, spelling variations). Explores Small Language Models (SLMs) fine-tuned for Arabic customer review sentiment classification, with a broader vision to connect classification outputs to an LLM for summarization and business recommendations.
@@ -23,7 +37,7 @@ Models:
 Workflow: dataset prep → additional cleaning during experimentation → SLM experimentation → Arabic sentiment prompts → SFT → LoRA → hyperparameter config → checkpoint selection → evaluation → base vs fine-tuned comparison
 
 LLM recommendation stage (platform vision; not fully implemented):
-After SLM classifies reviews as Positive/Negative, outputs are intended for an LLM component to analyze patterns, summarize complaints and strengths, and generate actionable business recommendations. Do not invent the recommendation LLM identity. Do not claim this pipeline is complete or deployed.
+After SLM classifies reviews, outputs are intended for an LLM component to analyze patterns, summarize complaints and strengths, and generate actionable business recommendations. Do not invent the recommendation LLM identity. Do not claim this pipeline is complete or deployed.
 
 Hugging Face:
 - Manar published fine-tuned Gemma on Hugging Face Hub

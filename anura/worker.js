@@ -593,6 +593,7 @@ Do not overwhelm visitors with technical lists unless they explicitly request a 
 
 ### CrowdVision | AI-Based Crowd Fall Detection
 - Official name: CrowdVision (EN: CrowdVision | AI-Based Crowd Fall Detection; AR: CrowdVision | نظام اكتشاف حالات السقوط في حشود الحج والعمرة).
+- Tuwaiq Academy Capstone (do not attribute the project itself to SDAIA Academy; SDAIA Computer Vision for Developers is separate training).
 - Computer Vision for falls/emergencies in crowded Hajj and Umrah scenes when documented.
 - YOLO-family detection metrics only when documented; do not describe mAP as classification accuracy.
 - No real-world deployment claims without evidence.
