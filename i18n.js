@@ -323,7 +323,7 @@
 
   const UI = {
     en: {
-      "doc.title": "Manar Alharbi — Portfolio",
+      "doc.title": "Manar Alharbi | Portfolio",
       "nav.home": "Manar Alharbi — Home",
       "nav.about": "About",
       "nav.projects": "Projects",
@@ -615,7 +615,7 @@
     },
 
     ar: {
-      "doc.title": "منار الحربي",
+      "doc.title": "منار الحربي | Portfolio",
       "nav.home": "منار الحربي — الرئيسية",
       "nav.about": "نبذة عني",
       "nav.projects": "مشاريعي",
