@@ -3539,20 +3539,27 @@ function renderCerts() {
 }
 
 function buildCertModalMeta(cert) {
-  const fields = [
-    ["collaboration", cert.collaboration],
-    ["cohort", cert.cohort],
-    ["period", cert.period, { asDate: true }],
-    ["hours", cert.hours],
-    ["duration", cert.duration],
-    ["format", cert.format],
-    ["language", cert.language],
-    ["platform", cert.platform],
-    ["level", cert.level],
-    ["structure", cert.structure],
-    ["estimated", cert.estimated],
-    ["prerequisites", cert.prerequisites],
-  ];
+  const isTraining = cert.group === "training";
+  const fields = isTraining
+    ? [
+        ["period", cert.period, { asDate: true }],
+        ["hours", cert.hours],
+        ["duration", cert.duration],
+      ]
+    : [
+        ["collaboration", cert.collaboration],
+        ["cohort", cert.cohort],
+        ["period", cert.period, { asDate: true }],
+        ["hours", cert.hours],
+        ["duration", cert.duration],
+        ["format", cert.format],
+        ["language", cert.language],
+        ["platform", cert.platform],
+        ["level", cert.level],
+        ["structure", cert.structure],
+        ["estimated", cert.estimated],
+        ["prerequisites", cert.prerequisites],
+      ];
   const rows = fields
     .map(([key, value, opts]) => {
       const text = certLocaleText(value, opts);
@@ -3588,10 +3595,14 @@ function buildCertModalList(titleKey, fallback, items, customTitle, opts = {}) {
 }
 
 function buildCertModalBody(cert) {
+  const isTraining = cert.group === "training";
   const type = certLocaleText(cert.type);
   const status = certLocaleText(cert.status);
   const description = certLocaleText(cert.description);
   const outcome = certLocaleText(cert.outcome);
+  const topics = isTraining && Array.isArray(cert.topics)
+    ? cert.topics.slice(0, 6)
+    : cert.topics;
 
   const chips = [
     type ? `<span class="cert-modal-chip">${escapeHtml(type)}</span>` : "",
@@ -3610,12 +3621,12 @@ function buildCertModalBody(cert) {
       `<a class="cert-modal-link cert-modal-link--project" href="${escapeHtml(href)}" data-cert-project="${escapeHtml(cert.project.slug)}">${escapeHtml(projectLabel)}</a>`
     );
   }
-  if (cert.link?.url) {
+  if (!isTraining && cert.link?.url) {
     actions.push(
       `<a class="cert-modal-link" href="${escapeHtml(cert.link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(certLocaleText(cert.link.label))}</a>`
     );
   }
-  if (cert.official?.url) {
+  if (!isTraining && cert.official?.url) {
     actions.push(
       `<a class="cert-modal-link cert-modal-link--ghost" href="${escapeHtml(cert.official.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(certLocaleText(cert.official.label))}</a>`
     );
@@ -3625,10 +3636,12 @@ function buildCertModalBody(cert) {
     chips ? `<div class="cert-modal-chips">${chips}</div>` : "",
     description ? `<p class="cert-modal-desc">${escapeHtml(description)}</p>` : "",
     buildCertModalMeta(cert),
-    buildCertModalList("certs.section.modules", "Training Modules", cert.modules, null, { datesInText: true }),
-    buildCertModalList("certs.section.topics", "Key Topics", cert.topics, cert.topicsTitle),
-    buildCertModalList("certs.section.learned", "What I Learned", cert.learned),
-    outcome
+    isTraining
+      ? ""
+      : buildCertModalList("certs.section.modules", "Training Modules", cert.modules, null, { datesInText: true }),
+    buildCertModalList("certs.section.topics", "Key Topics", topics, cert.topicsTitle),
+    isTraining ? "" : buildCertModalList("certs.section.learned", "What I Learned", cert.learned),
+    !isTraining && outcome
       ? `<div class="cert-modal-section">
           <h3 class="cert-modal-section-title">${escapeHtml(tt("certs.field.outcome", "Outcome"))}</h3>
           <p class="cert-modal-desc">${escapeHtml(outcome)}</p>
@@ -3660,6 +3673,7 @@ function initCertModal() {
 
     modal.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
     modal.dataset.certId = cert.id;
+    modal.classList.toggle("is-training", cert.group === "training");
 
     if (issuerEl) issuerEl.textContent = issuer;
     if (titleEl) titleEl.textContent = title;
@@ -3687,7 +3701,7 @@ function initCertModal() {
 
   function closeCert() {
     if (!modal.classList.contains("open")) return;
-    modal.classList.remove("open");
+    modal.classList.remove("open", "is-training");
     delete modal.dataset.certId;
     document.body.style.overflow = "";
   }

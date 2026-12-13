@@ -3261,6 +3261,11 @@ dd.cert-date {
   unicode-bidi: isolate;
 }
 
+html[data-lang="ar"] #site .cert-modal-meta dd.cert-date,
+html[data-lang="ar"] #site .cert-date {
+  text-align: right;
+}
+
 .info-value {
   display: block;
   width: 100%;
@@ -4599,6 +4604,19 @@ html[data-lang="ar"] #site .cert-badge-img--wide {
   flex-direction: column;
   gap: 18px;
   scrollbar-width: thin;
+}
+
+.cert-modal.is-training .cert-modal-body {
+  gap: 14px;
+  padding-bottom: 22px;
+}
+
+.cert-modal.is-training .cert-modal-list {
+  gap: 6px;
+}
+
+.cert-modal.is-training .cert-modal-meta {
+  padding: 12px 0;
 }
 
 .cert-modal-chips {

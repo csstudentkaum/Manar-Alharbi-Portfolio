@@ -76,15 +76,15 @@
         "برنامج مكثف في الذكاء الاصطناعي يغطي تعلم الآلة ومعالجة البيانات والتعلم العميق والذكاء الاصطناعي التوليدي، ويجمع بين التعلم النظري والتمارين العملية ومشروع تخرج تطبيقي."
       ),
       topics: [
-        L("Mathematics for Data Science", "الرياضيات لعلم البيانات"),
-        L("Probability and Statistics", "الاحتمالات والإحصاء"),
-        L("Python Data Processing and Visualization", "معالجة البيانات وتصوّرها بايثون"),
         L("Supervised and Unsupervised Machine Learning", "تعلم الآلة الخاضع وغير الخاضع للإشراف"),
         L("Deep Learning and Generative Models", "التعلم العميق والنماذج التوليدية"),
         L("Natural Language Processing", "معالجة اللغات الطبيعية"),
-        L("TensorFlow and Keras", "TensorFlow وKeras"),
         L("LLM Engineering", "هندسة النماذج اللغوية الكبيرة"),
+        L("Python Data Processing and Visualization", "معالجة البيانات وتصوّرها بايثون"),
         L("Capstone Project", "مشروع التخرج"),
+        L("Mathematics for Data Science", "الرياضيات لعلم البيانات"),
+        L("Probability and Statistics", "الاحتمالات والإحصاء"),
+        L("TensorFlow and Keras", "TensorFlow وKeras"),
       ],
       project: {
         slug: "arainsights",
@@ -179,11 +179,11 @@
         L("Image Processing with OpenCV", "معالجة الصور باستخدام OpenCV"),
         L("Image Classification", "تصنيف الصور"),
         L("Object Detection", "كشف الأجسام"),
-        L("Oriented Bounding Boxes (OBB)", "الصناديق المحيطة الموجَّهة (OBB)"),
         L("Image Segmentation", "تجزئة الصور"),
-        L("Pose Estimation", "تقدير الوضعية"),
         L("Multi-Object Tracking", "تتبّع الأجسام المتعددة"),
         L("Model Evaluation and Optimization", "تقييم النماذج وتحسينها"),
+        L("Oriented Bounding Boxes (OBB)", "الصناديق المحيطة الموجَّهة (OBB)"),
+        L("Pose Estimation", "تقدير الوضعية"),
         L("Practical Computer Vision Applications", "تطبيقات عملية في الرؤية الحاسوبية"),
       ],
       project: {
