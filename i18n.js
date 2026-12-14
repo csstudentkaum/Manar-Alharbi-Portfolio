@@ -410,6 +410,8 @@
       "projects.title": "Selected Work",
       "projects.swipe": "Swipe",
       "projects.overview": "Overview",
+      "projects.capabilities": "Platform capabilities",
+      "projects.stack": "Technology stack",
       "projects.metrics": "Metrics",
       "projects.openOverviewAria": "Open overview for {title}",
       "projects.github": "View on GitHub",
@@ -462,6 +464,8 @@
       "metrics.group.discriminationMeta": "How clearly the model ranks positive vs negative cases",
       "metrics.group.detection": "Detection performance",
       "metrics.group.detectionMeta": "Primary object-detection quality in dense crowd scenes",
+      "metrics.group.platform": "Platform verification",
+      "metrics.group.platformMeta": "Operational readiness across roles and languages",
       "metrics.group.prf": "Precision · Recall · F1",
       "metrics.group.prfMeta": "How reliable detections are in crowded scenes",
       "metrics.group.skinClass": "Classification",
@@ -473,7 +477,7 @@
       "metrics.group.modelEval": "Model evaluation",
       "metrics.group.modelEvalMeta": "Held-out sentiment classification results",
       "metrics.note.khotaa": "These scores evaluate AI foot-image classification. Sensor monitoring was tested via simulation and is separate. Not a clinically validated medical device.",
-      "metrics.note.hajj": "mAP measures detection quality in dense crowd frames — not classification accuracy. Higher mAP@0.5 means better localization of passed-out vs normal persons.",
+      "metrics.note.hajj": "mAP@0.5 measures detection quality on the held-out test set — not classification accuracy. Platform verification covers end-to-end checks, RBAC roles, and bilingual EN/AR support.",
       "metrics.note.skin": "Three separate tasks with different scores. Detection mAP is not classification accuracy.",
       "metrics.note.arainsights": "Held-out model evaluation on labeled reviews. Platform integration and business validation are separate from these scores.",
       "metrics.hint.accuracy": "Share of predictions that match the true label",
@@ -483,7 +487,10 @@
       "metrics.hint.macroPrecision": "Average precision across classes (equal weight each)",
       "metrics.hint.macroRecall": "Average recall across classes (equal weight each)",
       "metrics.hint.aucRoc": "Ability to rank positive cases above negative ones",
-      "metrics.hint.map05": "Average detection quality at a standard match threshold",
+      "metrics.hint.map05": "Model performance on the held-out test set",
+      "metrics.hint.e2ePassed": "End-to-end verification results",
+      "metrics.hint.userRoles": "Admin, Analyst, and Responder roles",
+      "metrics.hint.bilingualUi": "Fully bilingual interface with RTL/LTR support",
       "metrics.hint.map5095": "Stricter detection quality across tighter match thresholds",
       "metrics.hint.f1Score": "Balance between precision and recall",
       "metrics.hint.classification": "Accuracy of the best lesion classification model",
@@ -500,6 +507,10 @@
       "metrics.sub.excellentDiscrimination": "Excellent discrimination",
       "metrics.sub.discrimination": "Discrimination",
       "metrics.sub.primaryDetection": "Primary detection metric",
+      "metrics.sub.heldOutMap": "Model performance on the held-out test set",
+      "metrics.sub.e2eResults": "End-to-end verification results",
+      "metrics.sub.rbacRoles": "Admin, Analyst, Responder",
+      "metrics.sub.bilingualUi": "Fully bilingual interface with RTL/LTR support",
       "metrics.sub.strictIou": "Strict IoU threshold",
       "metrics.sub.lowFp": "Low false-positive rate",
       "metrics.sub.lowFn": "Low false-negative rate",
@@ -702,6 +713,8 @@
       "projects.title": "مشاريع مختارة",
       "projects.swipe": "اسحب إلى اليمين",
       "projects.overview": "نظرة عامة",
+      "projects.capabilities": "قدرات المنصة",
+      "projects.stack": "المكدس التقني",
       "projects.metrics": "المقاييس",
       "projects.openOverviewAria": "فتح النظرة العامة لـ {title}",
       "projects.github": "عرض على GitHub",
@@ -952,17 +965,145 @@
         title: "CrowdVision | AI-Based Crowd Fall Detection",
         badge: "Computer Vision",
         desc:
-          "During Hajj, large numbers of pilgrims gather in crowded areas, making continuous safety monitoring and rapid emergency response challenging. Some pilgrims may faint or collapse within dense crowds, where identifying them and reaching them quickly can be difficult, particularly when visibility is limited.\n\nTo address this challenge, CrowdVision uses computer vision to analyze crowd footage and automatically detect potential collapse incidents. By examining video frames and recognizing visual patterns associated with people falling, the system aims to identify and highlight potential incidents for monitoring teams, supporting crowd surveillance and helping responders locate individuals who may need assistance.",
+          "CrowdVision is a bilingual AI-powered crowd monitoring platform designed to detect potential fall-related emergencies in Hajj crowd imagery using a fine-tuned YOLOv26s model. It combines AI detection with human verification, incident management, and zone-based risk monitoring to support operational awareness.\n\nAI predictions are reviewed by human operators before being treated as confirmed incidents.",
         metricsSummary:
-          "YOLOv8 model evaluated on a held-out test set for detecting potential collapse incidents in Hajj crowd scenes. Trained to distinguish between passed-out individuals and normal persons in dense crowd conditions.",
+          "Verified platform results for CrowdVision: YOLOv26s held-out test mAP@0.5 of 93.35%, full end-to-end verification, role-based operations, and bilingual EN/AR support.",
+        proofPoints: [
+          { value: "93.35%", label: "mAP@0.5", sub: "Model performance on the held-out test set" },
+          { value: "12/12", label: "E2E Checks Passed", sub: "End-to-end verification results" },
+          { value: "3", label: "User Roles", sub: "Admin, Analyst, Responder" },
+          { value: "EN / AR", label: "Bilingual UI", sub: "Fully bilingual interface with RTL/LTR support" },
+        ],
+        capabilities: [
+          {
+            title: "AI Crowd Detection",
+            items: [
+              "YOLOv26s object detection",
+              "Single-image and batch detection",
+            ],
+          },
+          {
+            title: "Human Review & Incident Management",
+            items: [
+              "Human verification of AI predictions",
+              "Incident confirmation and escalation",
+              "Incident tracking and management",
+            ],
+          },
+          {
+            title: "Zone-Based Risk Monitoring",
+            items: [
+              "Schematic zone-based risk map",
+              "Risk levels and zone monitoring",
+              "Data-driven risk assessment",
+            ],
+          },
+          {
+            title: "Operational Dashboard & Alerts",
+            items: [
+              "Operational KPIs and analytics",
+              "Alerts and notifications",
+              "Incident history and reporting",
+            ],
+          },
+          {
+            title: "Security & Governance",
+            items: [
+              "Role-based access control (Admin, Analyst, Responder)",
+              "Audit logging",
+              "Privacy and data retention controls",
+            ],
+          },
+        ],
+        stackGroups: [
+          {
+            label: "Frontend",
+            items: ["React 19", "TypeScript", "Vite 6", "Tailwind CSS v4"],
+          },
+          {
+            label: "Backend",
+            items: ["FastAPI", "SQLite", "ReportLab"],
+          },
+          {
+            label: "AI / Inference",
+            items: ["YOLOv26s", "Ultralytics", "FastAPI"],
+          },
+        ],
+        stackLabel: "Technology stack",
+        capabilitiesLabel: "Platform capabilities",
+        team: "Team: Manar Abdullah Alharbi and Asma Sanad Almurashi",
       },
       ar: {
         title: "CrowdVision | نظام اكتشاف حالات السقوط في حشود الحج والعمرة",
         badge: "رؤية حاسوبية",
         desc:
-          "خلال موسم الحج، تشهد المشاعر المقدسة تجمع أعداد كبيرة من الحجاج في مساحات محدودة، مما يجعل مراقبة سلامتهم والتعامل السريع مع الحالات الطارئة تحديًا كبيرًا. فقد يتعرض بعض الحجاج للإغماء أو السقوط وسط الحشود، ويصبح اكتشاف حالتهم والتدخل لمساعدتهم أمرًا صعبًا، خاصة عندما تكون الرؤية محدودة بسبب كثافة الأشخاص.\n\nلمعالجة هذه المشكلة، يهدف CrowdVision إلى تطوير نظام ذكي يستخدم الرؤية الحاسوبية لتحليل مشاهد الحشود واكتشاف حالات سقوط الأشخاص تلقائيًا. يعتمد النظام على تحليل مقاطع الفيديو والتعرف على الأنماط البصرية المرتبطة بالسقوط، بهدف تحديد الحالات المحتملة وإبرازها لفرق المتابعة، مما يساعد على تسهيل مراقبة الحشود وتسريع الوصول إلى الأشخاص الذين قد يحتاجون إلى المساعدة.",
+          "CrowdVision منصة ثنائية اللغة لمراقبة الحشود مدعومة بالذكاء الاصطناعي، صُممت لاكتشاف حالات الطوارئ المحتملة المرتبطة بالسقوط في صور حشود الحج باستخدام نموذج YOLOv26s المضبوط. تجمع بين الكشف الآلي والتحقق البشري وإدارة الحوادث ومراقبة المخاطر حسب المناطق لدعم الوعي التشغيلي.\n\nتُراجع توقعات الذكاء الاصطناعي من قبل مشغلين بشريين قبل اعتمادها كحوادث مؤكدة.",
         metricsSummary:
-          "قُيّم نموذج YOLOv8 على مجموعة اختبار منفصلة لرصد حالات السقوط المحتملة في مشاهد حشود الحج. النتائج الموثّقة: mAP@0.5 بنسبة 93.35٪، وmAP@0.5:0.95 بنسبة 76.44٪، وPrecision 88.96٪، وRecall 89.08٪، وF1-Score 89.02٪، مع أداء لكل فئة مثل Passed Out وNormal Person.",
+          "نتائج موثّقة لمنصة CrowdVision: mAP@0.5 بنسبة 93.35٪ لنموذج YOLOv26s على مجموعة الاختبار المنفصلة، واجتياز التحقق الشامل من طرف إلى طرف، وتشغيل قائم على الأدوار، ودعم ثنائي اللغة EN/AR.",
+        proofPoints: [
+          { value: "93.35%", label: "mAP@0.5", sub: "أداء النموذج على مجموعة الاختبار المنفصلة" },
+          { value: "12/12", label: "E2E Checks Passed", sub: "نتائج التحقق من طرف إلى طرف" },
+          { value: "3", label: "User Roles", sub: "Admin, Analyst, Responder" },
+          { value: "EN / AR", label: "Bilingual UI", sub: "واجهة ثنائية اللغة بالكامل مع دعم RTL/LTR" },
+        ],
+        capabilities: [
+          {
+            title: "اكتشاف الحشود بالذكاء الاصطناعي",
+            items: [
+              "كشف الأجسام بنموذج YOLOv26s",
+              "كشف بصورة واحدة وكشف دفعي",
+            ],
+          },
+          {
+            title: "المراجعة البشرية وإدارة الحوادث",
+            items: [
+              "التحقق البشري من توقعات الذكاء الاصطناعي",
+              "تأكيد الحوادث وتصعيدها",
+              "تتبع الحوادث وإدارتها",
+            ],
+          },
+          {
+            title: "مراقبة المخاطر حسب المناطق",
+            items: [
+              "خريطة مخاطر تخطيطية حسب المناطق",
+              "مستويات المخاطر ومراقبة المناطق",
+              "تقييم مخاطر مبني على البيانات المخزّنة",
+            ],
+          },
+          {
+            title: "لوحة التشغيل والتنبيهات",
+            items: [
+              "مؤشرات تشغيلية وتحليلات",
+              "تنبيهات وإشعارات",
+              "سجل الحوادث وإعداد التقارير",
+            ],
+          },
+          {
+            title: "الأمان والحوكمة",
+            items: [
+              "صلاحيات قائمة على الأدوار (Admin, Analyst, Responder)",
+              "سجل التدقيق",
+              "ضوابط الخصوصية والاحتفاظ بالبيانات",
+            ],
+          },
+        ],
+        stackGroups: [
+          {
+            label: "Frontend",
+            items: ["React 19", "TypeScript", "Vite 6", "Tailwind CSS v4"],
+          },
+          {
+            label: "Backend",
+            items: ["FastAPI", "SQLite", "ReportLab"],
+          },
+          {
+            label: "AI / Inference",
+            items: ["YOLOv26s", "Ultralytics", "FastAPI"],
+          },
+        ],
+        stackLabel: "المكدس التقني",
+        capabilitiesLabel: "قدرات المنصة",
+        team: "الفريق: منار عبدالله الحربي وأسماء سند المراشي",
       },
     },
     "Early Skin Cancer Detection System": {

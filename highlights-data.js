@@ -13,7 +13,7 @@
    *           only EfficientNetV2-S named — unnamed peers not invented)
    *   Skin: ResNet50, ConvNeXt-Tiny, InceptionV3, VGG19, ANN, KNN, SVM,
    *         SegFormer, DeepLabV3+, MiniViT-Unet, YOLOv8
-   *   CrowdVision: YOLOv8 (same architecture — counted once)
+   *   CrowdVision: YOLOv26s (YOLO family — counted once with prior YOLO CV work)
    *   AraInsights: Qwen 2.5 3B (SFT), Gemma 4 E2B (SFT+LoRA)
    *   Llama 3.2 notebook present but no run outputs → excluded
    *
