@@ -5,20 +5,21 @@ Also referred to as:
 - AraInsights — نظام تحليل مراجعات العملاء العربية (portfolio AR)
 Program: Samsung Innovation Campus (SIC), Samsung × Misk Capstone
 Type: AI Capstone Project
-CV dates: Oct 2026 – Dec 2026
-Status: Latest documented project Manar worked on (by CV Capstone dates Oct–Dec 2026 and portfolio ordering). Capstone period completed per CV/training record; portfolio presents the platform concept and demo capabilities. Do not invent production business deployment or commercial launch.
+CV date on latest CV: Dec 2026
+Latest CV role: Team Lead
+Previous CV edition dates: Oct 2026 – Dec 2026
+Status: Completed Samsung Innovation Campus × Misk capstone. Portfolio presents the platform concept and demo capabilities. Do not invent production business deployment or commercial launch.
+The latest CV also lists the Olist personal data analytics project dated Dec 2026. Do not treat AraInsights as the only Dec 2026 project.
 
 CV summary (latest):
-- Fine-tuned and evaluated language models for three-class Arabic customer review sentiment classification
-- Contributed to data cleaning, preprocessing, and class imbalance handling
-- Compared model architectures and training approaches
-- Selected Gemma 4 E2B through supervised fine-tuning (SFT) and achieved 93.40% accuracy
+- Preprocessed and balanced 5,000 Arabic customer reviews for binary sentiment classification (positive and negative).
+- Compared and fine-tuned two language models (Qwen and Gemma), with Gemma achieving 93.40% accuracy.
 
 IMPORTANT reconciliation:
-- Latest CV wording mentions three-class sentiment classification.
-- Documented evaluation experiments, presentation metrics, and the published Hugging Face model remain binary Positive/Negative.
+- Latest CV describes binary sentiment classification (positive and negative).
+- Documented evaluation experiments, presentation metrics, and the published Hugging Face model are binary Positive/Negative.
 - Prefer verified binary metrics when stating results. Do not invent three-class metrics, labels, or confusion matrices.
-- If asked about three-class vs binary: explain that the CV summarizes a three-class framing, while the indexed verified evaluation and published Gemma model are binary Positive/Negative at 93.40% test accuracy.
+- A previous CV edition mentioned three-class sentiment; that wording is superseded by the latest CV and must not be combined with current CV claims.
 
 Platform (portfolio-verified):
 AI-powered platform that turns Arabic customer reviews into clear business insights. Users can enter reviews manually or upload CSV files, then explore results through an interactive analytics dashboard featuring sentiment distribution, review filters, and individual feedback. The platform supports Arabic and English, including RTL layout, and allows downloading analysis results.
@@ -54,9 +55,10 @@ GitHub (portfolio):
 - https://github.com/csstudentkaum/Intelligent-Arabic-Review-Analytics-for-Business-Insights-
 
 Manar's role:
-Assigned: model training and backend development within the team.
+Latest CV: Team Lead.
+Assigned documented contributions: model training and backend development within the team.
 Key contributions: additional data cleaning during experimentation; Qwen 2.5 3B and Gemma 4 E2B experiments with SFT and LoRA; model comparison/evaluation; publishing fine-tuned Gemma on Hugging Face Hub.
 Do not attribute all dataset prep, all training, or the full platform to her alone. She did not develop original Qwen/Gemma architectures.
 
 Latest-project rule:
-When asked what Manar worked on most recently / her latest project / آخر مشروع / إيش آخر شيء سوت، answer AraInsights using the verified details above. Do not say the information is unavailable.
+The latest CV lists three Dec 2026 projects: the Olist personal data analytics project, AraInsights as Team Lead, and the diabetic complications monitoring system as Team Lead. If asked about the latest or most recent project, use the latest CV and retrieved docs rather than naming only AraInsights. Do not say the information is unavailable.

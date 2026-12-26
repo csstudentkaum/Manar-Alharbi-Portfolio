@@ -4,6 +4,44 @@
 
   global.PortfolioCerts = [
     {
+      id: "microsoft-power-bi-data-analyst",
+      group: "professional",
+      logo: "assets/microsoft-certified-associate-badge.svg",
+      logoAlt: "Microsoft Certified: Power BI Data Analyst Associate",
+      badgeSize: 80,
+      issuer: L("Microsoft", "Microsoft"),
+      cardIssuer: L("Microsoft", "Microsoft"),
+      title: L(
+        "Microsoft Certified: Power BI Data Analyst Associate",
+        "شهادة Microsoft المعتمدة: محلل بيانات Power BI"
+      ),
+      cardTitle: L(
+        "Microsoft Certified: Power BI Data Analyst Associate",
+        "شهادة Microsoft المعتمدة: محلل بيانات Power BI"
+      ),
+      type: L("Professional Certification", "شهادة مهنية"),
+      status: L("Completed", "مكتمل"),
+      topicsTitle: L("Skills Covered", "المهارات المشمولة"),
+      topics: [
+        L("Data Preparation & Transformation", "تجهيز البيانات وتحويلها"),
+        L("Data Cleaning", "تنظيف البيانات"),
+        L("Data Modeling", "نمذجة البيانات"),
+        L("DAX (Data Analysis Expressions)", "DAX (تعبيرات تحليل البيانات)"),
+        L("Power Query", "Power Query"),
+        L("Data Visualization", "تصور البيانات"),
+        L("Interactive Dashboard Development", "تطوير لوحات المعلومات التفاعلية"),
+        L("Data Analysis & Exploration", "تحليل البيانات واستكشافها"),
+        L("Report Design & Development", "تصميم التقارير وتطويرها"),
+        L("Power BI Service", "Power BI Service"),
+        L("Workspace Management", "إدارة مساحات العمل"),
+        L("Row-Level Security (RLS)", "الأمان على مستوى الصفوف (RLS)"),
+      ],
+      link: {
+        url: "https://learn.microsoft.com/api/credentials/share/en-us/manaralharbi-3208/562DFB583A11D247?sharingId=FC1D0D45DAE72610",
+        label: L("View Credential", "عرض الشهادة"),
+      },
+    },
+    {
       id: "nvidia-nca-genl",
       group: "professional",
       logo: "assets/badge.png",

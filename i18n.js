@@ -365,13 +365,13 @@
       "about.label": "01 — About",
       "about.title": "About Me",
       "about.p1":
-        "A Computer Science graduate from King Abdulaziz University, specializing in Artificial Intelligence, with interests spanning Artificial Intelligence, Data Science, and Software Engineering.",
+        "I am a Computer Science graduate specializing in Artificial Intelligence from King Abdulaziz University, with First-Class Honors. My background combines Data Analytics, Artificial Intelligence, and Software Development, with a strong interest in building practical, data-driven solutions.",
       "about.p2":
-        "My technical interests include Machine Learning, Deep Learning, Computer Vision, Natural Language Processing, and Large Language Models, alongside web and mobile application development. I am interested in the full software development lifecycle, from requirements analysis and system design to implementation, testing, and evaluation.",
+        "My technical experience spans data analysis, machine learning, deep learning, Generative AI, and Large Language Models (LLMs). I have worked with Python, SQL, and Power BI to process data, develop analytical dashboards, and communicate insights, alongside fine-tuning and evaluating AI models for real-world applications.",
       "about.p3":
-        "Through my training at SAUDIA Airlines and academic projects, I gained experience in software development, as well as developing and evaluating Machine Learning and Deep Learning models for various tasks, including image classification, emergency incident detection, and Arabic sentiment analysis.",
+        "Through my internship at SAUDIA Airlines and academic projects, I gained hands-on experience in software development, Agile practices, UI/UX design, and API integration, as well as developing AI solutions in areas such as Arabic sentiment analysis and diabetic complications monitoring.",
       "about.p4":
-        "I aspire to further develop my expertise in Artificial Intelligence, Data Science, and Software Engineering, applying my technical knowledge to build innovative, practical solutions with meaningful impact.",
+        "I enjoy working across data and technology, exploring new tools, and turning complex problems into practical solutions.",
       "about.statsAria": "Professional statistics",
       "about.stat.projects": "Projects",
       "about.stat.certs": "Certifications",
@@ -667,13 +667,13 @@
       "about.label": "٠١ نبذة",
       "about.title": "نبذة عني",
       "about.p1":
-        "خريجة علوم الحاسب من جامعة الملك عبدالعزيز، بتخصص الذكاء الاصطناعي، ولدي اهتمام يجمع بين الذكاء الاصطناعي وعلم البيانات وهندسة البرمجيات.",
+        "خريجة علوم الحاسب بتخصص الذكاء الاصطناعي من جامعة الملك عبدالعزيز، مع مرتبة الشرف الأولى. تجمع خلفيتي التقنية بين تحليل البيانات والذكاء الاصطناعي وتطوير البرمجيات، مع الإهتمام ببناء حلول عملية قائمة على البيانات.",
       "about.p2":
-        "تشمل اهتماماتي التقنية تعلم الآلة، والتعلم العميق، والرؤية الحاسوبية، ومعالجة اللغات الطبيعية، والنماذج اللغوية الكبيرة، إلى جانب تطوير تطبيقات الويب والهاتف. كما أهتم بمختلف مراحل تطوير الحلول البرمجية، بدءًا من تحليل المتطلبات وتصميم الأنظمة، وصولًا إلى التنفيذ والاختبار والتقييم.",
+        "تشمل خلفيتي التقنية تحليل البيانات، وتعلم الآلة، والتعلم العميق، والذكاء الاصطناعي التوليدي، والنماذج اللغوية الكبيرة. اعمل باستخدام Python وSQL وPower BI في معالجة البيانات، وبناء لوحات المعلومات التحليلية، واستخلاص الرؤى، إلى جانب تحسين وتقييم نماذج الذكاء الاصطناعي وتطبيقها على مشكلات عملية.",
       "about.p3":
-        "خلال تدريبي في شركة الخطوط السعودية ومشاريعي الأكاديمية، اكتسبت خبرة في تطوير البرمجيات، إلى جانب تطوير وتقييم نماذج تعلم الآلة والتعلم العميق لمهام متنوعة، شملت تصنيف الصور، واكتشاف الحالات الطارئة، وتحليل المشاعر باللغة العربية.",
+        "ومن خلال تدريبي في الخطوط السعودية ومشاريعي الأكاديمية، اكتسبت خبرة تطبيقية في تطوير البرمجيات، ومنهجيات Agile، وتصميم واجهات وتجربة المستخدم، والتكامل مع واجهات API، بالإضافة إلى تطوير حلول للذكاء الاصطناعي في مجالات مثل تحليل المشاعر باللغة العربية ومراقبة مضاعفات السكري.",
       "about.p4":
-        "أسعى إلى تنمية مسيرتي في مجالات الذكاء الاصطناعي وعلم البيانات وهندسة البرمجيات، وتطبيق معرفتي التقنية في بناء حلول مبتكرة وعملية ذات أثر ملموس.",
+        "أستمتع بالعمل في المجالات التي تجمع بين البيانات والتقنية، واستكشاف الأدوات الحديثة، وتحويل التحديات المعقدة إلى حلول عملية.",
       "about.statsAria": "إحصاءات مهنية",
       "about.stat.projects": "المشاريع",
       "about.stat.certs": "شهاداتي",
@@ -1150,6 +1150,24 @@
         badge: "تطوير تطبيقات",
         desc:
           "تضم المتاحف الفنية مجموعات ضخمة من الأعمال التي يصعب استكشافها والوصول إلى تفاصيلها دون وسيلة رقمية تسهّل البحث والتصفح. وقد يحتاج الزائر إلى التنقل بين عدد كبير من الأعمال الفنية لمعرفة معلوماتها واكتشاف القطع التي تهمه.\n\nيقدم هذا المشروع تطبيقًا تفاعليًا لاستكشاف مجموعة متحف المتروبوليتان للفنون، يتيح للمستخدمين تصفح الأعمال الفنية والبحث عنها والوصول إلى تفاصيل كل عمل من خلال واجهة منظمة وسهلة الاستخدام. كما يوفر تجربة مناسبة للأجهزة المحمولة، تساعد المستخدم على استكشاف المجموعة الفنية والتفاعل مع محتواها بصورة أكثر سهولة.\n\nطورت التطبيق خلال تدريبي في الخطوط السعودية باستخدام Angular وIonic وTypeScript، مع ربط واجهات البرمجة للحصول على بيانات الأعمال الفنية وعرضها داخل التطبيق.",
+      },
+    },
+    "Olist | E-Commerce Performance & Customer Experience Analytics": {
+      en: {
+        title: "Olist | E-Commerce Performance & Customer Experience Analytics",
+        badge: "Data Analytics",
+        desc:
+          "How does delivery performance shape customer satisfaction, and where do operational inefficiencies occur? This project explores these questions through an end-to-end analysis of the Olist Brazilian E-Commerce dataset, covering 96,470 valid delivered-order records.\n\nI investigated delivery performance across geographic regions, product categories, and time periods, while examining its relationship with customer satisfaction. The analysis identified an overall on-time delivery rate of 91.89%, while revealing that late deliveries were associated with a substantial drop in average customer review scores, from 4.29 to 2.57 out of 5. I also uncovered regional disparities, identified São Paulo as the state with the highest volume of late orders, and highlighted product categories and periods with distinct delivery patterns.\n\nTo uncover these insights, I performed data preparation and exploratory analysis, conducted SQL-based investigations, and developed a structured data model with analytical measures. The findings were translated into an interactive, three-page dashboard, enabling users to explore delivery performance, customer experience, and product-related patterns from different perspectives.",
+        liveLabel: "View Interactive Dashboard",
+        githubLabel: "View Source Code",
+      },
+      ar: {
+        title: "Olist | تحليل أداء التجارة الإلكترونية وتجربة العملاء",
+        badge: "تحليل البيانات",
+        desc:
+          "كيف يؤثر أداء التوصيل على رضا العملاء؟ وأين تظهر أوجه القصور التشغيلية؟ للإجابة عن هذه الأسئلة، نفذت تحليلًا متكاملًا لبيانات التجارة الإلكترونية البرازيلية Olist، شمل 96,470 سجلًا صالحًا للطلبات التي تم تسليمها.\n\nحللت أداء التوصيل عبر المناطق الجغرافية وفئات المنتجات والفترات الزمنية، ودرست علاقته بتجربة العملاء. وأظهر التحليل أن نسبة التوصيل في الموعد بلغت 91.89%، كما كشف عن ارتباط واضح بين تأخر الطلبات وانخفاض متوسط تقييم العملاء من 4.29 إلى 2.57 من 5. وتعمقت في الفروقات الجغرافية، وحددت ولاية ساو باولو باعتبارها الأعلى من حيث حجم الطلبات المتأخرة، إلى جانب رصد اختلاف أنماط التوصيل بين فئات المنتجات والفترات الزمنية.\n\nوللوصول إلى هذه النتائج، عملت على تجهيز البيانات وتحليلها استكشافيًا، وإجراء استعلامات تحليلية، وبناء نموذج بيانات ومقاييس تحليلية. ثم حولت النتائج إلى لوحة معلومات تفاعلية تتكون من ثلاث صفحات، تتيح استكشاف أداء التوصيل وتجربة العملاء وأنماط أداء المنتجات من زوايا تحليلية مختلفة.",
+        liveLabel: "عرض لوحة المعلومات التفاعلية",
+        githubLabel: "عرض الكود المصدري",
       },
     },
   };

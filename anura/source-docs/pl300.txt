@@ -1,0 +1,27 @@
+Microsoft Certified: Power BI Data Analyst Associate
+Issuer: Microsoft
+Certification code: PL-300
+Date: December 2026
+Status: Completed professional certification. Not a course in progress.
+Arabic portfolio title: شهادة Microsoft المعتمدة: محلل بيانات Power BI
+
+Verification Link:
+https://learn.microsoft.com/api/credentials/share/en-us/manaralharbi-3208/562DFB583A11D247?sharingId=FC1D0D45DAE72610
+
+Relevant Skills and Competencies:
+- Data Preparation & Transformation
+- Data Cleaning
+- Data Modeling
+- DAX (Data Analysis Expressions)
+- Power Query
+- Data Visualization
+- Interactive Dashboard Development
+- Data Analysis & Exploration
+- Report Design & Development
+- Power BI Service
+- Workspace Management
+- Row-Level Security (RLS)
+
+Distinction:
+Keep this certification distinct from NVIDIA Certified Associate – Generative AI and LLMs (NCA-GENL), dated July 2026 on the latest CV.
+Also distinct from the earlier completed course Introduction to Power BI — DataCamp, which is a course, not the PL-300 certification.

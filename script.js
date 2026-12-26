@@ -16,6 +16,21 @@
 ───────────────────────────────────────────────────────── */
 const projects = [
 {
+    slug: "olist",
+    title: "Olist | E-Commerce Performance & Customer Experience Analytics",
+    category: "Data",
+    badge: "Data Analytics",
+    icon: "📊",
+    image: "assets/olist-dashboard.png",
+    imageFit: "contain",
+    desc: "How does delivery performance shape customer satisfaction, and where do operational inefficiencies occur? This project explores these questions through an end-to-end analysis of the Olist Brazilian E-Commerce dataset, covering 96,470 valid delivered-order records.\n\nI investigated delivery performance across geographic regions, product categories, and time periods, while examining its relationship with customer satisfaction. The analysis identified an overall on-time delivery rate of 91.89%, while revealing that late deliveries were associated with a substantial drop in average customer review scores, from 4.29 to 2.57 out of 5. I also uncovered regional disparities, identified São Paulo as the state with the highest volume of late orders, and highlighted product categories and periods with distinct delivery patterns.\n\nTo uncover these insights, I performed data preparation and exploratory analysis, conducted SQL-based investigations, and developed a structured data model with analytical measures. The findings were translated into an interactive, three-page dashboard, enabling users to explore delivery performance, customer experience, and product-related patterns from different perspectives.",
+    tags: ["Python", "Pandas", "NumPy", "SQL", "SQLite", "Power BI", "DAX", "Power Query", "Matplotlib"],
+    github: "https://github.com/csstudentkaum/olist-ecommerce-delivery-customer-experience/tree/main",
+    githubLabel: "View Source Code",
+    live: "https://app.powerbi.com/links/u3tyoTJcLO?ctid=2d3194e3-1654-46bd-bae2-ad37ba11b0ae&pbi_source=linkShare&bookmarkGuid=96085904-5710-4e29-bfee-cdb1053e5f68",
+    liveLabel: "View Interactive Dashboard",
+  },
+{
     slug: "arainsights",
     title: "AraInsights — Arabic Customer Review Analytics System",
     categories: ["AI/ML", "Web"],
@@ -456,6 +471,9 @@ function localizedProject(p) {
     badge: copy.badge || p.badge,
     overviewBadge: copy.overviewBadge || p.overviewBadge || copy.badge || p.badge,
     desc: copy.desc || p.desc,
+    liveLabel: copy.liveLabel || p.liveLabel,
+    githubLabel: copy.githubLabel || p.githubLabel,
+    caseStudy: copy.caseStudy || p.caseStudy,
     metrics: localizeMetricsDisplay(p.metrics, copy.metricsSummary || p.metrics?.summary),
   };
 }
@@ -478,14 +496,21 @@ function projectCardFooterHTML(p, i, display) {
     textParts.push(`<button type="button" class="card-action card-action-btn card-metrics-btn" data-idx="${i}">${metricsSVG}<span>${metricsLabel}</span></button>`);
   }
   if (p.github) {
-    iconParts.push(`<a href="${p.github}" target="_blank" rel="noopener" class="card-action card-action-icon card-github" aria-label="${githubLabel}" title="GitHub">${githubSVG}</a>`);
+    const githubTip = display?.githubLabel || p.githubLabel || "GitHub";
+    const githubAria = display?.githubLabel || p.githubLabel || githubLabel;
+    const githubRel = (display?.githubLabel || p.githubLabel) ? "noopener noreferrer" : "noopener";
+    iconParts.push(`<a href="${p.github}" target="_blank" rel="${githubRel}" class="card-action card-action-icon card-github" aria-label="${escapeHtml(githubAria)}" title="${escapeHtml(githubTip)}">${githubSVG}</a>`);
   }
   if (p.live) {
     const isHuggingFaceLive = /^https?:\/\/(?:www\.)?huggingface\.co\//i.test(p.live);
-    const liveTitle = isHuggingFaceLive ? "View Live Demo on Hugging Face" : liveLabel;
+    const liveTitle = isHuggingFaceLive
+      ? "View Live Demo on Hugging Face"
+      : (display?.liveLabel || p.liveLabel || liveLabel);
     const liveClass = isHuggingFaceLive ? " card-action-huggingface" : "";
     const liveIcon = isHuggingFaceLive ? huggingFaceSVG : liveSVG;
-    iconParts.push(`<a href="${p.live}" target="_blank" rel="noopener" class="card-action card-action-icon${liveClass}" aria-label="${liveTitle}" title="${liveTitle}">${liveIcon}</a>`);
+    const liveRel = (display?.liveLabel || p.liveLabel) ? "noopener noreferrer" : "noopener";
+    const liveAria = escapeHtml(liveTitle);
+    iconParts.push(`<a href="${p.live}" target="_blank" rel="${liveRel}" class="card-action card-action-icon${liveClass}" aria-label="${liveAria}" title="${liveAria}">${liveIcon}</a>`);
   }
   if (p.video) {
     iconParts.push(`<button type="button" class="card-action card-action-icon card-action-demo card-link-video" data-video="${p.video}" data-title="${displayTitle.replace(/"/g, "&quot;")}" aria-label="${demoLabel}" title="Demo">${demoSVG}</button>`);
@@ -526,9 +551,9 @@ function projectCardHTML(p, i) {
   );
 
   return `
-    <article class="project-card reveal" id="${cardId}" data-idx="${i}" data-slug="${slug}" style="transition-delay:${i * 100}ms" role="article" tabindex="0" aria-label="${escapeHtml(openAria)}">
+    <article class="project-card reveal${p.slug === "olist" ? " project-card--olist" : ""}" id="${cardId}" data-idx="${i}" data-slug="${slug}" style="transition-delay:${i * 100}ms" role="article" tabindex="0" aria-label="${escapeHtml(openAria)}">
       <div class="card-visual">
-        <div class="card-visual-bg${p.image ? '' : ' card-grad'}" ${p.image ? `style="background-image:url('${p.image}');background-size:cover;background-position:center;background-blend-mode:normal;"` : ''}></div>
+        <div class="card-visual-bg${p.image ? '' : ' card-grad'}${p.imageFit === "contain" ? " card-visual-bg--contain" : ""}" ${p.image ? `style="background-image:url('${p.image}');background-size:${p.imageFit === "contain" ? "contain" : "cover"};background-position:center;background-repeat:no-repeat;background-blend-mode:normal;"` : ''}></div>
         ${p.image ? '' : `<div class="card-visual-icon" aria-hidden="true">${p.icon}</div>`}
       </div>
       <div class="card-body">
@@ -2366,6 +2391,80 @@ function initMetricsModal() {
   closeMetricsModalFn = closeModal;
 }
 
+function overviewCaseListHTML(items) {
+  return `<ul class="overview-case-list">${(items || []).map((item) => `<li>${escapeHtml(formatLocaleNumerals(item))}</li>`).join("")}</ul>`;
+}
+
+function renderOverviewCase(caseStudy, proseDir, proseLang) {
+  const root = document.getElementById("overviewModalCase");
+  if (!root || !caseStudy) return;
+  const findings = (caseStudy.findings || []).map((item) => `
+    <div class="overview-proof-card">
+      <div class="overview-proof-value" dir="ltr">${escapeHtml(formatLocaleNumerals(item.value))}</div>
+      <div class="overview-proof-label">${escapeHtml(item.label)}</div>
+    </div>`).join("");
+  const pages = (caseStudy.pages || []).map((page) => `
+    <article class="overview-cap-card">
+      <h3 class="overview-cap-title">${escapeHtml(page.title)}</h3>
+      ${overviewCaseListHTML(page.items)}
+    </article>`).join("");
+  const links = (caseStudy.links || []).map((link) => `
+    <a class="overview-case-link" href="${escapeHtml(link.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a>`).join("");
+
+  root.hidden = false;
+  root.setAttribute("dir", proseDir);
+  root.setAttribute("lang", proseLang);
+  root.innerHTML = `
+    <section class="overview-case-section">
+      <h3 class="overview-section-title">${escapeHtml(caseStudy.overviewTitle)}</h3>
+      <p class="overview-case-text">${escapeHtml(formatLocaleNumerals(caseStudy.overview))}</p>
+    </section>
+    <section class="overview-case-section">
+      <h3 class="overview-section-title">${escapeHtml(caseStudy.objectivesTitle)}</h3>
+      ${overviewCaseListHTML(caseStudy.objectives)}
+    </section>
+    <section class="overview-case-section">
+      <h3 class="overview-section-title">${escapeHtml(caseStudy.datasetTitle)}</h3>
+      ${overviewCaseListHTML(caseStudy.dataset)}
+      <a class="overview-case-source" href="${escapeHtml(caseStudy.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(caseStudy.sourceLabel)}</a>
+    </section>
+    <section class="overview-case-section">
+      <h3 class="overview-section-title">${escapeHtml(caseStudy.toolsTitle)}</h3>
+      <ul class="overview-stack-list">${(caseStudy.tools || []).map((tool) => `<li>${escapeHtml(tool)}</li>`).join("")}</ul>
+    </section>
+    <section class="overview-case-section">
+      <h3 class="overview-section-title">${escapeHtml(caseStudy.methodTitle)}</h3>
+      ${overviewCaseListHTML(caseStudy.method)}
+    </section>
+    <section class="overview-case-section">
+      <h3 class="overview-section-title">${escapeHtml(caseStudy.findingsTitle)}</h3>
+      <div class="overview-proof overview-case-metrics">${findings}</div>
+      <h4 class="overview-case-subtitle">${escapeHtml(caseStudy.insightsTitle)}</h4>
+      ${overviewCaseListHTML(caseStudy.insights)}
+      <p class="overview-case-note">${escapeHtml(caseStudy.associationNote)}</p>
+    </section>
+    <section class="overview-case-section">
+      <h3 class="overview-section-title">${escapeHtml(caseStudy.dashboardTitle)}</h3>
+      <figure class="overview-case-figure">
+        <img src="${escapeHtml(caseStudy.image)}" alt="${escapeHtml(caseStudy.imageAlt)}" width="3017" height="1900">
+      </figure>
+      <div class="overview-cap-grid">${pages}</div>
+      ${overviewCaseListHTML(caseStudy.dashboardFacts)}
+    </section>
+    <div class="overview-case-links">${links}</div>
+  `;
+}
+
+function clearOverviewCase() {
+  const root = document.getElementById("overviewModalCase");
+  const modal = document.getElementById("overviewModal");
+  if (root) {
+    root.hidden = true;
+    root.innerHTML = "";
+  }
+  modal?.classList.remove("is-case");
+}
+
 function initOverviewModal() {
   const modal    = document.getElementById("overviewModal");
   const closeBtn = document.getElementById("overviewClose");
@@ -2401,10 +2500,21 @@ function initOverviewModal() {
       titleEl.setAttribute("dir", proseDir);
       titleEl.setAttribute("lang", proseLang);
     }
-    if (descEl) {
-      descEl.textContent = formatLocaleNumerals(p.desc);
-      descEl.setAttribute("dir", proseDir);
-      descEl.setAttribute("lang", proseLang);
+    if (p.caseStudy) {
+      if (descEl) {
+        descEl.hidden = true;
+        descEl.textContent = "";
+      }
+      modal.classList.add("is-case");
+      renderOverviewCase(p.caseStudy, proseDir, proseLang);
+    } else {
+      clearOverviewCase();
+      if (descEl) {
+        descEl.hidden = false;
+        descEl.textContent = formatLocaleNumerals(p.desc);
+        descEl.setAttribute("dir", proseDir);
+        descEl.setAttribute("lang", proseLang);
+      }
     }
 
     modal.dataset.projectIdx = String(idx);
@@ -2420,6 +2530,7 @@ function initOverviewModal() {
   function closeOverview(opts = {}) {
     if (!modal.classList.contains("open")) return;
     modal.classList.remove("open");
+    clearOverviewCase();
     delete modal.dataset.projectIdx;
     document.body.style.overflow = "";
     resetProjectsDragState?.();

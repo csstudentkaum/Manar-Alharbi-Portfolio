@@ -1,61 +1,54 @@
 --- PAGE 1 ---
-MANAR    ALHARBI
-Phone: +966 50 731 6914     Email: Alharbiii.manar@gmail.com     LinkedIn: Manar Alharbi     Portfolio
+MANAR ALHARBI
+Email: Alharbiii.manar@gmail.com | LinkedIn: linkedin.com/in/manar-alharbiii | GitHub: github.com/csstudentkaum | Portfolio
 
 SUMMARY
-Computer Science graduate from King Abdulaziz University with First-Class Honors and a specialization in Artificial Intelligence. Practical experience in AI and data through academic projects and specialized training, including data analysis, deep learning, computer vision, and LLM fine-tuning. Skilled in Python and SQL, with software development experience gained through an internship at SAUDIA Airlines, focusing on web and mobile application development and REST API integration.
+Computer Science graduate specializing in Artificial Intelligence from King Abdulaziz University. Microsoft Certified Power BI Data Analyst Associate with hands-on experience in data analytics, machine learning, and AI-driven applications. Skilled in Python, SQL, and Power BI, with practical experience in data processing, model evaluation, and analytical solution development.
 
 EDUCATION
-Bachelor of Science: Computer Science                                                                                                                                                         Jan 2021 – Jun 2026
+Bachelor of Science in Computer Science    Jan 2021 – Jun 2026
 King Abdulaziz University, Jeddah
-GPA 4.88  / 5.00
-
-PROJECTS
-
-AraInsights | Arabic Customer Review Analytics — Samsung × Misk Capstone       Oct 2026 – Dec 2026
-• Fine-tuned and evaluated language models for three-class Arabic customer review sentiment classification, contributing to data cleaning, preprocessing, and class imbalance handling.
-• Compared model architectures and training approaches, selecting Gemma 4 E2B through supervised fine-tuning (SFT) and achieving 93.40% accuracy.
-
-CrowdVision | AI-Based Crowd Fall Detection — Tuwaiq Academy Capstone                                                                      Apr 2026 – Jun 2026
-• Coordinated project development and trained a YOLO-based computer vision model to detect potential collapse incidents in Hajj crowds.
-• Achieved 93.35% mAP@0.5 in object detection performance.
-
-KHOTAA | Diabetic Complications Monitoring & Prevention System — Graduation Project     Sep 2025 – May 2026
-• Led the development of a multimodal AI-based system integrating sensor-based monitoring, rule-based alerts, computer vision, and telemedicine capabilities for diabetic foot assessment and remote patient care.
-• Analyzed and preprocessed the image dataset, addressing class imbalance, then trained and compared six deep learning models. Selected EfficientNetV2-S for hyperparameter tuning, achieving 84.04% accuracy in ulcer classification.
-
-ShipSmart | Shipment Tracking Web — Academic Course Project                                                                                        Apr 2026 – Jun 2026
-• Developed a shipment tracking platform integrating the TrackingMore API to centralize tracking across multiple carriers.
-• Implemented frontend and backend features using JavaScript, PHP, and MySQL, including authentication, shipment management, and an administrative dashboard.
-
-EXPERIENCE
-
-Software Developer Intern – Digital Products & Services | SAUDIA Airlines                                                                             Jun 2025 – Jul 2025
-• Analyzed business requirements and translated them into user stories, acceptance criteria, and test cases following Agile/Scrum practices.
-• Designed UI wireframes and interactive prototypes using Figma.
-• Developed a mobile web application using Angular, Ionic, and TypeScript, implementing search, filtering, data retrieval, and interactive user features.
-• Integrated REST APIs to enable data retrieval and submission between the application and external services.
-
-CERTIFICATIONS
-• NVIDIA Certified Associate – Generative AI and LLMs (NCA-GENL) — NVIDIA                                                 Jul 2026 – Jul 2028
-
-TRAINING
-• KAUST Academy Artificial Intelligence Specialization (Stage 1) — KAUST Academy                                              Nov 2026 – Dec 2026
-• Samsung Innovation Campus AI Program — Misk Foundation                                                                                                Oct 2026 – Dec 2026
-• Professional Training Program in Large Language Models (LLMs) — SDAIA Academy × NVIDIA                            Jun 2026 – Jul 2026
-• Computer Vision for Developers — SDAIA Academy                                                                                                       Mar 2026 – Jul 2026
+First-Class Honors
+(Numerical GPA appears on the source CV and is excluded from the ANURA index.)
 
 TECHNICAL SKILLS
-• Programming: Python, Java, JavaScript, TypeScript, PHP, SQL.
-• Software Development: Angular, Ionic, Capacitor, REST APIs, Firebase, HTML, CSS.
-• AI & Machine Learning: Machine Learning, Deep Learning, Computer Vision, Generative AI, LLMs.
-• Data & Frameworks: Power BI, MySQL, PyTorch, TensorFlow, Keras, scikit-learn, Pandas, NumPy, OpenCV.
+Data Analytics & BI: SQL, Python (Pandas, NumPy), Microsoft Power BI (DAX, Power Query, Data Modeling), Microsoft Excel, Data Cleaning, Exploratory Data Analysis (EDA), Statistical Analysis, Data Visualization, KPI Reporting.
+Artificial Intelligence: Machine Learning (Scikit-learn), Deep Learning (PyTorch, TensorFlow), Generative AI, Large Language Models (LLMs), RAG, Vector Databases, LLM Fine-Tuning, Model Evaluation, NLP, Computer Vision.
+Workflow Automation & AI Integration: n8n, Workflow Automation, API Integration, Webhooks, AI Agents.
+Tools & Deployment: FastAPI, Docker, MLflow, Git, GitHub.
 
-SOFT SKILLS
-Problem Solving | Leadership | Team Collaboration | Communication | Adaptability
+PROJECTS
+E-Commerce Delivery & Customer Experience Analysis — Personal Project    Dec 2026
+• Analyzed 96,470 orders using Python and SQL, identifying an 8.11% late-delivery rate and its association with lower customer satisfaction.
+• Developed a 3-page Power BI dashboard featuring 12 KPIs and 34 DAX measures to communicate insights into delivery performance and customer experience.
+
+Arabic Customer Review Analytics — Team Lead    Dec 2026
+• Preprocessed and balanced 5,000 Arabic customer reviews for binary sentiment classification (positive and negative).
+• Compared and fine-tuned two language models (Qwen and Gemma), with Gemma achieving 93.40% accuracy.
+
+Diabetic Complications Monitoring System — Team Lead    Dec 2026
+• Developed a multimodal solution integrating sensor data, rule-based alerts, computer vision, and telemedicine.
+• Evaluated 6 deep learning models on 4,446 images, achieving 84.04% test accuracy with EfficientNet across 4 classes.
+
+EXPERIENCE
+Software Developer Intern – Digital Products & Services | SAUDIA Airlines    Jun 2025 – Jul 2025
+• Translated business requirements into 8 core Agile user stories, defining acceptance criteria and test cases.
+• Designed and finalized low- and high-fidelity UI prototypes and a reusable Figma component library within one week.
+• Developed an Angular and Ionic mobile application over 6 weeks, delivering all 8 core user stories and 4 additional features, with REST API integration for dynamic data and Firebase Cloud Messaging for push notifications.
+
+CERTIFICATIONS & TRAINING
+Certifications
+• Microsoft Certified – Power BI Data Analyst Associate (PL-300)    Dec 2026
+• NVIDIA Certified Associate – Generative AI and LLMs (NCA-GENL)    Jul 2026
+
+Training
+• Artificial Intelligence Specialization — KAUST Academy    Nov 2026 – Present
+• Samsung Innovation Campus AI Program — Misk Foundation    Oct 2026 – Dec 2026
 
 NOTE — Cross-checked portfolio / prior verified materials (not all appear on this CV edition):
-• Skin Lesion Classification for Early Cancer Detection (Oct 2025 – Dec 2025) remains verified in portfolio and CPCS432 project docs; preserve metrics from project report.
-• AraInsights documented evaluation experiments and Hugging Face model remain binary Positive/Negative with Gemma fine-tuned test Accuracy 93.40% / Macro-F1 93.40%; CV summary wording mentions three-class — do not invent three-class metrics.
-• Additional completed online courses verified in portfolio certifications UI (not listed under Training on this CV): Neural Networks and Deep Learning — DeepLearning.AI; Exploratory Data Analysis for Machine Learning — IBM; Introduction to Power BI — DataCamp.
-• Samsung Innovation Campus AI Program is listed Completed in portfolio certifications UI (Oct 5 – Dec 5, 2026).
+• Portfolio title for the e-commerce project: Olist | E-Commerce Performance & Customer Experience Analytics. CV title: E-Commerce Delivery & Customer Experience Analysis. CV says 96,470 orders; project analysis specifies 96,470 eligible delivered-order records. Prefer the project-analysis distinction when discussing the dataset.
+• Skin Lesion Classification, CrowdVision, ShipSmart, and the Metropolitan Museum app remain verified in portfolio/project documentation even though they are not listed on this CV edition.
+• AraInsights documented evaluation experiments and Hugging Face model remain binary Positive/Negative with Gemma fine-tuned test Accuracy 93.40% / Macro-F1 93.40%. Latest CV now also describes binary sentiment classification.
+• Additional completed online courses verified in the portfolio certifications UI (not listed under Training on this CV): Neural Networks and Deep Learning — DeepLearning.AI; Exploratory Data Analysis for Machine Learning — IBM; Introduction to Power BI — DataCamp.
+• Samsung Innovation Campus AI Program is listed Completed in the portfolio certifications UI.
+• Phone number appears on the source CV and is excluded from the ANURA index.

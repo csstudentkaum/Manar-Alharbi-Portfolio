@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-08",
+  "updated": "2026-12-26",
   "privacy": {
     "authorized_name_en": "Manar Alharbi",
     "authorized_name_ar": "منار الحربي",
@@ -41,11 +41,11 @@
       "title": "MANAR ALHARBI CV",
       "type": "cv",
       "path": "source-docs/cv.txt",
-      "original": "/Users/manaralharbi/Desktop/MANAR ALHARBI CV.pdf",
+      "original": "/Users/manaralharbi/Desktop/Manar Aharbi CV.pdf",
       "status": "indexed",
       "languages": ["en"],
       "topics": ["profile", "education", "experience", "skills", "certifications", "training", "projects"],
-      "notes": "Latest CV (Dec 2026). First-Class Honors; Software Developer Intern at SAUDIA; AraInsights, CrowdVision (Tuwaiq Academy), KHOTAA, ShipSmart; KAUST Stage 1 training; Samsung SIC dates Oct–Dec 2026. GPA present in source but excluded from index. Skin lesion removed from this CV edition but retained via portfolio/CPCS432 docs."
+      "notes": "Latest CV (Dec 2026). First-Class Honors; Microsoft PL-300; SAUDIA Software Developer Intern; Olist personal analytics project; AraInsights and KHOTAA as Team Lead; KAUST AI Specialization Nov 2026–Present; Samsung SIC Oct–Dec 2026. GPA and phone present in source but excluded from index. Skin lesion, CrowdVision, and ShipSmart are not on this CV edition but retained via portfolio/project docs."
     },
     {
       "id": "saudia-2025",
@@ -99,7 +99,29 @@
       "status": "indexed",
       "languages": ["en", "ar"],
       "topics": ["arainsights", "nlp", "slm", "sentiment", "latest-project"],
-      "notes": "Manar’s latest documented Capstone (Samsung × Misk; CV Oct–Dec 2026). Portfolio-verified: Arabic sentiment, Qwen/Gemma SFT+LoRA, interactive dashboard, Gemini 3.5 Flash-Lite insights, FastAPI, HF publish. CV summary mentions three-class sentiment; verified experiments/HF model remain binary Positive/Negative with Gemma 93.40% test accuracy. Prefer verified metrics; do not invent three-class results."
+      "notes": "Samsung × Misk capstone. Latest CV dates it Dec 2026 and lists Manar as Team Lead. Latest CV and verified experiments/HF model are binary Positive/Negative with Gemma 93.40% test accuracy. Do not revive superseded three-class CV wording."
+    },
+    {
+      "id": "olist-2026",
+      "title": "Olist | E-Commerce Performance & Customer Experience Analytics",
+      "type": "project-notes",
+      "path": "source-docs/olist.txt",
+      "original": null,
+      "status": "indexed",
+      "languages": ["en"],
+      "topics": ["olist", "data-analytics", "power-bi"],
+      "notes": "Personal data analytics project. Latest CV title: E-Commerce Delivery & Customer Experience Analysis (Dec 2026). Portfolio title is the official indexed name. 96,470 eligible delivered-order records; association not causation; São Paulo is highest late-order volume, not highest late-delivery rate."
+    },
+    {
+      "id": "pl300-2026",
+      "title": "Microsoft Certified: Power BI Data Analyst Associate (PL-300)",
+      "type": "certification",
+      "path": "source-docs/pl300.txt",
+      "original": null,
+      "status": "indexed",
+      "languages": ["en"],
+      "topics": ["certifications", "power-bi", "pl-300"],
+      "notes": "Completed Microsoft professional certification, December 2026. Distinct from NVIDIA NCA-GENL and from the DataCamp Introduction to Power BI course."
     }
   ],
   "pending": [
@@ -126,12 +148,12 @@
     {
       "id": "kaust-stage1",
       "title": "KAUST Academy AI Specialization (Stage 1) syllabus / certificate",
-      "reason": "CV lists Nov 2026 – Dec 2026; not yet a portfolio certifications card. Need details beyond title/dates."
+      "reason": "Latest CV lists Nov 2026 – Present; not yet a portfolio certifications card. Need details beyond title/dates."
     },
     {
       "id": "arainsights-three-class",
       "title": "AraInsights three-class experiment documentation",
-      "reason": "Latest CV mentions three-class sentiment; indexed evaluation remains binary. Need verified three-class metrics before answering as three-class results."
+      "reason": "A previous CV edition mentioned three-class sentiment. Latest CV and indexed evaluation are binary. Keep this pending only if new verified three-class metrics are supplied."
     }
   ]
 }

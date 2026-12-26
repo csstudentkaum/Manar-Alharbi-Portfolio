@@ -1,0 +1,53 @@
+Olist | E-Commerce Performance & Customer Experience Analytics
+CV title: E-Commerce Delivery & Customer Experience Analysis
+Project Type: Personal Data Analytics Project
+CV date: Dec 2026
+Portfolio order: first project card
+
+Overview:
+An end-to-end analysis of the Olist Brazilian E-Commerce Public Dataset to investigate delivery performance, customer satisfaction, regional and product-category differences, and operational patterns.
+
+Analytical questions:
+How does delivery performance relate to customer satisfaction, and where do operational inefficiencies appear across regions, product categories, and time periods?
+
+Dataset and Analytical Findings:
+- Analyzed 96,470 eligible delivered-order records. The latest CV summarizes this as 96,470 orders. Distinguish eligible delivered orders from all orders in the original dataset.
+- Identified an on-time delivery rate of 91.89% and a late-delivery rate of 8.11%.
+- Found that late deliveries were associated with lower average customer review scores: 2.57/5 compared with 4.29/5 for on-time deliveries.
+- Identified a 1.72-point difference in average review scores.
+- Identified Alagoas (AL) as the state with the highest late-delivery rate at 23.93%.
+- Identified São Paulo (SP) as the state with the highest volume of late orders, with 2,387 orders. Do not describe São Paulo as having the highest late-delivery rate.
+- Found that the Audio category had the highest late-delivery rate at 12.93%.
+- Identified Office Furniture as the category with the lowest average review score at 3.49.
+- Observed an 18.62% late-delivery rate in April 2018.
+- A 9.55-day average delay among late orders is a separate documented figure from earlier project analysis. Do not confuse it with overall delivery-date variance. Do not volunteer it unless asked about delay among late orders.
+
+Analytical interpretation rules:
+- The difference in review scores represents an observed association, not proof of causation.
+- Distinguish between eligible delivered orders and all orders in the original dataset.
+- Do not describe São Paulo as having the highest late-delivery rate; it had the highest late-order volume.
+- Preserve the distinction between findings, interpretations, and limitations.
+- Do not invent recommendations, business impact percentages, or undocumented dashboard filters.
+
+Analytical Workflow:
+- Data preparation and cleaning.
+- Exploratory Data Analysis using Python.
+- SQL-based investigations using SQLite.
+- Relational data modeling.
+- Development of analytical measures using DAX.
+- Interactive Power BI dashboard development.
+
+Dashboard:
+- Three interactive pages:
+  1. Executive Overview
+  2. Delivery Performance
+  3. Customer Experience & Product Performance
+- 12 KPIs.
+- 34 DAX measures.
+
+Links:
+GitHub: https://github.com/csstudentkaum/olist-ecommerce-delivery-customer-experience/tree/main
+Power BI Dashboard: https://app.powerbi.com/links/u3tyoTJcLO?ctid=2d3194e3-1654-46bd-bae2-ad37ba11b0ae&pbi_source=linkShare&bookmarkGuid=96085904-5710-4e29-bfee-cdb1053e5f68
+
+Business relevance:
+The project connects delivery operations with customer experience by showing where late deliveries concentrate and how review scores differ between on-time and late deliveries. It supports exploration of delivery performance, customer experience, and product-related patterns without claiming that delays caused the rating difference.
